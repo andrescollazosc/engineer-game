@@ -1,0 +1,57 @@
+{
+  "id": "react",
+  "name": "React (bonus)",
+  "short": "React",
+  "color": "#139fc4",
+  "icon": "atom",
+  "skills": [
+    "React",
+    "Next.js"
+  ],
+  "upcoming": [
+    "Componentes y props (vs. inputs de Angular)",
+    "useState y useEffect (vs. signals)",
+    "Server Components en Next.js"
+  ],
+  "placement": [
+    {
+      "type": "mc",
+      "question": "En React, ¿por qué usar useState y no una variable normal?",
+      "options": [
+        "Por estilo",
+        "Porque al cambiar el estado el componente se vuelve a renderizar",
+        "Porque es más rápido",
+        "Porque las variables no existen en JSX"
+      ],
+      "answer": 1,
+      "explanation": "Es parecido a un signal en Angular: cambiarlo avisa a la vista que tiene que actualizarse."
+    },
+    {
+      "type": "mc",
+      "question": "¿Cuándo corre un useEffect con arreglo de dependencias vacío ([])?",
+      "options": [
+        "En cada render",
+        "Una vez, al montar el componente",
+        "Nunca",
+        "Cada segundo"
+      ],
+      "answer": 1,
+      "explanation": "Sin dependencias que cambien, corre al montar (en modo desarrollo estricto puede correr dos veces)."
+    },
+    {
+      "type": "mc",
+      "question": "En Next.js, ¿qué es un Server Component?",
+      "options": [
+        "Un componente que corre en el navegador",
+        "Un componente que se renderiza en el servidor, puede leer datos directo y no usa useState",
+        "Un endpoint REST",
+        "Un web worker"
+      ],
+      "answer": 1,
+      "explanation": "Se ejecuta en el servidor, así que no tiene estado del navegador; para interacción usas un Client Component."
+    }
+  ],
+  "lessons": [],
+  "mission": null,
+  "explorable": []
+}

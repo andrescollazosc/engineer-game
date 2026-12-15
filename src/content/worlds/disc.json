@@ -1,0 +1,57 @@
+{
+  "id": "disc",
+  "name": "Descubrir",
+  "short": "Descubrir",
+  "color": "#2f8fd0",
+  "icon": "lens",
+  "skills": [
+    "Product Analytics",
+    "UX y Design Thinking"
+  ],
+  "upcoming": [
+    "Entrevistas de problema en 15 minutos",
+    "Métricas de adopción para una feature con flag",
+    "Test de usabilidad con cinco personas"
+  ],
+  "placement": [
+    {
+      "type": "mc",
+      "question": "Un cliente pide «exportar facturas a Excel». ¿Qué haces primero?",
+      "options": [
+        "Lo construyo, es rápido",
+        "Pregunto qué hace con ese Excel después: ese es el trabajo real",
+        "Pido un mockup a UX",
+        "Lo meto al backlog sin más"
+      ],
+      "answer": 1,
+      "explanation": "Muchas veces el Excel es un paso hacia otra cosa (conciliar, reportar). Resolver eso vale más que el archivo."
+    },
+    {
+      "type": "mc",
+      "question": "Lanzaste una feature detrás de un flag. ¿Qué te dice si funciona?",
+      "options": [
+        "La cantidad de commits",
+        "El % de clientes objetivo que la usan dos o más veces en dos semanas",
+        "Que no hay errores en los logs",
+        "Que el PR fue aprobado"
+      ],
+      "answer": 1,
+      "explanation": "Uso repetido es la señal de valor. Que no falle es necesario, pero no dice que sirva."
+    },
+    {
+      "type": "mc",
+      "question": "En un test de usabilidad, 4 de 5 personas no encuentran un botón. ¿Qué concluyes?",
+      "options": [
+        "Muestra chica, lo ignoro",
+        "Hay un problema real: con cinco personas ya aparecen los problemas grandes",
+        "Necesitan capacitación",
+        "Hay que cambiarle el color"
+      ],
+      "answer": 1,
+      "explanation": "Cinco personas bastan para encontrar la mayoría de los problemas graves de uso."
+    }
+  ],
+  "lessons": [],
+  "mission": null,
+  "explorable": []
+}

@@ -1,0 +1,7 @@
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(4vw,16px);background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);display:inline-block}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.pill{background:var(--chip);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.xpbar{width:80px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.xpbar b{display:block;height:100%;background:var(--accent)}
+.pbtn{border:0;cursor:pointer;color:var(--ink);font:inherit;font-weight:800;font-size:14px;min-height:34px}.pbtn:hover,.pbtn:focus-visible{outline:2px solid var(--accent)}

@@ -1,0 +1,58 @@
+{
+  "id": "ship",
+  "name": "Entregar",
+  "short": "Entregar",
+  "color": "#16a06f",
+  "icon": "rocket",
+  "skills": [
+    "Cerrar ramas y PRs",
+    "Desplegar y verificar",
+    "Medir el impacto"
+  ],
+  "upcoming": [
+    "Limitar el trabajo en curso",
+    "Conseguir review rápido",
+    "Done es cuando el usuario lo tiene"
+  ],
+  "placement": [
+    {
+      "type": "mc",
+      "question": "Tienes cinco ramas listas en local, sin push. ¿Cuál es el primer paso?",
+      "options": [
+        "Empezar una sexta",
+        "Push y PR de la más chica o la más cercana a terminar, y no abrir otra hasta mover esa",
+        "Esperar a tener todo para un PR gigante",
+        "Borrar las viejas"
+      ],
+      "answer": 1,
+      "explanation": "Lo que no está en un PR no se puede revisar. Limitar el trabajo en curso hace que las cosas salgan."
+    },
+    {
+      "type": "mc",
+      "question": "Tu PR lleva tres días sin review. ¿Qué haces?",
+      "options": [
+        "Espero",
+        "Pido el review directo, con un resumen de tres líneas y ofrezco un walkthrough de 10 minutos, o lo divido",
+        "Lo mergeo sin review",
+        "Lo cierro"
+      ],
+      "answer": 1,
+      "explanation": "Bajarle el costo al reviewer es parte de entregar. Un PR chico y explicado se revisa antes."
+    },
+    {
+      "type": "mc",
+      "question": "Una feature ya está desplegada. ¿Cuándo está realmente done?",
+      "options": [
+        "Cuando el PR se mergea",
+        "Cuando verificas en prod que el usuario obtiene el resultado (métrica, log o caso real)",
+        "Cuando pasa QA en sandbox",
+        "Cuando cierras el ticket"
+      ],
+      "answer": 1,
+      "explanation": "El valor llega al usuario, no a main. Verificar en prod cierra el ciclo."
+    }
+  ],
+  "lessons": [],
+  "mission": null,
+  "explorable": []
+}

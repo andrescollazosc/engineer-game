@@ -1,0 +1,7 @@
+.radar{width:100%;max-width:420px;display:block;margin:0 auto;height:auto}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--line);border-radius:9px;position:relative}
+.bar .fl{height:100%;border-radius:9px}
+.bar .tk{position:absolute;top:-4px;width:3px;height:20px;background:var(--ink);border-radius:2px;opacity:.55}
+.bar b{text-align:right}

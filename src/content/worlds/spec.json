@@ -1,0 +1,56 @@
+{
+  "id": "spec",
+  "name": "Especificar",
+  "short": "Especificar",
+  "color": "#7a5af5",
+  "icon": "doc",
+  "skills": [
+    "Specification-Driven Development"
+  ],
+  "upcoming": [
+    "Criterios de aceptación verificables",
+    "Specs que un agente puede ejecutar",
+    "Decidir qué no se construye"
+  ],
+  "placement": [
+    {
+      "type": "mc",
+      "question": "¿Cuál es el mejor criterio de aceptación?",
+      "options": [
+        "La pantalla debe ser rápida",
+        "Dado un cliente con 500 facturas, cuando abre la lista, ve la primera página en menos de 2 s",
+        "El usuario debe estar contento",
+        "Funciona en todos los navegadores"
+      ],
+      "answer": 1,
+      "explanation": "Un buen criterio se puede verificar con un resultado observable: contexto, acción y resultado medible."
+    },
+    {
+      "type": "mc",
+      "question": "Vas a darle una spec a un agente para que implemente algo. ¿Qué no puede faltar?",
+      "options": [
+        "Solo el título del ticket",
+        "Contexto, restricciones, ejemplos de entrada y salida, y lo que no debe hacer",
+        "Una lista de archivos para cambiar",
+        "La fecha de entrega"
+      ],
+      "answer": 1,
+      "explanation": "El agente solo sabe lo que le das. Los límites y los ejemplos evitan que expanda el alcance o adivine."
+    },
+    {
+      "type": "mc",
+      "question": "A mitad de la implementación descubres un caso que la spec no contemplaba. ¿Qué haces?",
+      "options": [
+        "Lo resuelvo como me parece y sigo",
+        "Lo anoto, lo consulto o decido, y actualizo la spec",
+        "Lo ignoro",
+        "Abro tres tickets nuevos"
+      ],
+      "answer": 1,
+      "explanation": "La spec es el contrato. Si cambia en silencio, el review y el QA verifican otra cosa."
+    }
+  ],
+  "lessons": [],
+  "mission": null,
+  "explorable": []
+}

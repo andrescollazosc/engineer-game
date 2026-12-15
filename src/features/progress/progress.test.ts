@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import { WORLDS } from '../../content';
+import { streak, touchDay } from './days';
+import { gameReducer, type GameState } from './gameReducer';
+import { lessonGain, worldScore } from './rules';
+import { adoptProgress, blankProgress } from './storage';
+import { exportFile, readImport } from './transfer';
+
+const state = (): GameState => ({ profiles: { cur: 'p0', list: [{ id: 'p0', name: 'Sam', av: '🦊' }] }, progress: blankProgress() });
+const agent = WORLDS.find(w => w.id === 'agent')!;
+
+describe('reglas de progreso', () => {
+  it('repetir una lección solo paga las estrellas nuevas', () => {
+    expect(lessonGain(0, 2)).toBe(40);
+    expect(lessonGain(2, 3)).toBe(10);
+    expect(lessonGain(3, 1)).toBe(0);
+  });
+
+  it('una lección peor no baja las estrellas guardadas', () => {
+    let s = gameReducer(state(), { type: 'lessonDone', lessonId: 'a1', stars: 3, today: '2026-12-15' });
+    s = gameReducer(s, { type: 'lessonDone', lessonId: 'a1', stars: 1, today: '2026-12-15' });
+    expect(s.progress.stars.a1).toBe(3);
+    expect(s.progress.xp).toBe(50);
+  });
+
+  it('una pieza ya encontrada no vuelve a dar XP', () => {
+    let s = gameReducer(state(), { type: 'pieceFound', xid: 'harness', piece: 'contexto', correct: 3, today: '2026-12-15' });
+    s = gameReducer(s, { type: 'pieceFound', xid: 'harness', piece: 'contexto', correct: 3, today: '2026-12-15' });
+    expect(s.progress.xw.harness!.found).toEqual(['contexto']);
+    expect(s.progress.xp).toBe(50);
+  });
+
+  it('el modo diagnóstico solo paga lo que mejora', () => {
+    let s = gameReducer(state(), { type: 'diagDone', xid: 'harness', ok: 2, today: '2026-12-15' });
+    s = gameReducer(s, { type: 'diagDone', xid: 'harness', ok: 1, today: '2026-12-15' });
+    s = gameReducer(s, { type: 'diagDone', xid: 'harness', ok: 4, today: '2026-12-15' });
+    expect(s.progress.xw.harness!.diag).toBe(4);
+    expect(s.progress.xp).toBe(60);
+  });
+
+  it('el nivel de un mundo pondera examen, lecciones y diagnóstico', () => {
+    const p = { ...blankProgress(), place: { agent: 3 }, stars: { a1: 3 }, xw: { harness: { found: [], diag: 2, intro: true } } };
+    expect(worldScore(agent, p)).toBe(8.6);
+    expect(worldScore(agent, blankProgress())).toBeNull();
+  });
+
+  it('la racha cuenta hasta ayer si hoy todavía no juega', () => {
+    const now = new Date(2026, 11, 15, 10);
+    expect(streak(['2026-12-13', '2026-12-14'], now)).toBe(2);
+    expect(streak(touchDay(['2026-12-14'], '2026-12-15'), now)).toBe(2);
+    expect(streak(['2026-12-12'], now)).toBe(0);
+  });
+});
+
+describe('progreso guardado', () => {
+  it('migra los campos del juego original', () => {
+    const p = adoptProgress({ xp: 40, boss: { score: 7, crit: [], at: 'x' }, hw: { found: ['contexto'], diag: null, intro: true } });
+    expect(p.bosses.eval!.score).toBe(7);
+    expect(p.xw.harness!.found).toEqual(['contexto']);
+  });
+
+  it('exporta e importa el mismo progreso', () => {
+    const progress = { ...blankProgress(), xp: 120 };
+    const { filename, text } = exportFile({ id: 'p0', name: 'Sam Ruiz', av: '🦊' }, progress, '2026-12-15');
+    expect(filename).toBe('ruta-pe-sam-ruiz.json');
+    expect(readImport(text)).toEqual({ name: 'Sam Ruiz', progress });
+  });
+
+  it('rechaza un archivo que no es de este juego', () => {
+    expect(readImport('{"app":"otro","st":{"xp":1}}')).toBeNull();
+    expect(readImport('no es json')).toBeNull();
+  });
+});
