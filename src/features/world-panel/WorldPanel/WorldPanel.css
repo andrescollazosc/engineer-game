@@ -1,0 +1,13 @@
+.whead{display:flex;gap:14px;align-items:center}
+.wbadge{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none}
+.nodes{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.node{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--panel);border-radius:16px;padding:10px 12px;min-height:56px}
+.node .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;background:var(--soft)}
+.node.done .dot{background:var(--ok)}.node.next{border-color:var(--accent)}.node.next .dot{background:var(--accent)}
+.node.lock{opacity:.5;cursor:not-allowed}
+.node .t{flex:1;font-weight:700}.node .s{color:#f2a900;font-size:18px;letter-spacing:1px}
+.node.boss{border-style:dashed}
+.hwcard{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:16px;background:#0e3b3c;color:#f6efe2;
+  background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:20px 20px}
+.hwcard b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;display:block}
+.hwcard span{font-size:14px;color:#cfe9e3}

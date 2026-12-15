@@ -1,0 +1,16 @@
+.lesson{font-size:18px;line-height:1.55;background:var(--chip);border-radius:16px;padding:18px}
+.mrow{border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.mrow.ok{border-color:var(--ok)}.mrow.no{border-color:var(--no)}
+.mrow p{margin:0 0 8px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{border-color:#2f8fd0;background:light-dark(#e6f2fb,#15344a)}
+.picked{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:grid;gap:6px;margin-top:12px}
+.picked:empty::before{content:'Toca los pasos en orden';color:var(--soft);padding:8px}
+.code{background:light-dark(#13212b,#06111a);border-radius:14px;padding:8px;display:grid;gap:4px;margin-top:12px}
+.code button{font:14px/1.4 ui-monospace,Menlo,monospace;color:#d9eef7;background:transparent;border:2px solid transparent;border-radius:8px;text-align:left;padding:8px 10px;min-height:40px}
+.code button:hover:not([disabled]){border-color:#3b5a6c}
+.code button.ok{border-color:var(--ok)}.code button.no{border-color:var(--no)}
+.crit{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px;text-align:left}
+.crit li{padding:8px 12px;border-radius:12px;background:var(--chip);font-size:15px}
+.crit li.y::before{content:'✓ ';color:var(--ok);font-weight:800}.crit li.n::before{content:'✗ ';color:var(--no);font-weight:800}

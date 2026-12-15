@@ -1,34 +1,74 @@
 # Ruta del Product Engineer
 
-Juego abierto para que cualquier persona aprenda ingeniería de producto: un mapa con mundos, lecciones cortas con retos y una misión final por mundo. No lleva datos personales ni de ninguna empresa: los ejemplos son genéricos.
+Juego abierto para que cualquier persona aprenda ingeniería de producto: un mapa con mundos, lecciones cortas con retos, una misión final y mundos explorables pieza por pieza. No lleva datos personales ni de ninguna empresa: los ejemplos son genéricos.
 
-- Página publicada (privada): https://claude.ai/artifact/KmR2q1hY4RTuwvNEwp38P9
-- Fuente: `index.html` (un solo archivo: estilos, contenido y lógica).
-- Para publicar cambios, pedirle a Claude que republique este `index.html` sobre el artifact
-  `97f8081d-e7b5-4e49-b473-92ee9d2de9c0`.
-- El progreso de cada jugador es privado: con sesión de claude.ai se guarda en su cuenta; sin sesión, en su navegador.
-- Para abrirlo a otros: menú Share del artifact en claude.ai.
+- Publicado: https://andrescollazosc.github.io/engineer-game/ (hoy sirve la versión de un solo archivo, `legacy/index.html` en esta rama).
+- Esta rama (`react`) es la migración a React + TypeScript + Vite.
 
-## Mundos
+## Correr el proyecto
 
-| Mundo | Estado |
+Necesita Node 22.
+
+```bash
+npm install
+npm run dev        # servidor de desarrollo
+npm test           # tests (Vitest + Testing Library)
+npm run build      # typecheck + build a dist/
+npm run preview    # sirve dist/ como lo serviría GitHub Pages
+```
+
+## Estructura
+
+```text
+src/
+  app/                  App, encabezado y qué ventana está abierta
+  content/
+    worlds/<id>.json    el contenido de cada mundo: aquí se agregan preguntas
+    route.json          el orden de los mundos en el mapa
+    schema.ts           la forma del JSON (Zod)
+    validate.ts         reglas que el schema solo no ve (índices, piezas que existen)
+  features/
+    progress/           estado del juego, reglas de XP, perfiles, guardar, exportar/importar
+    profiles/           ventana de perfiles
+    map/                el mapa con el robot
+    world-panel/        la tarjeta del mundo elegido
+    radar/              el radar de nivel
+    quiz/               retos, examen de nivel, lecciones y misión final
+    explorable/         mundos explorables: máquina de estados, escena y guía
+  shared/               modal, confeti, texto con negrita, barajar
+legacy/index.html       el juego original de un solo archivo
+scripts/extract-legacy.mjs   pasa el contenido del juego original a JSON
+```
+
+## Agregar o cambiar preguntas
+
+Todo el contenido está en `src/content/worlds/<id>.json`. Si el JSON está mal (una respuesta que apunta a una opción que no existe, una pieza que no está), `npm test` y `npm run build` fallan y dicen el archivo y el lugar exactos.
+
+Tipos de reto en las lecciones (`type`):
+
+| Tipo | Qué es | Respuesta |
+|---|---|---|
+| `mc` | elegir una opción | `answer`: índice en `options` |
+| `bug` | encontrar la línea con el error | `answer`: índice en `options` (no se baraja) |
+| `multi` | elegir todas las que apliquen | `answers`: lista de índices |
+| `order` | ordenar pasos | `options` se escribe en el orden correcto; el juego baraja |
+| `match` | clasificar cada ítem | `items`: `[texto, índice de categoría]` |
+
+En las tarjetas de lección, `**así**` se muestra en negrita.
+
+## Estado de la migración
+
+| Mundo | En React |
 |---|---|
-| Descubrir | Examen de nivel + **Campamento de descubrimiento** (7 herramientas, simulación y modo guía) |
-| Especificar | Examen de nivel + **Estudio de planos** (7 piezas de una spec, simulación y modo revisor) |
-| Construir con agentes | 6 lecciones + misión final + **Mundo Harness** (taller explorable: 7 piezas, guía, simulación y modo mecánico) |
-| Medir la IA | 6 lecciones + misión final + **Laboratorio de evals** (7 instrumentos, simulación y modo diagnóstico) |
-| Entregar | Examen de nivel + **Plataforma de lanzamiento** (7 estaciones: PR pequeño, review, pruebas automáticas, feature flag, lanzamiento gradual, monitoreo y flujo; simulación y modo control de vuelo) |
-| React (bonus) | Examen de nivel + **Taller de interfaces** (7 piezas: componentes, JSX, props, estado, efectos, servidor o cliente y el ciclo de render, comparadas con Angular; simulación y modo depuración) |
+| Construir con agentes | Completo: examen, 6 lecciones, misión final y Mundo Harness |
+| Descubrir, Especificar, Medir la IA, Entregar, React | Solo el examen de nivel. Sus lecciones y mundos explorables siguen en `legacy/` y se pasan con `npm run extract -- <ids>` |
 
-## Formato de mundo explorable
+Diferencias con la versión original:
 
-Los mundos explorables comparten un motor (`XW` en el código): para agregar uno nuevo basta con un objeto de datos (piezas, mensajes, preguntas, simulación, averías) y sus dibujos. Cada uno tiene: una escena dibujada propia, un guía que explica con mensajes cortos,
-piezas que se encienden una por una (explicación + una pregunta), una simulación de todo junto y un modo de diagnóstico.
+- La misión final se califica con la rúbrica (autoevaluación). La original la calificaba Claude solo dentro de claude.ai; en GitHub Pages ya era autoevaluación.
+- No hay sincronización con la base de datos de claude.ai: el progreso vive en el navegador, con exportar e importar.
 
 ## Perfiles y progreso
 
-- Arriba a la izquierda de las estadísticas está el perfil activo (avatar + nombre). Al tocarlo se abre el panel de perfiles: crear, cambiar, editar, borrar, y exportar o importar el progreso como archivo `.json`.
-- La primera visita sin progreso pregunta "¿Quién juega?". Quien ya tenía progreso entra como "Jugador 1" sin perder nada.
-- Todo se guarda en `localStorage` del navegador: `ruta-pe-profiles` (lista de perfiles), `ruta-pe-v1` (progreso del primer perfil) y `ruta-pe-v1:<id>` (los demás). No hay base de datos.
-- Para desplegarlo en GitHub Pages basta con subir `index.html`. Fuera de claude.ai no existe `window.claude`: el progreso queda solo en el navegador y la exportación usa una descarga normal.
-- Dentro de claude.ai, el primer perfil además se sincroniza con la base de datos del artifact por usuario, y exportar usa el permiso `downloads` del visor.
+- Todo se guarda en `localStorage`, con las mismas claves que la versión original, así que nadie pierde su progreso: `ruta-pe-profiles` (lista de perfiles), `ruta-pe-v1` (primer perfil) y `ruta-pe-v1:<id>` (los demás).
+- Exportar descarga un `.json`; importar lo valida antes de reemplazar.

@@ -1,0 +1,53 @@
+{
+  "id": "eval",
+  "name": "Medir la IA",
+  "short": "Medir la IA",
+  "color": "#ff5a3c",
+  "icon": "gauge",
+  "skills": [
+    "AI Evaluation",
+    "RAG y bases vectoriales"
+  ],
+  "upcoming": [],
+  "placement": [
+    {
+      "type": "mc",
+      "question": "Cambiaste el prompt de un agente y «parece mejor». ¿Cómo lo confirmas?",
+      "options": [
+        "Lo pruebo con dos preguntas",
+        "Corro el mismo set de evals antes y después y comparo",
+        "Le pregunto al agente si mejoró",
+        "Lo lanzo y espero quejas"
+      ],
+      "answer": 1,
+      "explanation": "Sin un set fijo, «parece mejor» es una impresión. El eval antes y después lo vuelve un dato."
+    },
+    {
+      "type": "mc",
+      "question": "Con RAG, el modelo responde con datos viejos aunque el documento correcto existe. ¿Qué evalúas primero?",
+      "options": [
+        "El tono de la respuesta",
+        "El retrieval: si recuperó el fragmento correcto",
+        "La temperatura",
+        "El tamaño del modelo"
+      ],
+      "answer": 1,
+      "explanation": "Si el retrieval trae el fragmento equivocado, ningún prompt lo arregla. Se evalúa por separado de la generación."
+    },
+    {
+      "type": "mc",
+      "question": "Tu LLM juez con escala del 1 al 10 da notas inconsistentes. ¿Qué cambias?",
+      "options": [
+        "Uso escala del 1 al 100",
+        "Paso a criterios binarios con rúbrica y lo calibro contra una persona",
+        "Promedio tres corridas y listo",
+        "Quito el juez"
+      ],
+      "answer": 1,
+      "explanation": "Criterios binarios son estables; la calibración te dice si el juez coincide con el criterio humano."
+    }
+  ],
+  "lessons": [],
+  "mission": null,
+  "explorable": []
+}

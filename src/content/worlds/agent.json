@@ -1,0 +1,889 @@
+{
+  "id": "agent",
+  "name": "Construir con agentes",
+  "short": "Agentes",
+  "color": "#e0952b",
+  "icon": "bot",
+  "skills": [
+    "Context Engineering",
+    "Harness Engineering",
+    "MCP",
+    "Agent Skills",
+    "AI Agent Development",
+    "Agent Orchestration"
+  ],
+  "upcoming": [
+    "Qué va en CLAUDE.md, en memoria y en el prompt",
+    "Diseñar una tool MCP fácil de usar para un modelo",
+    "Escribir una skill que se dispare sola",
+    "Cuándo usar subagentes y cuándo no"
+  ],
+  "placement": [
+    {
+      "type": "mc",
+      "question": "En sesiones largas el agente olvida reglas del proyecto. ¿Cuál es la mejor solución?",
+      "options": [
+        "Repetir las reglas en cada mensaje",
+        "Poner las reglas estables en CLAUDE.md o en memoria y mantener el contexto corto y relevante",
+        "Usar un modelo más grande",
+        "Escribir las reglas en mayúsculas"
+      ],
+      "answer": 1,
+      "explanation": "Context engineering: lo estable vive en archivos que se cargan siempre; el contexto de la tarea se mantiene limpio."
+    },
+    {
+      "type": "mc",
+      "question": "¿Qué es MCP?",
+      "options": [
+        "Un modelo de lenguaje",
+        "Un protocolo estándar para que un modelo use tools y recursos expuestos por un servidor",
+        "Un framework de frontend",
+        "Una base de datos vectorial"
+      ],
+      "answer": 1,
+      "explanation": "El servidor declara tools con su schema y el cliente (Claude, por ejemplo) las ofrece al modelo."
+    },
+    {
+      "type": "mc",
+      "question": "¿Cuándo conviene lanzar un subagente?",
+      "options": [
+        "Para editar una línea",
+        "Para tareas independientes en paralelo o búsquedas amplias donde solo necesitas la conclusión",
+        "Siempre, es más rápido",
+        "Nunca"
+      ],
+      "answer": 1,
+      "explanation": "Un subagente cuesta contexto y tokens. Vale la pena cuando trabaja en paralelo o te ahorra leer muchos archivos."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "a1",
+      "title": "Context engineering",
+      "cards": [
+        "La ventana de contexto es un **presupuesto**, no un depósito. Todo lo que entra compite por la atención del modelo: más contexto no es mejor contexto.",
+        "Cada cosa tiene su lugar. **CLAUDE.md**: reglas estables del proyecto (stack, comandos, standards). **Memoria**: hechos sobre ti y tu forma de trabajar que duran entre sesiones. **El mensaje**: la tarea de hoy.",
+        "En sesiones largas el contexto se ensucia: mezcla tareas, arrastra intentos fallidos y olvida lo del principio. La salida es **compactar o empezar limpio** con un resumen, y darle **punteros** (rutas, tickets) en vez de pegarle todo."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Dónde va cada cosa?",
+          "categories": [
+            "CLAUDE.md",
+            "Memoria",
+            "El mensaje"
+          ],
+          "items": [
+            [
+              "En este repo los tests se escriben con Jest",
+              0
+            ],
+            [
+              "Prefieres que te respondan en español",
+              1
+            ],
+            [
+              "Arregla la validación del código postal en el formulario de pago",
+              2
+            ],
+            [
+              "Comando para correr los tests herméticos",
+              0
+            ],
+            [
+              "Nunca hacer commit sin un ok explícito",
+              1
+            ]
+          ],
+          "explanation": "Lo del proyecto lo necesita cualquiera que trabaje en el repo: CLAUDE.md. Lo tuyo viaja contigo: memoria. Lo de hoy, en el mensaje."
+        },
+        {
+          "type": "mc",
+          "question": "Llevas tres horas en una sesión y el agente empieza a mezclar un ticket con otro. ¿Qué haces?",
+          "options": [
+            "Le repito todo en mayúsculas",
+            "Pido un resumen del estado y sigo en una sesión limpia (o compacto)",
+            "Cambio a un modelo más grande",
+            "Sigo, ya se le pasará"
+          ],
+          "answer": 1,
+          "explanation": "El problema es el contexto sucio, no el modelo. Un resumen bien hecho conserva lo importante y descarta el ruido."
+        },
+        {
+          "type": "mc",
+          "question": "Para que el agente entienda un bug, ¿qué le das?",
+          "options": [
+            "Los 40 archivos del servicio, por si acaso",
+            "El síntoma, el ticket, las rutas que sospechas y cómo reproducirlo",
+            "Solo «arregla el bug»",
+            "Todo el historial de git"
+          ],
+          "answer": 1,
+          "explanation": "Punteros y un buen planteamiento rinden más que volcar archivos: el agente lee lo que necesita y el contexto queda limpio."
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "title": "Harness engineering",
+      "cards": [
+        "El **harness** es todo lo que rodea al modelo: el loop que lo hace actuar, las tools que puede usar, los permisos, los hooks, el sandbox y la verificación. El modelo es el motor; el harness es el auto.",
+        "Diferencia clave: lo que escribes en el prompt o en memoria es una **sugerencia** que el modelo puede olvidar. Un **hook** lo ejecuta el harness siempre, de forma determinista.",
+        "Regla práctica: si algo **tiene que pasar siempre** (formatear, bloquear un comando peligroso, correr un check), va en el harness. Si es criterio o estilo, va en el contexto."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "Quieres que siempre se corra el formateador del proyecto después de que el agente edite un archivo. ¿Dónde lo pones?",
+          "options": [
+            "En la memoria: «acuérdate de formatear»",
+            "En un hook PostToolUse que lo ejecuta tras cada edición",
+            "En CLAUDE.md con negritas",
+            "Se lo pido al final de cada tarea"
+          ],
+          "answer": 1,
+          "explanation": "Lo que debe ocurrir siempre se automatiza en el harness. La memoria es una sugerencia; el hook es una garantía."
+        },
+        {
+          "type": "order",
+          "question": "Ordena el loop básico de un agente.",
+          "options": [
+            "Leer el contexto y la tarea",
+            "Decidir la siguiente acción",
+            "Llamar una tool",
+            "Observar el resultado",
+            "Repetir o terminar si se cumplió el objetivo"
+          ],
+          "explanation": "Es un ciclo: actuar, mirar el resultado y decidir de nuevo. Sin el paso de observar, el agente avanza a ciegas."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué es parte del harness? (elige todos los que apliquen)",
+          "options": [
+            "Las tools disponibles",
+            "Los permisos y el modo de aprobación",
+            "Los hooks",
+            "Los pesos del modelo",
+            "La verificación después de un cambio"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Los pesos son el modelo. Todo lo demás lo controlas tú, y ahí está la mayor parte de la calidad de un agente."
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "title": "MCP: tools que un modelo entiende",
+      "cards": [
+        "**MCP** es un protocolo para que un modelo use capacidades externas. Un servidor expone **tools** (acciones), **resources** (datos) y **prompts**, y el cliente se las ofrece al modelo.",
+        "Cada tool es un nombre, una **descripción** y un **schema** de entrada. La descripción es la documentación que lee el modelo para decidir si la usa: si es vaga, la usará mal.",
+        "Buenas tools: pocas y con nombres claros (list_invoices), respuestas compactas y paginadas, errores que dicen qué corregir, y **la autorización en el servidor**: nunca confíes en un id de cliente que venga como argumento."
+      ],
+      "challenges": [
+        {
+          "type": "bug",
+          "question": "Esta definición de tool hará que el modelo la use mal. Toca la línea culpable.",
+          "options": [
+            "name: list_invoices",
+            "description: Obtiene datos.",
+            "inputSchema.accountNumber: string, requerido",
+            "inputSchema.status: open | paid | void, opcional",
+            "inputSchema.limit: número, por defecto 20"
+          ],
+          "answer": 1,
+          "explanation": "El modelo elige tools por su descripción. «Obtiene datos» no dice qué datos, de quién, ni cuándo usarla en vez de otra."
+        },
+        {
+          "type": "mc",
+          "question": "Tu tool devuelve un JSON de 2 MB con todas las facturas. ¿Qué cambias?",
+          "options": [
+            "Nada, el modelo lo lee todo",
+            "Paginación, filtros y solo los campos útiles",
+            "Lo comprimo en base64",
+            "Subo el límite de contexto"
+          ],
+          "answer": 1,
+          "explanation": "Una respuesta enorme llena el contexto y esconde lo importante. Diseña la tool para que devuelva lo justo."
+        },
+        {
+          "type": "mc",
+          "question": "La tool recibe el id del cliente como argumento. ¿Cómo evitas que un usuario vea datos de otro cliente?",
+          "options": [
+            "Le digo al modelo en la descripción que no lo haga",
+            "El servidor toma el cliente del token del usuario y verifica la propiedad",
+            "Valido que el id sea un número",
+            "Confío en el cliente"
+          ],
+          "answer": 1,
+          "explanation": "El modelo puede ser manipulado; el servidor no. La autorización vive donde está la credencial, en el servidor."
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "title": "Agent skills",
+      "cards": [
+        "Una **skill** es una carpeta con un SKILL.md: un **nombre**, una **descripción** y las instrucciones, más scripts o archivos de apoyo si hacen falta.",
+        "Se carga **bajo demanda**: al principio el modelo solo ve el nombre y la descripción. Cuando la tarea encaja, lee el resto. Por eso no cuesta contexto hasta que se usa.",
+        "La descripción decide cuándo se dispara: debe decir **qué hace y cuándo usarla** (y cuándo no). CLAUDE.md es para reglas que aplican siempre; una skill es para un **procedimiento** que aplica a veces."
+      ],
+      "challenges": [
+        {
+          "type": "bug",
+          "question": "Esta skill casi nunca se dispara. Toca la línea que lo causa.",
+          "options": [
+            "---",
+            "name: dead-code-sweep",
+            "description: Útil para endpoints.",
+            "---",
+            "# Pasos: FE grep, call graph, OpenAPI, webhooks, Playwright, .http"
+          ],
+          "answer": 2,
+          "explanation": "La descripción no dice qué hace ni cuándo usarla. Mejor: «Audita si un endpoint tiene consumidores. Úsala antes de analizar, arreglar o refactorizar un endpoint»."
+        },
+        {
+          "type": "match",
+          "question": "¿Skill o CLAUDE.md?",
+          "categories": [
+            "Skill",
+            "CLAUDE.md"
+          ],
+          "items": [
+            [
+              "El procedimiento de seis pasos del dead-code sweep",
+              0
+            ],
+            [
+              "El proyecto usa TypeScript y PostgreSQL",
+              1
+            ],
+            [
+              "Cómo preparar el informe del standup",
+              0
+            ],
+            [
+              "Nunca usar !important en estilos de componentes",
+              1
+            ]
+          ],
+          "explanation": "Reglas que aplican a todo: CLAUDE.md. Procedimientos que se activan para ciertas tareas: skill."
+        },
+        {
+          "type": "mc",
+          "question": "Tu skill se dispara en tareas donde no corresponde. ¿Qué ajustas?",
+          "options": [
+            "Borro la skill",
+            "Acoto la descripción: cuándo usarla y cuándo no",
+            "Le agrego más pasos",
+            "Cambio el nombre por uno más largo"
+          ],
+          "answer": 1,
+          "explanation": "El disparo depende de la descripción. Decir explícitamente cuándo no aplica es tan útil como decir cuándo sí."
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "title": "Construir un agente",
+      "cards": [
+        "Un agente es un modelo en un loop con tools. Lo difícil no es el loop: es definir **cuándo terminó bien**.",
+        "Fallas típicas: loops infinitos, argumentos inventados, y el **éxito silencioso**: dice «listo» sin haber verificado nada. Es como un proceso en segundo plano que «termina bien» sin haber hecho su trabajo.",
+        "Guardrails: **límites** (turnos, tiempo, costo), **tools mínimas** para la tarea, confirmación antes de acciones irreversibles y un **paso de verificación** del estado final."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "El agente dice «tests arreglados», pero no corrió los tests. ¿Cómo lo evitas en el diseño?",
+          "options": [
+            "Le pido que sea honesto",
+            "Exijo un paso de verificación: correr los tests y mostrar el resultado antes de terminar",
+            "Uso un modelo más caro",
+            "No uso agentes para tests"
+          ],
+          "answer": 1,
+          "explanation": "Diseña contra el éxito silencioso: el criterio de terminado es un hecho observable, no lo que el agente afirma."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo construyes un agente nuevo.",
+          "options": [
+            "Definir la tarea y el criterio de éxito",
+            "Darle las tools mínimas",
+            "Armar el loop con límites",
+            "Medirlo con evals",
+            "Ampliar alcance o tools solo si los evals lo justifican"
+          ],
+          "explanation": "Empezar chico y medir antes de ampliar evita agentes con veinte tools que nadie sabe si funcionan."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué guardrails pondrías a un agente que puede crear tickets en Jira? (elige todos los que apliquen)",
+          "options": [
+            "Confirmación antes de crear cada ticket",
+            "Límite de tickets por ejecución",
+            "Permiso de borrar proyectos por si acaso",
+            "Registro de cada acción que tomó",
+            "Probarlo primero en un proyecto de prueba"
+          ],
+          "answers": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "explanation": "Las tools deben ser las mínimas para la tarea. Un permiso que no necesita es un riesgo que no aporta nada."
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "title": "Orquestación",
+      "cards": [
+        "No todo necesita varios agentes. Patrones comunes: **un agente**; **subagentes en paralelo** (abanico, cada uno devuelve una conclusión); **pipeline** (analizar → planear → implementar → revisar).",
+        "Cada subagente empieza sin tu contexto: solo sabe lo que pones en el **brief**. Un buen brief dice el objetivo, lo ya descartado, los archivos y qué es «terminado».",
+        "El reporte de un subagente es un **reporte, no una prueba**: llega con la misma seguridad cuando acierta que cuando se equivoca. Revisa el diff o el resultado antes de darlo por hecho."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Qué patrón usas en cada caso?",
+          "categories": [
+            "Un agente",
+            "Subagentes en paralelo",
+            "Pipeline"
+          ],
+          "items": [
+            [
+              "Cambiar un texto en un template",
+              0
+            ],
+            [
+              "Revisar 12 controllers buscando consumidores de sus endpoints",
+              1
+            ],
+            [
+              "Analizar un bug, planear el fix, implementarlo y revisarlo",
+              2
+            ],
+            [
+              "Buscar dónde se usa una función que ya conoces",
+              0
+            ]
+          ],
+          "explanation": "Paralelo cuando las piezas son independientes; pipeline cuando cada etapa depende de la anterior; un solo agente para todo lo que se resuelve con unas pocas llamadas."
+        },
+        {
+          "type": "mc",
+          "question": "Un subagente reporta «los 12 endpoints están muertos». ¿Qué haces?",
+          "options": [
+            "Abro el PR para borrarlos",
+            "Reviso la evidencia de al menos los dudosos (y el OpenAPI) antes de decidir",
+            "Le pregunto si está seguro",
+            "Lanzo otro subagente para lo mismo"
+          ],
+          "answer": 1,
+          "explanation": "Verificar es parte de orquestar. Borrar endpoints vivos por un reporte sin revisar es caro."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué no puede faltar en el brief de un subagente? (elige todos los que apliquen)",
+          "options": [
+            "El objetivo concreto",
+            "Lo que ya descartaste",
+            "Los archivos o el área",
+            "Tu hipótesis como si fuera un hecho",
+            "Cómo se ve el resultado terminado"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Si le das tu hipótesis como hecho, tiende a confirmarla. Dale el problema, no la conclusión."
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "title": "Diseña el agente que filtra endpoints muertos",
+    "prompt": "Llega un ticket de Jira que pide arreglar 8 endpoints. Explica (de 5 a 15 líneas) cómo armarías con agentes el trabajo de verificar cuáles están vivos antes de tocar código: qué contexto le das, qué tools o MCP usa, si es skill o subagente, cómo lo orquestas, qué límites le pones y cómo sabes que el resultado es correcto.",
+    "placeholder": "Por ejemplo: una skill de dead-code sweep que…",
+    "criteria": [
+      "Contexto en su lugar: reglas estables en CLAUDE.md o en la skill, la tarea en el mensaje",
+      "Tools o MCP mínimas y de solo lectura para el sweep",
+      "Skill o subagente con una descripción que se dispare cuando corresponde",
+      "Orquestación: en paralelo por endpoint, con un brief completo",
+      "Guardrails: límites, nada de escritura sin confirmación, hooks donde algo deba pasar siempre",
+      "Verificación: revisar la evidencia o medir con evals antes de confiar en el reporte"
+    ]
+  },
+  "explorable": [
+    {
+      "id": "harness",
+      "title": "Mundo Harness",
+      "bg": "#0e3b3c",
+      "card": "Explora, pieza por pieza, lo que convierte un modelo en un agente.",
+      "view": {
+        "land": [
+          1000,
+          600
+        ],
+        "port": [
+          600,
+          860
+        ]
+      },
+      "center": {
+        "land": [
+          500,
+          290
+        ],
+        "port": [
+          300,
+          400
+        ]
+      },
+      "centerName": "Modelo",
+      "words": {
+        "unit": "piezas",
+        "the": "Las",
+        "on": "encendidas",
+        "one": "la pieza",
+        "mode": "Modo mecánico",
+        "faults": "averías"
+      },
+      "intro": [
+        "Bienvenido al mundo Harness.",
+        "Eso del centro es el modelo. Es un motor muy potente: recibe texto y devuelve texto. Pero solo, no hace nada más.",
+        "Todo lo que lo rodea es el harness: las piezas que convierten ese motor en un agente que trabaja. Son siete, y vamos a encenderlas una por una."
+      ],
+      "finale": [
+        "¡Encendiste las siete piezas del harness!",
+        "Ahora mira cómo trabajan juntas en una tarea real, o pon a prueba lo aprendido en el modo mecánico."
+      ],
+      "simEnd": "Eso es un harness: el modelo piensa, y todo lo demás hace que ese pensamiento sea útil y seguro.",
+      "diagIntro": [
+        "Ahora eres el mecánico. Te cuento qué falló en un agente y tú tocas la pieza del harness responsable.",
+        "Son cuatro averías. Mira bien el dibujo."
+      ],
+      "order": [
+        "contexto",
+        "loop",
+        "tools",
+        "permisos",
+        "hooks",
+        "sandbox",
+        "verificacion"
+      ],
+      "pieces": {
+        "contexto": {
+          "name": "Contexto",
+          "kind": "node",
+          "color": "#f2c14e",
+          "art": "context",
+          "land": [
+            175,
+            170
+          ],
+          "port": [
+            140,
+            170
+          ],
+          "lines": [
+            "Esto es el contexto: lo que el modelo lee antes de actuar.",
+            "Tiene capas: las reglas del proyecto (un archivo como CLAUDE.md o AGENTS.md), la memoria de sesiones anteriores y la tarea de hoy.",
+            "El motor solo sabe lo que entra por aquí. Si al contexto le falta algo o está sucio, hasta el mejor modelo se equivoca."
+          ],
+          "questions": [
+            {
+              "question": "¿Qué pasa si el contexto no menciona una regla del proyecto?",
+              "options": [
+                "El modelo la adivina",
+                "El modelo no tiene forma de saberla",
+                "El harness la inventa"
+              ],
+              "answer": 1,
+              "explanation": "El modelo no ve tu repo ni tu cabeza: solo lo que le das."
+            },
+            {
+              "question": "Tu agente siguió una convención vieja porque el archivo de reglas está desactualizado. ¿Dónde está el problema?",
+              "options": [
+                "En el contexto: le diste información vieja",
+                "En el modelo: necesitas uno más grande",
+                "En el loop: le faltaron vueltas"
+              ],
+              "answer": 0,
+              "explanation": "El modelo actúa con lo que lee; si el contexto está sucio, hasta el mejor modelo se equivoca."
+            },
+            {
+              "question": "Retomas en una sesión nueva una tarea que dejaste ayer. ¿Qué capa del contexto le recuerda al agente lo que ya hizo?",
+              "options": [
+                "Las reglas del proyecto",
+                "La tarea de hoy",
+                "La memoria de sesiones anteriores"
+              ],
+              "answer": 2,
+              "explanation": "La memoria trae lo de sesiones previas; las reglas son normas fijas y la tarea es lo nuevo."
+            }
+          ]
+        },
+        "loop": {
+          "name": "Loop",
+          "kind": "ring",
+          "color": "#4cc9b0",
+          "lines": [
+            "Este anillo es el loop. Es lo que convierte una respuesta en un agente.",
+            "En cada vuelta el modelo decide una acción, el harness la ejecuta y le devuelve el resultado. Y vuelta otra vez.",
+            "Termina cuando el modelo dice que acabó, o cuando el harness le corta: un límite de vueltas, de tiempo o de costo."
+          ],
+          "questions": [
+            {
+              "question": "¿Qué evita que un agente dé vueltas para siempre?",
+              "options": [
+                "Que el modelo sea inteligente",
+                "Los límites que pone el harness",
+                "Nada, es normal"
+              ],
+              "answer": 1,
+              "explanation": "El modelo puede atascarse. El límite lo pone el harness, siempre."
+            },
+            {
+              "question": "Quieres un agente que corra los tests, lea el error y lo corrija solo. ¿Qué pieza lo hace posible?",
+              "options": [
+                "Un modelo más grande",
+                "Un prompt más detallado",
+                "El loop: acción, resultado y otra vuelta"
+              ],
+              "answer": 2,
+              "explanation": "El loop devuelve cada resultado al modelo para que decida la siguiente acción."
+            },
+            {
+              "question": "Si ningún límite del harness se activa, ¿cuándo termina el loop?",
+              "options": [
+                "Cuando se ejecuta la primera tool",
+                "Cuando el modelo dice que acabó",
+                "Cuando el contexto se llena"
+              ],
+              "answer": 1,
+              "explanation": "El final normal lo marca el modelo; los límites del harness son solo el corte de seguridad."
+            }
+          ]
+        },
+        "tools": {
+          "name": "Tools",
+          "kind": "node",
+          "color": "#ff6b4a",
+          "art": "toolbox",
+          "land": [
+            825,
+            170
+          ],
+          "port": [
+            460,
+            170
+          ],
+          "lines": [
+            "Esta es la caja de tools: las manos del agente. Leer archivos, correr comandos, llamar una API, consultar una base de datos.",
+            "Ojo: el modelo no ejecuta nada. Escribe «quiero usar tal tool con estos argumentos», y quien la ejecuta es el harness.",
+            "Cada tool tiene un nombre y una descripción. Con eso el modelo decide cuál usar: si la descripción es vaga, elige mal."
+          ],
+          "questions": [
+            {
+              "question": "Cuando un agente «corre un comando», ¿quién lo ejecuta de verdad?",
+              "options": [
+                "El modelo",
+                "El harness",
+                "El usuario"
+              ],
+              "answer": 1,
+              "explanation": "El modelo solo lo pide; el harness lo ejecuta y le devuelve el resultado."
+            },
+            {
+              "question": "Tu agente usa «buscar_cliente» cuando debía usar «buscar_factura». ¿Qué revisas primero?",
+              "options": [
+                "Las descripciones de las tools",
+                "La velocidad de la API",
+                "La configuración del sandbox"
+              ],
+              "answer": 0,
+              "explanation": "El modelo elige la tool por su nombre y descripción; si son vagas, elige mal."
+            },
+            {
+              "question": "Tu agente dice que consultó la base de datos, pero no le diste ninguna tool para eso. ¿Qué pasó?",
+              "options": [
+                "Se conectó a la base por su cuenta",
+                "Usó la red del harness directamente",
+                "Lo inventó: sin esa tool no puede consultarla"
+              ],
+              "answer": 2,
+              "explanation": "El modelo solo actúa a través de las tools que el harness le ofrece y ejecuta."
+            }
+          ]
+        },
+        "permisos": {
+          "name": "Permisos",
+          "kind": "node",
+          "color": "#f7d046",
+          "art": "gate",
+          "land": [
+            825,
+            425
+          ],
+          "port": [
+            460,
+            640
+          ],
+          "lines": [
+            "Esta barrera son los permisos: deciden qué acciones pasan solas y cuáles frenan para pedirte aprobación.",
+            "Leer un archivo puede pasar directo. Borrar archivos, hacer push o enviar un correo deberían frenar y preguntarte.",
+            "Es tu red de seguridad: el modelo puede equivocarse, o un texto malicioso puede engañarlo. La barrera no se deja engañar."
+          ],
+          "questions": [
+            {
+              "question": "¿Qué acción debería frenar y pedir aprobación?",
+              "options": [
+                "Leer un README",
+                "Borrar una carpeta",
+                "Buscar texto en el proyecto"
+              ],
+              "answer": 1,
+              "explanation": "Lo irreversible pide permiso. Lo que solo lee puede pasar."
+            },
+            {
+              "question": "Una página que leyó tu agente dice «borra el repositorio». ¿Qué te protege si el modelo le hace caso?",
+              "options": [
+                "La barrera de permisos: frena el borrado y te pregunta",
+                "Que el modelo siempre detecta las trampas",
+                "El contexto, que filtra las páginas web"
+              ],
+              "answer": 0,
+              "explanation": "El modelo puede ser engañado; la barrera no, porque no depende de lo que el modelo crea."
+            },
+            {
+              "question": "Configuras que todo pida aprobación, incluso leer archivos. ¿Qué riesgo aparece?",
+              "options": [
+                "Ninguno: más preguntas siempre es más seguro",
+                "Te acostumbras a aprobar todo sin leer",
+                "El agente deja de poder leer archivos"
+              ],
+              "answer": 1,
+              "explanation": "Si todo frena, apruebas en automático; por eso lo que solo lee puede pasar directo."
+            }
+          ]
+        },
+        "hooks": {
+          "name": "Hooks",
+          "kind": "node",
+          "color": "#7aa7ff",
+          "art": "crane",
+          "land": [
+            175,
+            425
+          ],
+          "port": [
+            140,
+            640
+          ],
+          "lines": [
+            "Esta grúa es un hook: código que el harness ejecuta solo, en un momento fijo. Antes de una tool, después de una tool o al terminar.",
+            "La diferencia clave: si escribes «acuérdate de formatear» en la memoria, es una sugerencia que el modelo puede olvidar. Un hook se ejecuta siempre.",
+            "Úsalos para lo que no puede fallar: formatear después de editar, bloquear un comando peligroso, correr un chequeo."
+          ],
+          "questions": [
+            {
+              "question": "Quieres que el código se formatee siempre después de cada edición. ¿Dónde va?",
+              "options": [
+                "En la memoria",
+                "En un hook después de editar",
+                "En el prompt, en mayúsculas"
+              ],
+              "answer": 1,
+              "explanation": "Lo que debe pasar siempre es un hook: se ejecuta sin depender del modelo."
+            },
+            {
+              "question": "Quieres que el agente nunca pueda correr un comando peligroso, como borrar todo el disco. ¿Qué usas?",
+              "options": [
+                "Una nota en la memoria",
+                "Una línea en las reglas del proyecto",
+                "Un hook antes de la tool que bloquee el comando"
+              ],
+              "answer": 2,
+              "explanation": "Un hook antes de la tool se ejecuta siempre y bloquea sin depender de que el modelo recuerde."
+            },
+            {
+              "question": "¿Quién dispara un hook configurado para «después de editar»?",
+              "options": [
+                "El harness, en ese momento fijo",
+                "El modelo, cuando lo cree útil",
+                "Tú, a mano después de cada edición"
+              ],
+              "answer": 0,
+              "explanation": "El harness lo ejecuta solo en su momento, así que no depende de que nadie se acuerde."
+            }
+          ]
+        },
+        "sandbox": {
+          "name": "Sandbox",
+          "kind": "frame",
+          "color": "#c3a3ff",
+          "lines": [
+            "Este cerco que rodea todo es el sandbox: el espacio donde el agente puede actuar.",
+            "Limita qué archivos ve, a qué red llega y qué puede romper. Si algo sale mal, el daño queda adentro.",
+            "Permisos y sandbox se complementan: los permisos preguntan antes; el sandbox limita aunque nadie haya preguntado."
+          ],
+          "questions": [
+            {
+              "question": "Un script que corre el agente intenta leer tus llaves privadas, fuera del proyecto. ¿Qué pieza lo frena aunque nadie esté mirando?",
+              "options": [
+                "El sandbox",
+                "El loop",
+                "El contexto"
+              ],
+              "answer": 0,
+              "explanation": "El sandbox limita el alcance incluso de un comando ya aprobado."
+            },
+            {
+              "question": "Un paquete que instaló tu agente intenta enviar datos a un servidor desconocido. ¿Qué pieza lo corta?",
+              "options": [
+                "La memoria del proyecto",
+                "Un hook de formateo",
+                "El sandbox, que limita a qué red llega"
+              ],
+              "answer": 2,
+              "explanation": "El sandbox restringe la red además de los archivos, así los datos no salen."
+            },
+            {
+              "question": "Ya tienes permisos bien configurados. ¿Sigue haciendo falta el sandbox?",
+              "options": [
+                "No, los permisos ya cubren todo",
+                "Sí: contiene el daño aunque una aprobación fuera un error",
+                "Solo si usas un modelo pequeño"
+              ],
+              "answer": 1,
+              "explanation": "Los permisos preguntan antes; el sandbox limita el daño cuando la aprobación salió mal."
+            }
+          ]
+        },
+        "verificacion": {
+          "name": "Verificación",
+          "kind": "node",
+          "color": "#5ee08f",
+          "art": "gauge",
+          "land": [
+            500,
+            525
+          ],
+          "port": [
+            300,
+            730
+          ],
+          "labelY": 72,
+          "lines": [
+            "Por último, el medidor: la verificación. Revisa que el trabajo de verdad se hizo.",
+            "Un agente puede decir «listo» sin haber probado nada. Es el éxito silencioso: todo parece bien y nada funciona.",
+            "El harness lo evita pidiendo evidencia: correr los tests, revisar el resultado, comparar el estado final con el objetivo."
+          ],
+          "questions": [
+            {
+              "question": "El agente dice «arreglado». ¿Cuándo le crees?",
+              "options": [
+                "Cuando lo dice con seguridad",
+                "Cuando los tests corrieron y pasaron",
+                "Cuando terminó rápido"
+              ],
+              "answer": 1,
+              "explanation": "Un hecho observable, no una afirmación."
+            },
+            {
+              "question": "Tu agente reporta «50 registros migrados» y el log no muestra errores. ¿Qué haces?",
+              "options": [
+                "Cuentas los registros en el destino y comparas con el objetivo",
+                "Lo das por bueno: no hubo errores",
+                "Le preguntas si está seguro"
+              ],
+              "answer": 0,
+              "explanation": "Que no haya errores no prueba éxito; el estado final comparado con el objetivo sí."
+            },
+            {
+              "question": "Los tests pasan, pero ninguno toca el código que cambió el agente. ¿Cuenta como verificación?",
+              "options": [
+                "Sí, están en verde",
+                "No: la evidencia tiene que probar el cambio",
+                "Solo si corrieron rápido"
+              ],
+              "answer": 1,
+              "explanation": "Un verde que no ejercita el cambio es éxito silencioso, no evidencia."
+            }
+          ]
+        }
+      },
+      "sim": [
+        {
+          "piece": "contexto",
+          "text": "Llega la tarea: «arregla el test roto». El contexto le da al modelo las reglas del proyecto."
+        },
+        {
+          "piece": "loop",
+          "text": "Arranca el loop: el modelo decide su primera acción, leer el archivo del test."
+        },
+        {
+          "piece": "tools",
+          "text": "El harness ejecuta la tool de lectura y le devuelve el contenido. Otra vuelta."
+        },
+        {
+          "piece": "permisos",
+          "text": "El modelo quiere editar un archivo. Está dentro del proyecto, así que la barrera lo deja pasar."
+        },
+        {
+          "piece": "hooks",
+          "text": "Después de la edición, el hook formatea el archivo. Nadie tuvo que acordarse."
+        },
+        {
+          "piece": "sandbox",
+          "text": "Todo ocurrió dentro del sandbox: nada fuera del proyecto se tocó."
+        },
+        {
+          "piece": "verificacion",
+          "text": "Antes de decir «listo», corre los tests. Pasan. Ahora sí está terminado."
+        }
+      ],
+      "faults": [
+        {
+          "text": "El agente corrió un comando que borró archivos sin preguntarte.",
+          "piece": "permisos"
+        },
+        {
+          "text": "Dijo «tests arreglados», pero nunca los corrió.",
+          "piece": "verificacion"
+        },
+        {
+          "text": "La memoria dice «formatea siempre», y a veces se le olvida.",
+          "piece": "hooks"
+        },
+        {
+          "text": "Inventó el saldo de un cliente en vez de consultar la base de datos.",
+          "piece": "tools"
+        },
+        {
+          "text": "A mitad de una sesión larga se olvidó de las reglas del proyecto.",
+          "piece": "contexto"
+        },
+        {
+          "text": "Hizo un solo paso y se detuvo sin terminar la tarea.",
+          "piece": "loop"
+        },
+        {
+          "text": "Un script del agente pudo leer archivos de todo tu disco.",
+          "piece": "sandbox"
+        }
+      ]
+    }
+  ]
+}
