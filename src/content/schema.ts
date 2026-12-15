@@ -76,7 +76,7 @@ export const worldSchema = z.object({
   icon: text,
   skills: z.array(text),
   upcoming: z.array(text),
-  placement: z.array(choiceSchema).length(3),
+  placement: z.array(choiceSchema).min(3),
   lessons: z.array(z.object({
     id: text,
     title: text,

@@ -71,3 +71,15 @@ describe('progreso guardado', () => {
     expect(readImport('no es json')).toBeNull();
   });
 });
+
+describe('draw', () => {
+  it('saca hasta n elementos del banco, sin repetir y sin pasarse del banco', async () => {
+    const { draw } = await import('../../shared/shuffle');
+    const bank = [1, 2, 3, 4, 5, 6, 7, 8];
+    const round = draw(bank, 4);
+    expect(round).toHaveLength(4);
+    expect(new Set(round).size).toBe(4);
+    expect(round.every(n => bank.includes(n))).toBe(true);
+    expect(draw([1, 2], 4)).toHaveLength(2);
+  });
+});

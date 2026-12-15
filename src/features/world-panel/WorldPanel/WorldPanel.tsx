@@ -1,6 +1,6 @@
 import type { World } from '../../../content';
 import { useGame } from '../../progress/GameProvider';
-import { nextLesson, worldScore } from '../../progress/rules';
+import { PLACEMENT_PER_WORLD, nextLesson, worldScore } from '../../progress/rules';
 import { IconBadge } from '../../map/icons';
 import './WorldPanel.css';
 
@@ -37,7 +37,7 @@ function StartPanel({ worlds, actions }: { worlds: readonly World[]; actions: Pa
       </div>
       <p>No es para sacar 10: es para saber dónde empiezas de verdad. Cada respuesta trae su explicación, así que ya aprendes algo en el examen.</p>
       <div className="chips">
-        {worlds.map(w => <span key={w.id} style={{ color: w.color }}>{w.short}: {progress.place[w.id] != null ? `${progress.place[w.id]}/3` : '—'}</span>)}
+        {worlds.map(w => <span key={w.id} style={{ color: w.color }}>{w.short}: {progress.place[w.id] != null ? `${progress.place[w.id]}/${PLACEMENT_PER_WORLD}` : '—'}</span>)}
       </div>
       <div className="row">
         <button className="btn" onClick={() => actions.placement(pending.length ? pending : worlds)}>{label}</button>
@@ -58,7 +58,7 @@ function WorldDetail({ world, actions }: { world: World; actions: PanelActions }
       </div>
       <div className="chips">{world.skills.map(s => <span key={s}>{s}</span>)}</div>
       <div className="row">
-        <button className="btn ghost" onClick={() => actions.placement([world])}>{placed != null ? `Repetir examen de nivel (${placed}/3)` : 'Examen de nivel · 3 preguntas'}</button>
+        <button className="btn ghost" onClick={() => actions.placement([world])}>{placed != null ? `Repetir examen de nivel (${placed}/${PLACEMENT_PER_WORLD})` : `Examen de nivel · ${PLACEMENT_PER_WORLD} preguntas`}</button>
       </div>
       {world.explorable.map(x => <ExplorableCard key={x.id} world={world} xid={x.id} onOpen={() => actions.explore(world, x.id)} />)}
       {world.lessons.length ? <LessonList world={world} actions={actions} /> : <Upcoming world={world} />}

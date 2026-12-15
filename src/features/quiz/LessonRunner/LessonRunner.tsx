@@ -4,7 +4,8 @@ import { Burst } from '../../../shared/Burst/Burst';
 import { Modal, Step } from '../../../shared/Modal/Modal';
 import { RichText } from '../../../shared/RichText/RichText';
 import { useGame } from '../../progress/GameProvider';
-import { lessonGain, lessonStars, nextLesson } from '../../progress/rules';
+import { LESSON_ROUND, lessonGain, lessonStars, nextLesson } from '../../progress/rules';
+import { draw } from '../../../shared/shuffle';
 import { Challenge } from '../Challenge/Challenge';
 
 interface Props {
@@ -17,11 +18,12 @@ interface Props {
 
 const starText = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
-/** Una lección: primero las tarjetas, después los retos. Las estrellas salen de los errores. */
+/** Una lección: primero las tarjetas, después unos retos al azar del banco. Las estrellas salen de los errores. */
 export function LessonRunner({ world, index, onLesson, onMission, onClose }: Props) {
   const game = useGame();
   const lesson = world.lessons[index]!;
-  const total = lesson.cards.length + lesson.challenges.length;
+  const [challenges] = useState(() => draw(lesson.challenges, LESSON_ROUND));
+  const total = lesson.cards.length + challenges.length;
   const [k, setK] = useState(0);
   const [misses, setMisses] = useState(0);
   const [result, setResult] = useState<{ stars: number; gain: number } | null>(null);
@@ -79,7 +81,7 @@ export function LessonRunner({ world, index, onLesson, onMission, onClose }: Pro
     );
   }
 
-  const challenge = lesson.challenges[k - lesson.cards.length]!;
+  const challenge = challenges[k - lesson.cards.length]!;
   return (
     <Modal label={lesson.title} onClose={onClose}>
       <Step kick={`${kick} · Reto`} pct={pct} title={challenge.question}>

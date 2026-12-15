@@ -14,6 +14,11 @@ export function levelProgress(xp: number): number {
 
 export const PLACEMENT_XP_PER_HIT = 10;
 
+/** Cuántas preguntas salen en cada ronda; el resto del banco queda para la próxima vez. */
+export const PLACEMENT_PER_WORLD = 3;
+export const LESSON_ROUND = 4;
+export const PIECE_ROUND = 3;
+
 export function lessonStars(misses: number): 1 | 2 | 3 {
   return misses === 0 ? 3 : misses === 1 ? 2 : 1;
 }
@@ -49,7 +54,7 @@ export function diagGain(previous: number | null, ok: number): number {
 export function worldScore(world: World, p: Progress): number | null {
   const parts: [number, number][] = [];
   const placed = p.place[world.id];
-  if (placed != null) parts.push([(placed / 3) * 10, 1]);
+  if (placed != null) parts.push([(placed / PLACEMENT_PER_WORLD) * 10, 1]);
   const done = world.lessons.filter(l => p.stars[l.id]);
   if (done.length) parts.push([(done.reduce((a, l) => a + (p.stars[l.id] ?? 0), 0) / (done.length * 3)) * 10, 1.5]);
   const mission = p.bosses[world.id];

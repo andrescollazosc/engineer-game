@@ -7,9 +7,9 @@ describe('contenido', () => {
     expect(WORLDS.map(w => w.id)).toEqual(['disc', 'spec', 'agent', 'eval', 'ship', 'react']);
   });
 
-  it('cada pieza del Mundo Harness trae tres preguntas', () => {
+  it('cada pieza del Mundo Harness trae preguntas para varias rondas', () => {
     const harness = WORLDS.find(w => w.id === 'agent')!.explorable[0]!;
-    for (const id of harness.order) expect(harness.pieces[id]!.questions).toHaveLength(3);
+    for (const id of harness.order) expect(harness.pieces[id]!.questions.length).toBeGreaterThanOrEqual(3);
   });
 
   it('rechaza una respuesta que apunta fuera de las opciones', () => {

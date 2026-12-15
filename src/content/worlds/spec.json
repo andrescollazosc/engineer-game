@@ -7,20 +7,16 @@
   "skills": [
     "Specification-Driven Development"
   ],
-  "upcoming": [
-    "Criterios de aceptación verificables",
-    "Specs que un agente puede ejecutar",
-    "Decidir qué no se construye"
-  ],
+  "upcoming": [],
   "placement": [
     {
       "type": "mc",
       "question": "¿Cuál es el mejor criterio de aceptación?",
       "options": [
-        "La pantalla debe ser rápida",
+        "La lista de facturas carga rápido para todos los clientes, incluso los que tienen muchas facturas",
         "Dado un cliente con 500 facturas, cuando abre la lista, ve la primera página en menos de 2 s",
-        "El usuario debe estar contento",
-        "Funciona en todos los navegadores"
+        "Cuando un cliente abre la lista de facturas, la carga se siente fluida y sin esperas molestas",
+        "La lista de facturas funciona bien en todos los navegadores y dispositivos que usan los clientes"
       ],
       "answer": 1,
       "explanation": "Un buen criterio se puede verificar con un resultado observable: contexto, acción y resultado medible."
@@ -29,10 +25,10 @@
       "type": "mc",
       "question": "Vas a darle una spec a un agente para que implemente algo. ¿Qué no puede faltar?",
       "options": [
-        "Solo el título del ticket",
+        "El título y la descripción del ticket, que ya resumen lo que el cliente pidió",
         "Contexto, restricciones, ejemplos de entrada y salida, y lo que no debe hacer",
-        "Una lista de archivos para cambiar",
-        "La fecha de entrega"
+        "La lista de archivos a cambiar y el nombre de cada función que debe tocar",
+        "La fecha de entrega y la prioridad, para que sepa cuánto esfuerzo dedicarle"
       ],
       "answer": 1,
       "explanation": "El agente solo sabe lo que le das. Los límites y los ejemplos evitan que expanda el alcance o adivine."
@@ -41,16 +37,1679 @@
       "type": "mc",
       "question": "A mitad de la implementación descubres un caso que la spec no contemplaba. ¿Qué haces?",
       "options": [
-        "Lo resuelvo como me parece y sigo",
+        "Lo resuelvo como me parece razonable y lo explico en el PR",
         "Lo anoto, lo consulto o decido, y actualizo la spec",
-        "Lo ignoro",
-        "Abro tres tickets nuevos"
+        "Lo dejo fuera por ahora, ya que la spec no lo menciona",
+        "Abro un ticket aparte y sigo con lo que dice la spec"
       ],
       "answer": 1,
       "explanation": "La spec es el contrato. Si cambia en silencio, el review y el QA verifican otra cosa."
+    },
+    {
+      "type": "mc",
+      "question": "El gerente de una clínica pide «una app de recordatorios». ¿Qué averiguas primero?",
+      "options": [
+        "Qué framework y qué plataforma conviene usar para la app",
+        "Cuántas pantallas va a tener y qué debe mostrar cada una",
+        "Qué pasa hoy, a quién le afecta y cuánto cuesta",
+        "Para qué fecha la necesita y cuánto presupuesto tiene"
+      ],
+      "answer": 2,
+      "explanation": "Entender el dolor (cuántos pacientes faltan y cuánto le cuesta a la clínica) permite comparar soluciones. Quizá un SMS automático lo resuelve sin construir una app."
+    },
+    {
+      "type": "mc",
+      "question": "¿Para qué sirve la sección de «no objetivos» de una spec?",
+      "options": [
+        "Para dejar escrito lo que decidimos no hacer en esta entrega",
+        "Para listar los bugs conocidos del sistema",
+        "Para anotar las ideas descartadas para siempre",
+        "Para registrar lo que el cliente rechazó en la demo"
+      ],
+      "answer": 0,
+      "explanation": "Un no objetivo es una idea válida que queda fuera de esta entrega, no necesariamente para siempre. Escribirla evita que entre sin que nadie lo decida."
+    },
+    {
+      "type": "mc",
+      "question": "¿Qué formato ayuda a escribir criterios que después se convierten casi directo en tests?",
+      "options": [
+        "Una lista de las pantallas involucradas",
+        "Historias de usuario sin más detalle",
+        "Un diagrama de la arquitectura",
+        "Dado… cuando… entonces…, con datos concretos"
+      ],
+      "answer": 3,
+      "explanation": "Contexto, acción y resultado observable con datos reales: eso es exactamente lo que necesita un test para preparar, ejecutar y comprobar."
+    },
+    {
+      "type": "mc",
+      "question": "Además de los campos de la respuesta, ¿qué debe incluir el contrato de un endpoint?",
+      "options": [
+        "El nombre de quien lo programa",
+        "Los errores posibles y qué significa cada uno",
+        "El lenguaje en que está escrito",
+        "La cantidad estimada de líneas de código"
+      ],
+      "answer": 1,
+      "explanation": "Los errores también son salida. Si no están en el contrato, cada lado imagina los suyos y la integración se rompe justo en los casos difíciles."
+    },
+    {
+      "type": "mc",
+      "question": "¿Cuál es la mejor forma de partir «checkout con cupones» en tareas?",
+      "options": [
+        "Por capas: toda la base de datos, luego toda la API, luego toda la pantalla",
+        "Una sola tarea grande para no perder el contexto",
+        "Rebanadas de punta a punta: cupón fijo, luego porcentaje, luego vencimiento",
+        "Una tarea por cada persona del equipo"
+      ],
+      "answer": 2,
+      "explanation": "Cada rebanada vertical funciona completa y se puede comprobar sola. Partir por capas deja todo a medias hasta la última tarea, y los problemas aparecen tarde."
+    },
+    {
+      "type": "mc",
+      "question": "En la spec escribes: «Suponemos que un pedido tiene una sola dirección de entrega». ¿Por qué conviene dejarlo escrito?",
+      "options": [
+        "Porque si es falsa, alguien puede verlo y corregirla antes de construir",
+        "Porque así el código queda más corto",
+        "Porque las suposiciones escritas ya no necesitan revisión",
+        "Porque reemplaza a los criterios de aceptación"
+      ],
+      "answer": 0,
+      "explanation": "Una suposición escondida termina decidida por el código. Escrita, cualquiera que conozca el negocio puede decir «no, hay pedidos con dos direcciones» a tiempo."
+    },
+    {
+      "type": "mc",
+      "question": "Le das a un agente la spec de una función. ¿Qué le permite comprobar por sí mismo si terminó?",
+      "options": [
+        "Una descripción detallada del comportamiento esperado, paso a paso",
+        "Todo el historial del proyecto y las decisiones de diseño previas",
+        "Una fecha de entrega clara y una lista de los archivos a tocar",
+        "Criterios convertibles en tests y el comando para correrlos"
+      ],
+      "answer": 3,
+      "explanation": "Con tests y un comando, el agente puede verificar su trabajo en el loop en vez de declarar «listo» a ojo. Sin eso, la única verificación eres tú al final."
+    },
+    {
+      "type": "mc",
+      "question": "Un hotfix agregó un campo nuevo a la API. Tres meses después, ¿qué habría evitado que la spec quedara desactualizada?",
+      "options": [
+        "Revisar todas las specs una vez al año",
+        "Actualizar la spec en el mismo cambio que el código",
+        "Borrar la spec cuando la función sale a producción",
+        "Asumir que el código es la única documentación"
+      ],
+      "answer": 1,
+      "explanation": "Si spec y código cambian juntos, nunca se separan. Revisiones periódicas llegan tarde, y sin spec el próximo agente o persona no sabe qué es intencional."
+    },
+    {
+      "type": "mc",
+      "question": "Quedan dos semanas y la spec tiene 8 criterios, pero solo caben 5. ¿Qué haces?",
+      "options": [
+        "Avanzo con los 8 en paralelo y entrego lo que alcance de cada uno",
+        "Hago los 8 completos recortando los tests y la revisión de código",
+        "Priorizo con quien decide, paso 3 a no objetivos y actualizo la spec",
+        "Elijo yo los 5 más fáciles, los termino y aviso del resto al final"
+      ],
+      "answer": 2,
+      "explanation": "Recortar es elegir qué se entrega completo. Hacerlo con quien decide el producto y dejarlo escrito mantiene el alcance honesto y visible para todos."
     }
   ],
-  "lessons": [],
-  "mission": null,
-  "explorable": []
+  "lessons": [
+    {
+      "id": "s1",
+      "title": "El problema antes que la solución",
+      "cards": [
+        "Una spec empieza por el **problema**: qué le duele a quién, con qué frecuencia y cuánto cuesta. Si arrancas por la solución, ya no puedes compararla con otras.",
+        "Un buen enunciado tiene **quién, situación y costo**: «Los recepcionistas pasan 2 horas al día llamando a pacientes para confirmar citas». Sin adjetivos y sin mencionar tecnología.",
+        "Todo problema necesita una **señal de éxito**: cómo sabremos que dejó de doler. Mide el resultado (menos citas perdidas), no la entrega (la función ya está en producción).",
+        "Cuando llega un pedido, pregunta **por qué** hasta llegar al dolor real. Muchas veces lo que te piden es solo una de varias soluciones posibles, y no la más barata."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Es un problema o ya es una solución?",
+          "categories": [
+            "Problema",
+            "Solución"
+          ],
+          "items": [
+            [
+              "Los repartidores esperan 15 minutos en cada restaurante",
+              0
+            ],
+            [
+              "Agregar notificaciones push para el repartidor",
+              1
+            ],
+            [
+              "La mitad de los carritos se abandonan en el paso de pago",
+              0
+            ],
+            [
+              "Cambiar de proveedor de pagos",
+              1
+            ],
+            [
+              "Los pacientes faltan a 1 de cada 5 citas",
+              0
+            ],
+            [
+              "Crear un chatbot de soporte",
+              1
+            ]
+          ],
+          "explanation": "Un problema describe un dolor que se puede medir. Una solución ya eligió cómo atacarlo, y deja fuera todas las demás opciones."
+        },
+        {
+          "type": "mc",
+          "question": "Problema: los pacientes faltan a 1 de cada 5 citas. ¿Cuál es la mejor señal de éxito?",
+          "options": [
+            "Que se envíen recordatorios a todos los pacientes",
+            "Que las faltas bajen a 1 de cada 10 en tres meses",
+            "Que la función salga antes de fin de mes",
+            "Que los pacientes califiquen bien la app"
+          ],
+          "answer": 1,
+          "explanation": "Mide si el dolor bajó. Enviar recordatorios es la entrega: podrías enviarlos todos y que la gente siga faltando."
+        },
+        {
+          "type": "bug",
+          "question": "Este enunciado de problema tiene una línea que ya es una solución disfrazada. Toca la línea culpable.",
+          "options": [
+            "Quién: recepcionistas de la clínica",
+            "Situación: confirman cada cita por teléfono el día anterior",
+            "Costo: 2 horas diarias por recepcionista y 20% de citas perdidas",
+            "Problema: la clínica no tiene recordatorios por WhatsApp",
+            "Éxito: citas perdidas por debajo del 10% en tres meses"
+          ],
+          "answer": 3,
+          "explanation": "«No tener X» describe la ausencia de una solución elegida de antemano. El problema real es el tiempo perdido y las citas a las que nadie llega."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué hace fuerte un enunciado de problema? (elige todas las que apliquen)",
+          "options": [
+            "Nombra a quién le pasa",
+            "Da un costo o una frecuencia medible",
+            "Propone la tecnología a usar",
+            "Describe cómo se hace hoy",
+            "Usa palabras como «lento» o «molesto»"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Quién, situación actual y costo se pueden verificar. La tecnología ya es solución, y los adjetivos no se pueden medir ni comparar."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo llegas de un pedido al problema que vas a especificar.",
+          "options": [
+            "Recibir el pedido tal como llega",
+            "Preguntar qué pasa hoy y a quién le afecta",
+            "Medir cuánto cuesta ese dolor",
+            "Escribir el problema sin mencionar la solución",
+            "Definir la señal de éxito"
+          ],
+          "explanation": "Primero entiendes y mides; recién entonces puedes escribir el problema limpio y decidir qué número dirá que se resolvió."
+        },
+        {
+          "type": "mc",
+          "question": "Te piden «un dashboard de ventas». Preguntas para qué y te responden: «para saber cada lunes qué productos se agotaron». ¿Qué cambia?",
+          "options": [
+            "Nada de fondo: ya sabes qué gráfico poner primero en el dashboard",
+            "Ya conoces el problema, y quizá un correo semanal con los agotados alcance",
+            "Que el dashboard necesita un filtro por semana y alertas de inventario",
+            "Que conviene pedir acceso al inventario antes de diseñar las pantallas"
+          ],
+          "answer": 1,
+          "explanation": "Con el problema a la vista aparecen soluciones más baratas. El dashboard sigue siendo una opción, pero ya no la única."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cuál de estas métricas mide el resultado y no la entrega?",
+          "options": [
+            "Se publicaron 4 pantallas nuevas",
+            "Se cerraron 12 tickets en el sprint",
+            "Encontrar un pedido pasó de 8 minutos a 1",
+            "Se escribieron 300 tests nuevos"
+          ],
+          "answer": 2,
+          "explanation": "Las otras miden actividad del equipo. Solo el tiempo para encontrar un pedido dice si al usuario le dejó de doler."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué parte del enunciado es cada frase?",
+          "categories": [
+            "Quién y situación",
+            "Costo",
+            "Señal de éxito"
+          ],
+          "items": [
+            [
+              "Los clientes buscan en su correo el estado de su pedido",
+              0
+            ],
+            [
+              "Soporte recibe 40 consultas al día de «¿dónde está mi pedido?»",
+              1
+            ],
+            [
+              "Las consultas de estado bajan a menos de 10 al día",
+              2
+            ],
+            [
+              "Los repartidores reportan las entregas en papel al final del turno",
+              0
+            ],
+            [
+              "Se pierden 3 entregas por semana por datos mal copiados",
+              1
+            ]
+          ],
+          "explanation": "La situación cuenta qué pasa hoy, el costo dice cuánto duele y la señal de éxito fija el número que dirá que se resolvió."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Criterios de aceptación verificables",
+      "cards": [
+        "Un criterio de aceptación responde con **sí o no** a la pregunta «¿está terminado?». Si dos personas pueden opinar distinto, no es un criterio: es un deseo.",
+        "El formato **Dado / cuando / entonces** obliga a poner contexto, acción y resultado observable con datos concretos. Así el criterio es casi un test escrito en español.",
+        "Los bugs viven en los **bordes**: vacío, uno, muchísimos, duplicados, caracteres raros, zona horaria, sin permiso. Recorre esa lista en cada función.",
+        "Lo no funcional también se verifica: «rápido» pasa a ser «el 95% de las búsquedas responde en menos de 300 ms con 10.000 productos»."
+      ],
+      "challenges": [
+        {
+          "type": "bug",
+          "question": "Uno de estos criterios del checkout no se puede verificar. Toca la línea culpable.",
+          "options": [
+            "Dado un carrito vacío, cuando intento pagar, entonces veo «Tu carrito está vacío»",
+            "Dado un cupón vencido, cuando lo aplico, entonces el total no cambia y veo el motivo",
+            "Dado un pago aprobado, cuando vuelvo a la tienda, entonces el carrito está vacío",
+            "El proceso de pago debe ser intuitivo para cualquier persona",
+            "Dado un pago rechazado, cuando vuelvo al carrito, entonces conservo los productos"
+          ],
+          "answer": 3,
+          "explanation": "«Intuitivo» depende de quién lo juzgue. Si importa, se vuelve verificable: «en una prueba con 5 usuarios, 4 terminan la compra sin ayuda»."
+        },
+        {
+          "type": "mc",
+          "question": "Reescribe «la búsqueda debe ser rápida». ¿Cuál queda verificable?",
+          "options": [
+            "La búsqueda debe responder rápido incluso con muchos productos cargados",
+            "La búsqueda debe sentirse instantánea para el usuario en cualquier catálogo",
+            "Con 10.000 productos, el 95% de las búsquedas responde en menos de 300 ms",
+            "La búsqueda debe ser al menos tan rápida como la de la competencia"
+          ],
+          "answer": 2,
+          "explanation": "Tiene volumen de datos, porcentaje y umbral: se mide con una prueba y da sí o no. Las otras siguen dependiendo de una opinión."
+        },
+        {
+          "type": "multi",
+          "question": "Función: subir foto de perfil. ¿Qué casos borde conviene cubrir? (elige todas las que apliquen)",
+          "options": [
+            "Un archivo de 0 bytes",
+            "Una imagen de 40 MB",
+            "Un PDF renombrado a .jpg",
+            "Una foto JPG de 200 KB",
+            "Dos subidas seguidas muy rápido"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "La foto JPG de 200 KB es el camino feliz, no un borde. Vacío, enorme, tipo falso y concurrencia son donde suelen aparecer los bugs."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo conviertes un deseo en un criterio verificable.",
+          "options": [
+            "Tomar el deseo: «que el reporte sea correcto»",
+            "Preguntar qué significa correcto con un ejemplo real",
+            "Fijar el contexto con datos concretos",
+            "Escribir la acción del usuario",
+            "Escribir el resultado observable que se comprueba con sí o no"
+          ],
+          "explanation": "El ejemplo real baja el deseo a tierra. Después se arma el criterio en el orden Dado, cuando, entonces."
+        },
+        {
+          "type": "match",
+          "question": "¿Es un criterio verificable o un deseo?",
+          "categories": [
+            "Verificable",
+            "Deseo"
+          ],
+          "items": [
+            [
+              "Al cancelar, el pedido pasa a «cancelado» y se libera el stock",
+              0
+            ],
+            [
+              "La app debe verse moderna",
+              1
+            ],
+            [
+              "Un usuario sin rol de administrador recibe 403 al borrar un producto",
+              0
+            ],
+            [
+              "Los mensajes de error deben ser claros",
+              1
+            ],
+            [
+              "El correo de confirmación llega en menos de 1 minuto",
+              0
+            ],
+            [
+              "La pantalla debe funcionar bien en celulares",
+              1
+            ]
+          ],
+          "explanation": "Los verificables tienen un resultado observable y concreto. Los deseos usan palabras como «moderna», «claros» o «bien», que cada quien interpreta distinto."
+        },
+        {
+          "type": "mc",
+          "question": "Tu criterio dice «el reporte muestra las ventas del día». Un cliente en otra zona horaria ve ventas de ayer. ¿Qué faltó?",
+          "options": [
+            "Probar el reporte a mano con datos reales antes de publicarlo",
+            "Definir en el criterio qué zona horaria marca el inicio del día",
+            "Guardar las fechas de las ventas en UTC en la base de datos",
+            "Mostrar en el reporte la fecha y hora exacta de cada venta registrada"
+          ],
+          "answer": 1,
+          "explanation": "«Del día» es ambiguo sin zona horaria. Es un borde clásico: el criterio debe fijarlo, por ejemplo «día según la zona horaria de la tienda»."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cuántos criterios necesita una función?",
+          "options": [
+            "Uno solo, redactado de forma general para que cubra todos los casos",
+            "Un número fijo, por ejemplo tres, para que todas las funciones sean parejas",
+            "Los que cubran el caso normal y los bordes que importan",
+            "Uno por cada archivo o componente que se va a modificar"
+          ],
+          "answer": 2,
+          "explanation": "Un criterio general no se puede verificar, y un número fijo no responde al riesgo. Cubre el camino feliz y los bordes donde un error duele, sin repetir casos."
+        },
+        {
+          "type": "mc",
+          "question": "Un criterio dice: «Dado un usuario con 3 pedidos, cuando exporta su historial, entonces el archivo es correcto». ¿Qué parte está floja?",
+          "options": [
+            "El «dado»: con 3 pedidos no se prueba un historial realista",
+            "El «cuando»: no dice desde qué pantalla se hace la exportación",
+            "Ninguna: tiene contexto, acción y resultado, como pide el formato",
+            "El «entonces»: «correcto» no se comprueba con sí o no"
+          ],
+          "answer": 3,
+          "explanation": "Contexto y acción están claros. El resultado debería decir qué se ve: «el archivo tiene 3 filas más el encabezado, con fecha, número y total»."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Alcance: decidir qué no se construye",
+      "cards": [
+        "El alcance dice qué entra en esta entrega. Lo más valioso son los **no objetivos**: ideas buenas que decidimos dejar fuera por ahora, escritas para que nadie las cuele sin discutir.",
+        "Recortar no es hacer todo a medias: es elegir la **porción más pequeña que resuelve el problema** y entregarla completa. Lo demás espera evidencia de que hace falta.",
+        "Cuando llega un pedido a mitad de camino hay tres salidas: **entra y sale otra cosa**, va a la siguiente entrega, o se descarta. La que no existe es «entra gratis»."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "Problema: soporte recibe 40 consultas al día de «¿dónde está mi pedido?». Hay dos semanas. ¿Qué entra y qué queda como no objetivo?",
+          "categories": [
+            "Objetivo",
+            "No objetivo"
+          ],
+          "items": [
+            [
+              "Ver el estado actual del pedido",
+              0
+            ],
+            [
+              "Recibir un aviso cuando el pedido sale a reparto",
+              0
+            ],
+            [
+              "Ver al repartidor en un mapa en tiempo real",
+              1
+            ],
+            [
+              "Cambiar la dirección de entrega después de pagar",
+              1
+            ],
+            [
+              "Ver la fecha estimada de entrega",
+              0
+            ]
+          ],
+          "explanation": "Entra lo que responde directo a «¿dónde está mi pedido?». El mapa y el cambio de dirección son buenas ideas, pero cuestan mucho más y no son necesarios para bajar las consultas."
+        },
+        {
+          "type": "mc",
+          "question": "Faltan 3 días para entregar y el cliente pide agregar pago en cuotas. ¿Qué respondes?",
+          "options": [
+            "Lo agrego y muevo la fecha de entrega lo que haga falta",
+            "Lo hago en paralelo, sin tocar el plan, para no retrasar nada",
+            "Propongo cambiarlo por otra cosa o moverlo a la siguiente entrega",
+            "Le explico que la spec ya está cerrada y que no se puede cambiar"
+          ],
+          "answer": 2,
+          "explanation": "Lo nuevo nunca entra gratis: o desplaza algo o espera. Negarlo para siempre tampoco corresponde; es una decisión de prioridad, no un no definitivo."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo recortas una spec que no cabe en el tiempo disponible.",
+          "options": [
+            "Volver al problema y a su señal de éxito",
+            "Marcar qué criterios son indispensables para esa señal",
+            "Mover el resto a no objetivos con su motivo",
+            "Confirmar el recorte con quien decide el producto",
+            "Actualizar la spec y avisar al equipo"
+          ],
+          "explanation": "La señal de éxito es la vara para decidir qué es indispensable. El recorte se confirma con quien decide y queda escrito, no en una conversación."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué buenos motivos hay para dejar algo como no objetivo? (elige todas las que apliquen)",
+          "options": [
+            "No ayuda a la señal de éxito de esta entrega",
+            "Depende de una decisión que todavía no existe",
+            "Es aburrido de programar",
+            "Queremos datos de uso antes de invertir en eso",
+            "A alguien del equipo no le gusta la idea"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Los buenos motivos tienen que ver con el problema, las dependencias y la evidencia. El gusto personal no es un criterio de alcance."
+        },
+        {
+          "type": "bug",
+          "question": "Esta sección de alcance para confirmar citas por SMS se contradice. Toca la línea culpable.",
+          "options": [
+            "Objetivo: el paciente confirma o cancela su cita respondiendo el SMS",
+            "Objetivo: la recepción ve en su agenda qué citas se confirmaron",
+            "No objetivo: reprogramar la cita desde el SMS",
+            "No objetivo: recordatorios por correo, por ahora",
+            "No objetivo: que la recepción vea las confirmaciones en la agenda"
+          ],
+          "answer": 4,
+          "explanation": "La última línea saca del alcance algo que el segundo objetivo incluye. Una contradicción así termina decidida por quien programe, no por quien define el producto."
+        },
+        {
+          "type": "mc",
+          "question": "¿Por qué escribir un no objetivo en vez de simplemente no hacerlo?",
+          "options": [
+            "Porque así queda prohibido construirlo, tanto en esta entrega como en las siguientes",
+            "Porque deja la decisión visible y evita que alguien lo agregue creyendo que faltaba",
+            "Porque una spec con no objetivos se ve más completa y profesional ante el cliente",
+            "Porque cualquier metodología ágil exige esa sección para dar la spec por cerrada"
+          ],
+          "answer": 1,
+          "explanation": "Sin escribirlo, alguien puede ver el hueco y llenarlo de buena fe, o un cliente puede esperarlo. Escrito, se discute una vez y queda claro para todos."
+        },
+        {
+          "type": "mc",
+          "question": "Quieres saber si los clientes de la tienda pagarían una suscripción mensual. ¿Cuál es el alcance más pequeño que sirve?",
+          "options": [
+            "Un botón «Suscribirme» que registra el interés y abre una lista de espera",
+            "El sistema completo de suscripciones con cobro recurrente",
+            "Una encuesta al equipo interno sobre la idea",
+            "Copiar las suscripciones de otra tienda tal cual"
+          ],
+          "answer": 0,
+          "explanation": "La pregunta es si hay demanda. Un botón que mide interés la responde en días; construir el cobro recurrente primero arriesga semanas en algo que quizá nadie quiere."
+        },
+        {
+          "type": "mc",
+          "question": "Un pedido nuevo sí es indispensable para la señal de éxito, pero no alcanza el tiempo. ¿Qué haces?",
+          "options": [
+            "Lo agrego y mantengo el resto del alcance y la fecha como estaban",
+            "Lo dejo para la próxima entrega, porque llegó después de cerrar la spec",
+            "Saco un criterio menos importante y lo registro en la spec",
+            "Lo agrego y trabajo horas extra para llegar sin avisar a nadie"
+          ],
+          "answer": 2,
+          "explanation": "Si es indispensable, entra; y como el tiempo es fijo, algo sale. Dejarlo escrito mantiene la spec como reflejo real de lo que se va a entregar."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Contratos y preguntas abiertas",
+      "cards": [
+        "El **contrato** fija la forma exacta de lo que entra y sale: campos, tipos, formatos, obligatorios y errores. Es lo que permite trabajar en paralelo sin chocar.",
+        "Los **errores son parte del contrato**: qué código, qué cuerpo y qué significa cada uno. Un error sin documentar obliga al otro lado a adivinar.",
+        "Cambiar un contrato en uso es delicado: **agregar un campo opcional** no rompe a nadie; renombrar o quitar uno sí. Por eso se agrega lo nuevo, se depreca lo viejo y se quita después.",
+        "Lo que aún no sabes va como **pregunta abierta con dueño y fecha**. Una suposición escondida la termina decidiendo el código; una pregunta escrita la decide una persona."
+      ],
+      "challenges": [
+        {
+          "type": "bug",
+          "question": "Este contrato para cancelar un pedido tiene una línea que deja al cliente adivinando. Toca la línea culpable.",
+          "options": [
+            "POST /pedidos/{id}/cancelar",
+            "Entrada: motivo (texto, opcional, máximo 200 caracteres)",
+            "200: estado «cancelado» y reembolso como número con 2 decimales",
+            "404: el pedido no existe o no es tuyo",
+            "409: algo salió mal"
+          ],
+          "answer": 4,
+          "explanation": "«Algo salió mal» no dice cuándo ocurre ni qué hacer. Debería decir, por ejemplo, «409: el pedido ya salió a reparto y no se puede cancelar»."
+        },
+        {
+          "type": "match",
+          "question": "¿Este cambio a un contrato que ya está en uso es compatible o rompe a los clientes actuales?",
+          "categories": [
+            "Compatible",
+            "Rompe"
+          ],
+          "items": [
+            [
+              "Agregar un campo opcional a la respuesta",
+              0
+            ],
+            [
+              "Renombrar «total» a «monto»",
+              1
+            ],
+            [
+              "Volver obligatorio un campo de entrada que era opcional",
+              1
+            ],
+            [
+              "Agregar un endpoint nuevo",
+              0
+            ],
+            [
+              "Cambiar la fecha de texto AAAA-MM-DD a un número",
+              1
+            ],
+            [
+              "Aceptar un parámetro de filtro nuevo y opcional",
+              0
+            ]
+          ],
+          "explanation": "Lo que solo agrega opciones no afecta a quien ya usa el contrato. Renombrar, cambiar tipos o volver algo obligatorio rompe a clientes que no se actualizaron."
+        },
+        {
+          "type": "mc",
+          "question": "La app móvil y la API se publican en fechas distintas. Necesitas cambiar «precio» por «precio_con_impuestos». ¿Qué haces?",
+          "options": [
+            "Renombro el campo en la API y coordino que la app nueva salga el mismo día",
+            "Agrego el campo nuevo, mantengo el viejo y lo quito cuando la app ya no lo use",
+            "Dejo el nombre «precio» y cambio su valor para que ya incluya los impuestos",
+            "Agrego el campo nuevo y quito el viejo en la misma versión de la API"
+          ],
+          "answer": 1,
+          "explanation": "Mientras convivan versiones viejas de la app, el campo viejo tiene que seguir ahí. Cambiar su significado en silencio es peor: nada falla, pero los montos quedan mal."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué debe decir el contrato sobre un campo «fecha_entrega»? (elige todas las que apliquen)",
+          "options": [
+            "El formato, por ejemplo AAAA-MM-DD",
+            "La zona horaria en que se interpreta",
+            "Si es obligatorio o puede faltar",
+            "Quién lo pidió en la reunión",
+            "Qué pasa si llega una fecha en el pasado"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Formato, zona horaria, obligatoriedad y validación definen cómo lo leen ambos lados. Quién lo pidió es historia del proyecto, no parte del contrato."
+        },
+        {
+          "type": "order",
+          "question": "Ordena la vida de una pregunta abierta.",
+          "options": [
+            "Detectar algo que no sabes al escribir la spec",
+            "Escribirla como pregunta, no como suposición",
+            "Asignarle un dueño y una fecha",
+            "El dueño toma la decisión",
+            "La respuesta pasa a la spec y la pregunta se cierra"
+          ],
+          "explanation": "La pregunta nace al especificar y muere cuando su respuesta vive en la spec. Sin dueño ni fecha, se queda abierta hasta que el código la decide por accidente."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cuál es una pregunta abierta bien escrita?",
+          "options": [
+            "¿Cómo deberían funcionar los reembolsos de pedidos cancelados? Lo vemos en la próxima reunión",
+            "Reembolsos de pedidos cancelados: pendiente de definir con el equipo, antes del jueves",
+            "¿El reembolso de un pedido cancelado incluye el envío? Dueño: producto, antes del jueves",
+            "¿El reembolso incluye el envío? Asumo que sí y lo programo así mientras tanto"
+          ],
+          "answer": 2,
+          "explanation": "Es una pregunta concreta que se responde con una decisión, y tiene dueño y fecha. A las otras les falta la pregunta concreta, el dueño o las dos cosas, o ya eligieron la respuesta sin consultar."
+        },
+        {
+          "type": "mc",
+          "question": "Una pregunta abierta bloquea una tarea, pero las demás no dependen de ella. ¿Qué haces?",
+          "options": [
+            "Avanzo con lo que no depende de ella y dejo la tarea bloqueada en espera",
+            "Freno todo el proyecto hasta que se responda, para no rehacer trabajo",
+            "Elijo la respuesta más probable y sigo con todas las tareas, incluida esa",
+            "Quito la pregunta de la spec y la sigo por chat para no bloquear el plan"
+          ],
+          "answer": 0,
+          "explanation": "Una pregunta abierta bloquea solo lo que depende de ella. Adivinar la respuesta convierte una decisión de negocio en un bug posible."
+        },
+        {
+          "type": "match",
+          "question": "¿Esto va en el contrato o como pregunta abierta?",
+          "categories": [
+            "Contrato",
+            "Pregunta abierta"
+          ],
+          "items": [
+            [
+              "total: número con 2 decimales, en la moneda de la tienda",
+              0
+            ],
+            [
+              "¿Los pedidos de prueba cuentan en el reporte?",
+              1
+            ],
+            [
+              "422 si la cantidad es 0 o negativa",
+              0
+            ],
+            [
+              "¿Se puede cancelar un pedido que ya salió a reparto?",
+              1
+            ],
+            [
+              "estado: pendiente, pagado, enviado o cancelado",
+              0
+            ]
+          ],
+          "explanation": "El contrato registra lo ya decidido sobre la forma de los datos. Las preguntas abiertas son decisiones de negocio que todavía nadie tomó."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Del plan a las tareas",
+      "cards": [
+        "Un plan parte la spec en **tareas que se terminan y se comprueban por separado**, en horas o pocos días. Si una tarea no tiene su propio criterio de terminado, todavía no es una tarea.",
+        "Prefiere **rebanadas verticales**: cada tarea atraviesa datos, lógica y pantalla para un caso pequeño. Partir por capas deja todo a medias hasta el final.",
+        "Ordena por **dependencias y riesgo**: primero lo que desbloquea a otros y lo que más dudas genera. Si algo va a fallar, que falle el día dos y no el día veinte.",
+        "Para un agente, cada tarea es un brief: **objetivo, área donde trabaja, criterios que debe pasar y qué no tocar**."
+      ],
+      "challenges": [
+        {
+          "type": "order",
+          "question": "Ordena estas tareas de «cupones en el checkout».",
+          "options": [
+            "Definir el contrato del cupón y sus errores",
+            "Aplicar un cupón de monto fijo de punta a punta",
+            "Agregar cupones de porcentaje",
+            "Agregar vencimiento y límite de usos",
+            "Mostrar el ahorro en el correo de confirmación"
+          ],
+          "explanation": "El contrato va primero porque todo depende de él. Luego la rebanada más simple que funciona completa, después las variantes, y al final lo que es mejora."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cuál de estas tareas es una rebanada vertical?",
+          "options": [
+            "Crear todas las tablas de pedidos, clientes y pagos con sus migraciones",
+            "Diseñar todas las pantallas del flujo de pedidos y validarlas con el cliente",
+            "Cancelar un pedido pendiente: botón, endpoint, cambio de estado y su test",
+            "Escribir todos los endpoints de pedidos con sus tests, sin pantalla todavía"
+          ],
+          "answer": 2,
+          "explanation": "Atraviesa todas las capas para un caso concreto, así que al terminarla algo funciona de verdad y se puede comprobar."
+        },
+        {
+          "type": "bug",
+          "question": "Este plan para recordatorios de citas tiene una tarea que no se puede comprobar. Toca la línea culpable.",
+          "options": [
+            "1. Contrato del endpoint de recordatorios (criterio: revisado por app y API)",
+            "2. Enviar un SMS para una cita de prueba (criterio: llega en menos de 1 minuto)",
+            "3. Procesar la respuesta SÍ o NO del paciente (criterio: la cita cambia de estado)",
+            "4. Terminar todo lo que falte del módulo",
+            "5. Mostrar en la agenda las citas confirmadas (criterio: se ve el estado nuevo)"
+          ],
+          "answer": 3,
+          "explanation": "«Todo lo que falte» no tiene límite ni criterio de terminado. Es justo el tipo de tarea donde un agente se pierde o una persona se queda semanas."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué debe llevar el brief de una tarea para un agente? (elige todas las que apliquen)",
+          "options": [
+            "El objetivo de la tarea",
+            "Los criterios que debe pasar",
+            "Qué archivos o áreas no debe tocar",
+            "La spec de todo el producto, por si acaso",
+            "Cómo correr los tests para comprobarse"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Lo que necesita es lo que aplica a su tarea. Volcar la spec entera llena el contexto de ruido y lo invita a salirse del alcance."
+        },
+        {
+          "type": "match",
+          "question": "¿Esta tarea está lista para entregarla o hay que partirla?",
+          "categories": [
+            "Lista",
+            "Partirla"
+          ],
+          "items": [
+            [
+              "Validar el formato del correo y devolver 422 si es inválido",
+              0
+            ],
+            [
+              "Hacer el registro de usuarios",
+              1
+            ],
+            [
+              "Mostrar el mensaje de cupón vencido en el carrito",
+              0
+            ],
+            [
+              "Migrar la app a la nueva arquitectura",
+              1
+            ],
+            [
+              "Mejorar el rendimiento",
+              1
+            ],
+            [
+              "Agregar el filtro por estado en la lista de pedidos, con su test",
+              0
+            ]
+          ],
+          "explanation": "Las listas son chicas y su resultado se comprueba. Las otras son temas enteros: hay que partirlas en pasos con su propio criterio."
+        },
+        {
+          "type": "mc",
+          "question": "Dos tareas dependen de una decisión técnica de la que no estás seguro. ¿Cuándo la abordas?",
+          "options": [
+            "Al principio, para que si falla, falle temprano",
+            "Al final, cuando todo lo demás esté listo",
+            "En paralelo con todo, sin avisar",
+            "No hace falta, se aclara sola"
+          ],
+          "answer": 0,
+          "explanation": "Atacar primero el mayor riesgo da tiempo para cambiar de rumbo. Si lo dejas al final, descubres el problema cuando ya no queda margen."
+        },
+        {
+          "type": "mc",
+          "question": "Un agente terminó la tarea 2, pero rompió un test de la tarea 1. ¿Qué te dice eso del plan?",
+          "options": [
+            "Que el agente necesita más contexto del código antes de cada tarea",
+            "Que cada tarea debe correr también los criterios de las anteriores",
+            "Que los tests de la tarea 1 eran frágiles y conviene reescribirlos",
+            "Que las tareas 1 y 2 estaban mal partidas y había que juntarlas"
+          ],
+          "answer": 1,
+          "explanation": "Los criterios de las tareas terminadas se vuelven la red de seguridad de las siguientes. Si solo se revisa lo nuevo, las regresiones pasan sin que nadie las vea."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cuál es un buen tamaño de tarea para un agente?",
+          "options": [
+            "Lo que pueda hacer sin parar durante un día",
+            "Un módulo completo, para que tenga todo el contexto",
+            "Una sola línea de código por tarea",
+            "Un cambio que se revisa en una lectura y tiene criterio claro"
+          ],
+          "answer": 3,
+          "explanation": "Si cabe en una revisión y tiene criterio claro, puedes verificarla de verdad. Muy grande se pierde; muy chica no aporta nada que se pueda comprobar."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Specs vivas que un agente ejecuta",
+      "cards": [
+        "Una spec que un agente puede ejecutar es **autocontenida**: contexto, restricciones, ejemplos de entrada y salida, criterios convertibles en tests y lo que no debe hacer. El agente solo sabe lo que le das.",
+        "La spec vive **junto al código**, en el repo, y cambia en el mismo commit que el código. Si dicen cosas distintas, uno de los dos está mal y se corrige en el momento.",
+        "El ciclo es **especificar, construir, verificar y actualizar**. Lo que el agente descubre (un caso no previsto, un criterio imposible) vuelve a la spec, no se queda en el chat.",
+        "Verifica con evidencia, no con el reporte del agente: **tests que pasan, diff revisado y cada criterio marcado uno por uno**."
+      ],
+      "challenges": [
+        {
+          "type": "bug",
+          "question": "Esta spec para un agente tiene una línea que invita a problemas. Toca la línea culpable.",
+          "options": [
+            "Contexto: API de pedidos en este repo; el servicio de pagos ya existe",
+            "Objetivo: endpoint para reembolsar un pedido cancelado",
+            "Criterios: los 5 casos de la sección 3, escritos como tests",
+            "Restricción: no modificar el servicio de pagos",
+            "Si encuentras un caso no previsto, resuélvelo como te parezca mejor"
+          ],
+          "answer": 4,
+          "explanation": "Así el agente toma decisiones de negocio en silencio. Lo correcto es pedirle que se detenga y reporte el caso, para decidirlo y escribirlo en la spec."
+        },
+        {
+          "type": "mc",
+          "question": "El agente dice «listo, todo funciona». ¿Qué haces antes de aceptar?",
+          "options": [
+            "Le pido que me muestre un resumen detallado de lo que cambió",
+            "Le pregunto si corrió los tests y si está seguro de que pasan",
+            "Corro los tests, reviso el diff y marco cada criterio con evidencia",
+            "Lo pruebo una vez a mano en mi máquina y, si anda, lo publico"
+          ],
+          "answer": 2,
+          "explanation": "El reporte del agente es una afirmación, no una prueba. La evidencia es lo que puedes comprobar tú: tests, diff y criterios uno por uno."
+        },
+        {
+          "type": "order",
+          "question": "Ordena el ciclo de una spec viva trabajando con un agente.",
+          "options": [
+            "Escribir o actualizar la spec con sus criterios",
+            "Darle al agente una tarea del plan",
+            "Verificar contra los criterios con evidencia",
+            "Llevar lo aprendido a la spec",
+            "Pasar a la siguiente tarea"
+          ],
+          "explanation": "Cada vuelta termina con la spec al día. Si saltas el paso de llevar lo aprendido, la siguiente tarea arranca de un plano viejo."
+        },
+        {
+          "type": "multi",
+          "question": "Mientras implementa, el agente descubre que un criterio contradice a otro. ¿Qué debería pasar? (elige todas las que apliquen)",
+          "options": [
+            "El agente se detiene y reporta la contradicción",
+            "Alguien con autoridad decide cuál vale",
+            "La spec se actualiza con la decisión",
+            "El agente elige uno en silencio para no frenar",
+            "Se borran los dos criterios"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Una contradicción es una pregunta abierta que apareció tarde. Se decide y se escribe; elegir en silencio o borrar criterios esconde el problema."
+        },
+        {
+          "type": "match",
+          "question": "¿Dónde debe quedar cada cosa?",
+          "categories": [
+            "En la spec",
+            "En el mensaje de la tarea"
+          ],
+          "items": [
+            [
+              "Los criterios de aceptación del reembolso",
+              0
+            ],
+            [
+              "Haz solo la tarea 3 del plan",
+              1
+            ],
+            [
+              "La decisión de que el envío no se reembolsa",
+              0
+            ],
+            [
+              "Empieza leyendo el archivo de rutas",
+              1
+            ],
+            [
+              "Los errores posibles del endpoint",
+              0
+            ],
+            [
+              "Avísame antes de correr la migración",
+              1
+            ]
+          ],
+          "explanation": "La spec guarda lo que debe seguir siendo cierto después de esta sesión. El mensaje lleva las instrucciones de hoy, que no le sirven a nadie mañana."
+        },
+        {
+          "type": "mc",
+          "question": "Un hotfix cambió la regla de reembolsos, pero nadie tocó la spec. Un mes después, un agente usa la spec para una mejora. ¿Qué pasa?",
+          "options": [
+            "Nada grave: el agente también lee el código y respeta el hotfix",
+            "El agente construye sobre la regla vieja y puede deshacer el hotfix",
+            "Nada, porque el hotfix tiene sus propios tests que lo protegen",
+            "El agente detecta la diferencia entre spec y código y pregunta antes"
+          ],
+          "answer": 1,
+          "explanation": "El agente confía en la spec que le das. Si quedó vieja, la «corrige» en el código y revive el bug que el hotfix había arreglado. Ni los tests del hotfix lo frenan: si contradicen la spec, el agente puede «arreglarlos» también."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cómo detectas a tiempo que la spec y el código se separaron?",
+          "options": [
+            "Con los criterios convertidos en tests que corren en cada cambio",
+            "Releyendo la spec completa contra el código una vez al mes",
+            "Pidiendo en cada pull request que alguien revise si la spec sigue al día",
+            "Pidiéndole al agente que compare la spec y el código al terminar"
+          ],
+          "answer": 0,
+          "explanation": "Un test que falla avisa en el momento exacto en que el código deja de cumplir la spec. Las revisiones manuales llegan tarde o no llegan."
+        },
+        {
+          "type": "mc",
+          "question": "¿Por qué incluir ejemplos de entrada y salida en una spec para un agente?",
+          "options": [
+            "Porque hacen la spec más larga y formal",
+            "Porque reemplazan a los tests automáticos",
+            "Porque fijan casos concretos que el agente no tiene que adivinar",
+            "Porque el agente entiende mejor los números que el texto"
+          ],
+          "answer": 2,
+          "explanation": "Un ejemplo elimina interpretaciones: muestra exactamente qué entra y qué debe salir, incluidos formatos y bordes. Además, se convierte fácil en un test."
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "title": "Escribe la spec que un agente pueda construir",
+    "prompt": "Una clínica te pide «una app de recordatorios de citas». Hoy la recepción confirma cada cita por teléfono el día anterior y aun así 1 de cada 5 pacientes falta. Vas a darle el trabajo a un agente. Explica (de 5 a 15 líneas) la spec que le entregarías: el problema y cómo sabrás que se resolvió, qué entra y qué no, los criterios de aceptación, las dudas que hay que decidir, el contrato principal, cómo partes el trabajo en tareas y cómo mantienes la spec viva mientras se construye.",
+    "placeholder": "Por ejemplo: Problema: la recepción pierde 2 horas al día y 1 de cada 5 citas se pierde. Éxito: …",
+    "criteria": [
+      "Problema con quién, situación y costo, sin mencionar la solución, y una señal de éxito que mide el resultado",
+      "Alcance explícito con no objetivos (por ejemplo, reprogramar desde el SMS) y su motivo",
+      "Criterios Dado / cuando / entonces verificables, con casos borde (sin celular, respuesta tardía, zona horaria)",
+      "Preguntas abiertas con dueño y un contrato con formatos y errores posibles",
+      "Plan en tareas chicas, en rebanadas verticales, cada una con su criterio y lo que el agente no debe tocar",
+      "Spec viva: lo que el agente descubre vuelve a la spec y se verifica con evidencia, no con su reporte"
+    ]
+  },
+  "explorable": [
+    {
+      "id": "spec",
+      "title": "Estudio de planos",
+      "bg": "#14365c",
+      "card": "Arma, pieza por pieza, una spec que un agente (o tu equipo) pueda construir sin adivinar.",
+      "view": {
+        "land": [
+          1000,
+          600
+        ],
+        "port": [
+          600,
+          860
+        ]
+      },
+      "center": {
+        "land": [
+          500,
+          290
+        ],
+        "port": [
+          300,
+          400
+        ]
+      },
+      "centerName": "La spec",
+      "words": {
+        "unit": "piezas",
+        "the": "Las",
+        "on": "encendidas",
+        "one": "la pieza",
+        "mode": "Modo revisor",
+        "faults": "fallas"
+      },
+      "intro": [
+        "Bienvenido al Estudio de planos.",
+        "Sobre la mesa hay un plano en blanco: la spec. Es lo que se escribe antes de construir, para que todos (personas y agentes) construyan lo mismo.",
+        "Una spec buena tiene siete piezas. Vamos a encenderlas una por una, en el orden en que se piensan."
+      ],
+      "finale": [
+        "¡Encendiste las siete piezas de la spec!",
+        "Ahora mira cómo se escribe una spec real de principio a fin, o ponte a prueba en el modo revisor."
+      ],
+      "simEnd": "Eso es especificar: decidir qué es «terminado» antes de escribir la primera línea, y mantenerlo vivo mientras aprendes.",
+      "diagIntro": [
+        "Ahora revisas specs ajenas. Te cuento qué salió mal en un proyecto y tú tocas la pieza que faltaba o estaba floja.",
+        "Son cuatro casos. Mira bien el plano."
+      ],
+      "order": [
+        "problema",
+        "alcance",
+        "criterios",
+        "preguntas",
+        "contrato",
+        "tareas",
+        "ciclo"
+      ],
+      "pieces": {
+        "problema": {
+          "name": "Problema",
+          "kind": "node",
+          "color": "#ff6b4a",
+          "art": "target",
+          "land": [
+            175,
+            170
+          ],
+          "port": [
+            140,
+            170
+          ],
+          "lines": [
+            "Esta diana es el problema: qué le duele a quién, y cómo sabremos que dejó de doler.",
+            "Se escribe sin mencionar la solución. «Los usuarios tardan 10 minutos en encontrar una factura» es un problema; «agregar un buscador» ya es una solución.",
+            "Si el problema está claro, puedes comparar soluciones. Si empiezas por la solución, solo puedes construirla."
+          ],
+          "questions": [
+            {
+              "question": "¿Cuál de estas frases describe un problema, no una solución?",
+              "options": [
+                "Agregar un botón para exportar los reportes a una hoja de cálculo",
+                "Los usuarios copian los reportes a mano en una hoja de cálculo",
+                "Migrar los reportes a una base de datos más rápida para los usuarios"
+              ],
+              "answer": 1,
+              "explanation": "Describe el dolor y a quién le pasa. La solución viene después."
+            },
+            {
+              "question": "Tu equipo escribe en la spec: «Agregar filtros a la tabla de facturas». ¿Qué le falta?",
+              "options": [
+                "Describir el dolor del usuario y cómo sabremos que dejó de doler",
+                "Decir exactamente qué filtros van y en qué orden aparecen en la tabla",
+                "Estimar cuántos días va a tomar y quién lo va a implementar"
+              ],
+              "answer": 0,
+              "explanation": "Esa frase ya es una solución; sin el problema y su señal de éxito no puedes comparar alternativas."
+            },
+            {
+              "question": "El problema es «encontrar una factura toma 10 minutos». ¿Qué señal dice que se resolvió?",
+              "options": [
+                "Que el buscador ya esté en producción",
+                "Que encontrar una factura tome menos de un minuto",
+                "Que al equipo le guste el diseño nuevo"
+              ],
+              "answer": 1,
+              "explanation": "Mide si el dolor bajó, no si se entregó algo."
+            },
+            {
+              "question": "Te piden «una app para que los repartidores reporten entregas». Al preguntar, descubres que el dolor es que los clientes no saben cuándo llega su pedido. ¿Qué haces con la spec?",
+              "options": [
+                "Escribo la spec de la app de repartidores igual",
+                "Reescribo el problema desde el cliente y comparo soluciones",
+                "Incluyo las dos cosas en la misma entrega"
+              ],
+              "answer": 1,
+              "explanation": "El pedido era una solución a un problema que no se había nombrado. Con el problema real a la vista, puede haber caminos más cortos que una app nueva."
+            },
+            {
+              "question": "¿Qué le falta a «Los usuarios se quejan de que el checkout es malo»?",
+              "options": [
+                "Quién exactamente, qué le pasa y cuánto cuesta",
+                "La solución propuesta y cuánto va a tardar el rediseño",
+                "El nombre del equipo responsable del checkout y su prioridad"
+              ],
+              "answer": 0,
+              "explanation": "«Malo» no se puede medir. Saber quién abandona, en qué paso y cuántas ventas se pierden convierte la queja en un problema con el que se puede trabajar."
+            },
+            {
+              "question": "Dos soluciones atacan el mismo problema: una toma 2 días y otra 3 semanas. ¿Qué te ayuda a elegir?",
+              "options": [
+                "Elegir la más completa, para no tener que rehacerla después",
+                "Lo que prefiera quien la va a programar, que conoce el sistema",
+                "La señal de éxito: probar la más barata y medir si alcanza"
+              ],
+              "answer": 2,
+              "explanation": "Con una señal de éxito clara puedes probar barato y decidir con datos. Sin ella, la discusión es de gustos y gana la opción más grande."
+            }
+          ]
+        },
+        "alcance": {
+          "name": "Alcance",
+          "kind": "frame",
+          "color": "#7ee0ff",
+          "lines": [
+            "Este cerco alrededor del plano es el alcance: lo que entra en esta entrega y lo que queda fuera.",
+            "La parte más útil es la lista de «no objetivos»: lo que decidimos no hacer ahora, aunque sea buena idea.",
+            "Sin cerco, cada conversación agrega algo. Así es como una tarea de una semana se vuelve de un mes."
+          ],
+          "questions": [
+            {
+              "question": "A mitad del trabajo alguien pide «ya que estás, agrega también PDF». La spec dice que solo es CSV. ¿Qué haces?",
+              "options": [
+                "Lo agrego ahora, porque es poco y el cliente queda contento",
+                "Lo anoto como no objetivo o como siguiente entrega y sigo",
+                "Paro y rehago la spec entera para incluir el PDF desde cero"
+              ],
+              "answer": 1,
+              "explanation": "El alcance protege la entrega. Lo nuevo se anota y se decide aparte."
+            },
+            {
+              "question": "Tu spec es exportar reportes a CSV. ¿Qué pondrías en la lista de «no objetivos»?",
+              "options": [
+                "Exportar a PDF y Excel, por ahora",
+                "Que el CSV tenga encabezado",
+                "Probar con reportes vacíos"
+              ],
+              "answer": 0,
+              "explanation": "Son ideas válidas que decidiste no hacer ahora; dejarlas escritas evita que entren sin discusión."
+            },
+            {
+              "question": "Una tarea pensada para una semana ya lleva un mes. ¿Cuál suele ser la causa?",
+              "options": [
+                "El equipo subestimó la complejidad técnica desde el principio",
+                "Faltaron herramientas de desarrollo y ambientes de prueba",
+                "Se sumaron pedidos porque el alcance no tenía límite claro"
+              ],
+              "answer": 2,
+              "explanation": "Sin cerco, cada conversación agrega algo y la entrega crece sin que nadie lo decida."
+            },
+            {
+              "question": "La spec no tenía no objetivos. En la demo, el cliente pregunta por qué no hay exportación a PDF. ¿Qué habría evitado la sorpresa?",
+              "options": [
+                "Escribir «PDF: no objetivo de esta entrega» y compartirlo desde el inicio",
+                "Haber hecho también el PDF por si acaso, aunque no estuviera pedido",
+                "Mostrar la demo primero al equipo interno y quitar lo que falte"
+              ],
+              "answer": 0,
+              "explanation": "Los no objetivos también alinean expectativas. Leídos al principio, se discuten cuando todavía es barato cambiar de opinión."
+            },
+            {
+              "question": "Para llegar a la fecha, el equipo propone hacer los 8 criterios «a medias». ¿Por qué es mala idea?",
+              "options": [
+                "Porque terminar 8 a medias lleva el mismo tiempo que hacerlos completos",
+                "Porque nada queda terminado ni comprobable; es mejor entregar 5 completos",
+                "Porque los criterios de una spec firmada no se pueden recortar nunca"
+              ],
+              "answer": 1,
+              "explanation": "Ocho cosas a medias no resuelven el problema y no se pueden verificar. Cinco completas sí, y las otras tres quedan escritas como siguiente paso."
+            },
+            {
+              "question": "El alcance dice «solo el reporte de ventas». Un desarrollador ve que con 10 líneas más sale también el de compras. ¿Qué debería hacer?",
+              "options": [
+                "Agregarlo, son solo 10 líneas y el cliente lo va a agradecer",
+                "Agregarlo oculto detrás de una bandera hasta que alguien lo pida",
+                "Proponerlo para la siguiente entrega, con sus propios criterios"
+              ],
+              "answer": 2,
+              "explanation": "El costo no son las 10 líneas: son los criterios, las pruebas y el soporte de algo que nadie pidió ni especificó. Se propone y se decide aparte."
+            }
+          ]
+        },
+        "criterios": {
+          "name": "Criterios de aceptación",
+          "kind": "node",
+          "color": "#5ee08f",
+          "art": "clipboard",
+          "land": [
+            825,
+            170
+          ],
+          "port": [
+            460,
+            170
+          ],
+          "lines": [
+            "Este portapapeles son los criterios de aceptación: cómo sabremos que está terminado.",
+            "Se escriben como ejemplos que se pueden comprobar: «Dado un reporte con 3 filas, cuando exporto, entonces el archivo tiene 3 filas y un encabezado».",
+            "Incluye los casos borde: reporte vacío, caracteres raros, miles de filas. Ahí es donde se esconden los bugs."
+          ],
+          "questions": [
+            {
+              "question": "¿Cuál es un buen criterio de aceptación?",
+              "options": [
+                "La exportación funciona bien con cualquier tipo de reporte",
+                "Con un reporte vacío, el archivo trae solo el encabezado",
+                "La exportación termina rápido incluso con reportes grandes"
+              ],
+              "answer": 1,
+              "explanation": "Se puede comprobar con sí o no, y cubre un caso borde."
+            },
+            {
+              "question": "Escribes: «Dado un reporte con 3 filas, cuando exporto, entonces…». ¿Qué completa bien el criterio?",
+              "options": [
+                "…el archivo tiene 3 filas y un encabezado",
+                "…el usuario queda satisfecho con el archivo que recibe",
+                "…el archivo se ve correcto al abrirlo en una hoja de cálculo"
+              ],
+              "answer": 0,
+              "explanation": "Un resultado concreto se comprueba con sí o no; «satisfecho» o «correcto» dependen de opinión."
+            },
+            {
+              "question": "Tus criterios solo cubren el caso normal. ¿Qué agregas para atrapar más bugs?",
+              "options": [
+                "Más ejemplos del caso normal, con 3, 5 y 10 filas cada uno",
+                "Una nota que pida probar bien antes de pasar a producción",
+                "Casos con reporte vacío, caracteres raros y miles de filas"
+              ],
+              "answer": 2,
+              "explanation": "Los bugs se esconden en los bordes: vacíos, caracteres raros y volúmenes grandes."
+            },
+            {
+              "question": "Un criterio dice «el total se calcula bien». ¿Cómo lo vuelves verificable?",
+              "options": [
+                "Con un ejemplo: 2 productos de 10,00 y un cupón del 10% dan 18,00",
+                "Agregando «siempre, sin excepciones» al final de la frase del criterio",
+                "Pidiendo que QA revise con cuidado todos los totales antes de publicar"
+              ],
+              "answer": 0,
+              "explanation": "Un ejemplo con números concretos se comprueba con sí o no, y se convierte directo en un test."
+            },
+            {
+              "question": "La función es «bloquear la cuenta tras 5 intentos fallidos». ¿Qué casos conviene escribir como criterios?",
+              "options": [
+                "Entrar bien al primer intento y que la sesión se abra sin errores",
+                "El quinto y el sexto intento, y si el contador se reinicia al entrar bien",
+                "Que el mensaje de error se vea claro y la pantalla quede ordenada"
+              ],
+              "answer": 1,
+              "explanation": "Los bugs de este tipo viven justo en el límite (el 5 y el 6) y en el reinicio del contador. El camino feliz casi nunca falla."
+            },
+            {
+              "question": "¿Por qué conviene que un criterio se pueda convertir en un test automático?",
+              "options": [
+                "Porque así la spec queda más completa y más fácil de aprobar",
+                "Porque así QA puede saltarse la revisión manual de esa función",
+                "Porque se comprueba igual cada vez, también cuando lo hace un agente"
+              ],
+              "answer": 2,
+              "explanation": "Un test automático verifica el criterio en cada cambio sin depender de la memoria ni del criterio de nadie, y le permite al agente comprobarse solo."
+            }
+          ]
+        },
+        "preguntas": {
+          "name": "Preguntas abiertas",
+          "kind": "node",
+          "color": "#f7d046",
+          "art": "signpost",
+          "land": [
+            825,
+            425
+          ],
+          "port": [
+            460,
+            640
+          ],
+          "lines": [
+            "Este letrero son las preguntas abiertas: lo que todavía no sabemos y alguien tiene que decidir.",
+            "Escribirlas es mejor que adivinarlas. «¿Qué separador usa el CSV en países con coma decimal?» es una pregunta, no un detalle.",
+            "Cada pregunta tiene un dueño. Cuando se responde, la respuesta pasa a la spec y la pregunta desaparece."
+          ],
+          "questions": [
+            {
+              "question": "No sabes si los montos van con o sin impuestos. ¿Qué haces?",
+              "options": [
+                "Elijo lo más común, con impuestos, y sigo programando",
+                "La escribo como pregunta abierta con un dueño",
+                "La dejo para el final y la reviso cuando todo funcione"
+              ],
+              "answer": 1,
+              "explanation": "Una suposición escondida se vuelve un bug. Una pregunta escrita se vuelve una decisión."
+            },
+            {
+              "question": "La spec tiene la pregunta «¿Qué separador usa el CSV?», pero sin dueño. ¿Qué riesgo hay?",
+              "options": [
+                "Ninguno: alguien del equipo la va a contestar a tiempo",
+                "Nadie la decide y alguien termina adivinando al programar",
+                "Que la spec quede larga y con demasiadas preguntas sueltas"
+              ],
+              "answer": 1,
+              "explanation": "Sin dueño la pregunta no se cierra, y la decisión la toma el código por accidente."
+            },
+            {
+              "question": "Ya se decidió usar punto y coma como separador. ¿Qué pasa con esa pregunta abierta?",
+              "options": [
+                "La respuesta pasa a la spec y la pregunta se quita",
+                "Queda abierta en la spec, por si la decisión cambia de nuevo",
+                "La respuesta se anota en el chat del equipo, donde se decidió"
+              ],
+              "answer": 0,
+              "explanation": "La respuesta se vuelve parte del plano; si queda en un chat, después nadie la encuentra."
+            },
+            {
+              "question": "¿Qué diferencia una pregunta abierta de una suposición escrita?",
+              "options": [
+                "La suposición ya trae una respuesta para desmentir; la pregunta espera que alguien decida",
+                "Ninguna en la práctica: las dos dejan el tema sin resolver hasta que alguien lo mire",
+                "La suposición ya es definitiva y no necesita revisión; la pregunta todavía está abierta"
+              ],
+              "answer": 0,
+              "explanation": "Las dos son mejores que callar. La suposición permite avanzar con riesgo controlado; la pregunta abierta frena lo que depende de ella hasta que alguien decida."
+            },
+            {
+              "question": "Una pregunta abierta lleva tres semanas sin respuesta y el desarrollo ya la necesita. ¿Qué haces?",
+              "options": [
+                "Decido yo la opción más razonable y sigo programando sin avisar a nadie",
+                "La escalo a su dueño con una fecha límite y lo que se bloquea si no responde",
+                "La quito de la spec y la paso a un ticket aparte para no seguir esperando"
+              ],
+              "answer": 1,
+              "explanation": "Hacer visible el costo de no decidir suele destrabarla. Decidir en silencio o borrarla convierte una decisión de negocio en un accidente del código."
+            },
+            {
+              "question": "¿Quién debería ser dueño de la pregunta «¿un pedido cancelado reembolsa el envío?»?",
+              "options": [
+                "Quien programe el endpoint de cancelación de pedidos",
+                "El agente que implemente la tarea, porque lee todo el código",
+                "Quien decide la política comercial del producto"
+              ],
+              "answer": 2,
+              "explanation": "Es una regla de negocio con impacto en dinero y clientes. La decide quien es responsable de esa política, no quien la implementa."
+            }
+          ]
+        },
+        "contrato": {
+          "name": "Contrato",
+          "kind": "node",
+          "color": "#c3a3ff",
+          "art": "plug",
+          "land": [
+            175,
+            425
+          ],
+          "port": [
+            140,
+            640
+          ],
+          "lines": [
+            "Este enchufe es el contrato: la forma exacta de lo que entra y lo que sale.",
+            "Nombres de campos, tipos, formatos, errores posibles. Por ejemplo: «columnas: fecha (AAAA-MM-DD), cliente, total con 2 decimales».",
+            "Con el contrato fijo, dos personas (o un agente y una persona) pueden trabajar en paralelo sin chocar."
+          ],
+          "questions": [
+            {
+              "question": "El frontend y el backend se están construyendo a la vez. ¿Qué evita que no encajen?",
+              "options": [
+                "Hablar seguido y revisar juntos el avance cada día",
+                "Un contrato escrito de entrada y salida",
+                "Que una sola persona construya los dos lados"
+              ],
+              "answer": 1,
+              "explanation": "El contrato es el enchufe: si los dos lados lo respetan, encajan."
+            },
+            {
+              "question": "El contrato solo dice «columna fecha». ¿Qué le falta para que los dos lados no choquen?",
+              "options": [
+                "El formato exacto, por ejemplo AAAA-MM-DD",
+                "Quién la va a programar en cada lado y para cuándo",
+                "Una nota de que es obligatoria y no puede venir vacía"
+              ],
+              "answer": 0,
+              "explanation": "Sin formato, un lado manda 03/04 y el otro lo puede leer como otra fecha."
+            },
+            {
+              "question": "El backend responde con un error si el reporte no existe, pero el contrato no lo menciona. ¿Qué pasa?",
+              "options": [
+                "Nada, los errores no van en el contrato",
+                "El frontend lo resuelve por su cuenta sin problema",
+                "El frontend no sabe qué esperar y puede romperse"
+              ],
+              "answer": 2,
+              "explanation": "Los errores posibles son parte de la salida; si no están escritos, cada lado los imagina distinto."
+            },
+            {
+              "question": "El contrato dice «cantidad: número». Llega 2.5 en un producto que se vende por unidad. ¿Qué faltó?",
+              "options": [
+                "Decir que es un entero mayor que cero y qué error se devuelve si no",
+                "Llamar al campo «unidades» para que quede claro que no lleva decimales",
+                "Nada: el backend debería redondear al entero más cercano y seguir"
+              ],
+              "answer": 0,
+              "explanation": "«Número» deja abiertos decimales, negativos y cero. El contrato debe fijar el tipo exacto, el rango y el error, para que ambos lados validen lo mismo."
+            },
+            {
+              "question": "Con el contrato fijo, ¿qué puede hacer el frontend antes de que el backend esté listo?",
+              "options": [
+                "Nada útil: tiene que esperar a que el backend esté desplegado",
+                "Trabajar contra un mock que responde según el contrato",
+                "Definir su propio formato de respuesta y adaptarlo cuando llegue"
+              ],
+              "answer": 1,
+              "explanation": "Un mock que respeta el contrato permite avanzar en paralelo. Cuando llega el backend real, si los dos cumplieron el contrato, encajan."
+            },
+            {
+              "question": "Una lista de pedidos puede devolver 50.000 resultados. ¿Qué agregas al contrato?",
+              "options": [
+                "Nada: se devuelve todo junto y el frontend lo filtra en pantalla",
+                "Un tiempo de espera más largo para que la respuesta alcance a llegar",
+                "Paginación: tamaño de página, cursor y cómo pedir la siguiente"
+              ],
+              "answer": 2,
+              "explanation": "Devolver todo es lento y frágil. La paginación es parte de la forma de la respuesta, así que va en el contrato y ambos lados la implementan igual."
+            }
+          ]
+        },
+        "tareas": {
+          "name": "Plan en tareas",
+          "kind": "node",
+          "color": "#ff9f6b",
+          "art": "steps",
+          "land": [
+            500,
+            525
+          ],
+          "port": [
+            300,
+            730
+          ],
+          "labelY": 72,
+          "lines": [
+            "Esta escalera es el plan: la spec partida en tareas pequeñas.",
+            "Cada escalón se puede terminar y comprobar por separado, en horas, no en semanas.",
+            "Para un agente esto es clave: una tarea chica con su criterio claro sale bien; una tarea enorme y difusa se pierde a mitad de camino."
+          ],
+          "questions": [
+            {
+              "question": "¿Qué tarea le das a un agente?",
+              "options": [
+                "Construye la exportación completa a CSV, con endpoint, pantalla y tests",
+                "Agrega el endpoint que devuelve el CSV y pasa los 3 criterios de la sección 2",
+                "Mejora los reportes de ventas para que se puedan exportar fácilmente"
+              ],
+              "answer": 1,
+              "explanation": "Pequeña, delimitada y con su forma de comprobar que está lista."
+            },
+            {
+              "question": "Una tarea del plan dice «Exportación completa, 3 semanas». ¿Qué haces?",
+              "options": [
+                "La parto en tareas de horas que se comprueben por separado",
+                "La dejo así para ver el total y la parto cuando empiece",
+                "La asigno a dos personas en paralelo para terminarla en la mitad"
+              ],
+              "answer": 0,
+              "explanation": "Tareas chicas se terminan y verifican una a una, y los problemas aparecen temprano."
+            },
+            {
+              "question": "Un agente se perdió a mitad de una tarea. ¿Cuál es la causa más probable?",
+              "options": [
+                "El modelo era demasiado chico para un código de ese tamaño",
+                "Le faltó tiempo de ejecución y contexto de todo el repositorio",
+                "La tarea era grande y sin un criterio claro de terminado"
+              ],
+              "answer": 2,
+              "explanation": "Una tarea difusa no le dice al agente si va bien ni cuándo parar."
+            },
+            {
+              "question": "Partes «registro de usuarios» en: base de datos, luego API, luego pantalla. ¿Qué problema tiene ese plan?",
+              "options": [
+                "Ninguno: es el orden natural y evita rehacer la base de datos",
+                "Nada funciona de punta a punta hasta la última tarea",
+                "Tiene demasiadas tareas; convendría hacerlo todo en una sola"
+              ],
+              "answer": 1,
+              "explanation": "Partido por capas, no puedes comprobar nada útil hasta el final. En rebanadas verticales, cada tarea deja algo funcionando y verificable."
+            },
+            {
+              "question": "¿Qué tarea conviene hacer primero?",
+              "options": [
+                "La que desbloquea a otras y tiene más incertidumbre",
+                "La más fácil, para ganar ritmo y mostrar avance temprano",
+                "La que más se ve en la demo, para conseguir feedback pronto"
+              ],
+              "answer": 0,
+              "explanation": "Resolver primero dependencias y riesgos deja margen para cambiar de rumbo. Lo fácil o lo vistoso puede esperar."
+            },
+            {
+              "question": "Le das a un agente la tarea 3 y modifica archivos que pertenecen a la tarea 5. ¿Qué faltó en el brief?",
+              "options": [
+                "Darle más contexto del repositorio completo para que entienda",
+                "Pedirle que haga las tareas en orden, sin saltarse ninguna",
+                "Decir en qué área trabaja y qué no debe tocar"
+              ],
+              "answer": 2,
+              "explanation": "Sin límites explícitos, el agente «ayuda» de más. El brief de cada tarea debe acotar el área y nombrar lo que queda fuera."
+            }
+          ]
+        },
+        "ciclo": {
+          "name": "Spec viva",
+          "kind": "ring",
+          "color": "#4cc9b0",
+          "lines": [
+            "Este anillo es el ciclo: la spec no se escribe una vez y se olvida.",
+            "Escribes, construyes, compruebas contra los criterios, y lo que aprendes vuelve a la spec.",
+            "Si el código y la spec dicen cosas distintas, uno de los dos está mal. Se corrige en el momento, no al final."
+          ],
+          "questions": [
+            {
+              "question": "Mientras construyes descubres que un criterio era imposible. ¿Qué haces?",
+              "options": [
+                "Lo ignoro en silencio",
+                "Actualizo la spec y aviso del cambio",
+                "Sigo como si nada y lo explico después"
+              ],
+              "answer": 1,
+              "explanation": "La spec es la fuente de verdad. Si cambia la realidad, cambia la spec."
+            },
+            {
+              "question": "El código exporta con coma, pero la spec dice punto y coma. ¿Qué haces?",
+              "options": [
+                "Lo dejo anotado para resolverlo en la revisión final",
+                "Decido cuál está bien y corrijo el otro ahora",
+                "Agrego un comentario en el código explicando la diferencia"
+              ],
+              "answer": 1,
+              "explanation": "Si dicen cosas distintas, uno está mal; corregirlo en el momento evita que la diferencia crezca."
+            },
+            {
+              "question": "Al comprobar contra los criterios aprendes que los usuarios necesitan la hora, no solo la fecha. ¿Dónde va eso?",
+              "options": [
+                "Solo en el código, que es lo que se ejecuta",
+                "En un mensaje al equipo para que lo tengan en cuenta",
+                "En la spec, y de ahí al código"
+              ],
+              "answer": 2,
+              "explanation": "Lo aprendido vuelve a la spec para que siga siendo la fuente de verdad."
+            },
+            {
+              "question": "¿Dónde debería vivir la spec para que no se quede atrás del código?",
+              "options": [
+                "En un documento aparte que se revisa al final",
+                "En el repo, junto al código, cambiando en el mismo commit",
+                "En la memoria de quienes estuvieron en la reunión"
+              ],
+              "answer": 1,
+              "explanation": "Si spec y código viajan en el mismo cambio, se revisan juntos y nunca se separan."
+            },
+            {
+              "question": "Un agente descubre un caso no previsto y lo resuelve, pero solo lo cuenta en el chat. ¿Qué riesgo hay?",
+              "options": [
+                "Que la próxima persona o agente no conozca la decisión y la deshaga",
+                "Ninguno, el chat queda guardado",
+                "Que el agente pierda el contexto en la siguiente tarea"
+              ],
+              "answer": 0,
+              "explanation": "El chat no es la fuente de verdad. Si la decisión no llega a la spec, el siguiente que la lea construye sobre una versión que ya no es cierta."
+            },
+            {
+              "question": "Terminó la entrega. ¿Qué haces con la spec?",
+              "options": [
+                "La archivo junto al ticket, porque ya cumplió su función",
+                "La dejo tal como estaba al inicio, como registro del plan",
+                "La dejo con lo que de verdad se construyó y lo que quedó pendiente"
+              ],
+              "answer": 2,
+              "explanation": "La spec final es la referencia para la próxima mejora. Si describe el plan original y no lo construido, engaña a quien venga después."
+            }
+          ]
+        }
+      },
+      "sim": [
+        {
+          "piece": "problema",
+          "text": "Llega un pedido: «exportar reportes». Primero el problema: los usuarios copian reportes a mano y pierden 20 minutos al día."
+        },
+        {
+          "piece": "alcance",
+          "text": "Se dibuja el cerco: solo CSV y solo el reporte de ventas. PDF queda como no objetivo."
+        },
+        {
+          "piece": "criterios",
+          "text": "Se escriben los criterios: reporte normal, reporte vacío, caracteres con acento y 50.000 filas."
+        },
+        {
+          "piece": "preguntas",
+          "text": "Aparece una duda: ¿el separador es coma o punto y coma? Se anota con un dueño, que responde: punto y coma."
+        },
+        {
+          "piece": "contrato",
+          "text": "Se fija el contrato: columnas, formatos de fecha y número, y qué pasa si falla."
+        },
+        {
+          "piece": "tareas",
+          "text": "Se parte en tres tareas chicas, cada una con sus criterios. Ahora un agente puede tomarlas una por una."
+        },
+        {
+          "piece": "ciclo",
+          "text": "Al construir, la tarea de 50.000 filas tarda demasiado. La spec se actualiza: archivo por correo si pasa de 10.000. Ciclo cerrado."
+        }
+      ],
+      "faults": [
+        {
+          "text": "Se construyó algo impecable que nadie usa: resolvía un problema que nadie tenía.",
+          "piece": "problema"
+        },
+        {
+          "text": "Una tarea de una semana lleva un mes porque cada reunión agrega algo nuevo.",
+          "piece": "alcance"
+        },
+        {
+          "text": "Todos dicen que está terminado, pero nadie se pone de acuerdo en qué significa terminado.",
+          "piece": "criterios"
+        },
+        {
+          "text": "El agente asumió que los montos llevaban impuestos y nadie lo había decidido.",
+          "piece": "preguntas"
+        },
+        {
+          "text": "El frontend espera «total» y el backend manda «amount»: no encajan.",
+          "piece": "contrato"
+        },
+        {
+          "text": "Le pidieron a un agente «haz todo el módulo» y se perdió a la mitad.",
+          "piece": "tareas"
+        },
+        {
+          "text": "El código cambió hace meses y la spec sigue describiendo otra cosa.",
+          "piece": "ciclo"
+        },
+        {
+          "text": "QA aprobó la función, pero en producción falló con el primer cliente que tenía una tilde en el apellido.",
+          "piece": "criterios"
+        },
+        {
+          "text": "En la demo nadie supo responder si los pedidos cancelados cuentan en el total, y cada pantalla los trataba distinto.",
+          "piece": "preguntas"
+        },
+        {
+          "text": "La app móvil se cerró sola cuando el servidor empezó a responder un código de error que no estaba documentado.",
+          "piece": "contrato"
+        }
+      ]
+    }
+  ]
 }

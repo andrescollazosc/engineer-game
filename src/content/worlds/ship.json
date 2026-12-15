@@ -9,20 +9,16 @@
     "Desplegar y verificar",
     "Medir el impacto"
   ],
-  "upcoming": [
-    "Limitar el trabajo en curso",
-    "Conseguir review rápido",
-    "Done es cuando el usuario lo tiene"
-  ],
+  "upcoming": [],
   "placement": [
     {
       "type": "mc",
       "question": "Tienes cinco ramas listas en local, sin push. ¿Cuál es el primer paso?",
       "options": [
-        "Empezar una sexta",
-        "Push y PR de la más chica o la más cercana a terminar, y no abrir otra hasta mover esa",
-        "Esperar a tener todo para un PR gigante",
-        "Borrar las viejas"
+        "Empezar la sexta mientras esperas, porque así no pierdes ritmo entre tareas",
+        "Push y PR de la más chica o la más avanzada, sin abrir otra hasta moverla",
+        "Juntarlas en un solo PR grande para que el reviewer vea todo el contexto de una vez",
+        "Rebasear las cinco sobre main y recién después decidir cuál subir primero"
       ],
       "answer": 1,
       "explanation": "Lo que no está en un PR no se puede revisar. Limitar el trabajo en curso hace que las cosas salgan."
@@ -31,10 +27,10 @@
       "type": "mc",
       "question": "Tu PR lleva tres días sin review. ¿Qué haces?",
       "options": [
-        "Espero",
-        "Pido el review directo, con un resumen de tres líneas y ofrezco un walkthrough de 10 minutos, o lo divido",
-        "Lo mergeo sin review",
-        "Lo cierro"
+        "Espero sin insistir, porque presionar al reviewer suele empeorar la calidad del review",
+        "Pido el review a alguien concreto con un resumen de tres líneas y ofrezco un walkthrough, o lo divido",
+        "Lo mergeo sin review si la CI está en verde, total los tests ya validan el cambio",
+        "Lo cierro y abro uno nuevo con el mismo contenido para que vuelva a aparecer arriba"
       ],
       "answer": 1,
       "explanation": "Bajarle el costo al reviewer es parte de entregar. Un PR chico y explicado se revisa antes."
@@ -43,16 +39,1617 @@
       "type": "mc",
       "question": "Una feature ya está desplegada. ¿Cuándo está realmente done?",
       "options": [
-        "Cuando el PR se mergea",
+        "Cuando el PR se mergea a main y la CI termina en verde sin ningún test roto",
         "Cuando verificas en prod que el usuario obtiene el resultado (métrica, log o caso real)",
-        "Cuando pasa QA en sandbox",
-        "Cuando cierras el ticket"
+        "Cuando pasa QA en sandbox con los mismos datos y casos que se usarán en prod",
+        "Cuando el despliegue termina sin errores y el ticket queda cerrado en el tablero"
       ],
       "answer": 1,
       "explanation": "El valor llega al usuario, no a main. Verificar en prod cierra el ciclo."
+    },
+    {
+      "type": "mc",
+      "question": "Tu feature tiene una parte de base de datos, otra de API y otra de pantalla. ¿Cómo la partes en PRs?",
+      "options": [
+        "Un PR por capa que se pueda integrar solo, con lo visible apagado hasta el final",
+        "Un PR con todo, para que el reviewer vea el panorama completo",
+        "Un PR por archivo tocado, así cada uno es mínimo y se aprueba en segundos",
+        "Primero la pantalla, para mostrarla rápido aunque no funcione"
+      ],
+      "answer": 0,
+      "explanation": "Cada PR chico se revisa bien y entra a main sin romper nada; lo que el usuario no debe ver todavía queda detrás de un flag."
+    },
+    {
+      "type": "mc",
+      "question": "Revisas el PR de un compañero. ¿Qué comentario aporta más?",
+      "options": [
+        "«Esta variable debería llamarse totalCarrito para seguir el estilo del resto del módulo»",
+        "«Falta una línea en blanco antes del return; ¿la agregas para que quede uniforme?»",
+        "«Si el carrito llega vacío, esta división falla; ¿agregamos ese caso y su test?»",
+        "«Se ve bien, aprobado», tras revisar que los tests pasen y el diff compile"
+      ],
+      "answer": 2,
+      "explanation": "El review vale cuando encuentra errores y riesgos reales; nombres y formato se resuelven con herramientas o son opinables."
+    },
+    {
+      "type": "mc",
+      "question": "¿Qué significa que la integración continua sea un «gate»?",
+      "options": [
+        "Que corre de forma programada una vez por semana sobre la rama principal",
+        "Que si una verificación falla, el cambio no puede integrarse ni desplegarse",
+        "Que el líder técnico revisa los resultados antes de cada integración a main",
+        "Que las pruebas se ejecutan directamente en producción después de desplegar"
+      ],
+      "answer": 1,
+      "explanation": "Un gate bloquea el avance. Si el rojo no bloquea nada, es solo un aviso que se aprende a ignorar."
+    },
+    {
+      "type": "mc",
+      "question": "¿Cuál es la diferencia entre desplegar y lanzar?",
+      "options": [
+        "Son lo mismo con otro nombre",
+        "Lanzar es la parte técnica en servidores y desplegar es el anuncio a los usuarios",
+        "Desplegar es subir a sandbox para QA y lanzar es pasar ese mismo build a producción",
+        "Desplegar es poner el código en producción; lanzar es encenderlo para los usuarios"
+      ],
+      "answer": 3,
+      "explanation": "Con feature flags el código puede estar en producción apagado; lanzar pasa a ser una decisión aparte, reversible en segundos."
+    },
+    {
+      "type": "mc",
+      "question": "En un lanzamiento canario, ¿qué te dice que puedes subir del 5 % al 25 %?",
+      "options": [
+        "Que pasó una hora completa sin tickets de soporte ni quejas de usuarios del grupo canario",
+        "Que errores y latencia del grupo canario están al nivel del resto, según umbrales definidos antes",
+        "Que el equipo revisó los logs del canario a mano y no vio ningún error que llame la atención",
+        "Que la CI pasó en verde y las pruebas de humo en producción terminaron sin fallas"
+      ],
+      "answer": 1,
+      "explanation": "Subir de escalón es una decisión basada en métricas comparadas y umbrales acordados de antemano, no en silencio o intuición."
+    },
+    {
+      "type": "mc",
+      "question": "Tras un despliegue, la app de reservas de una clínica empieza a fallar al guardar citas. ¿Qué haces primero?",
+      "options": [
+        "Buscar la causa raíz en el código antes de tocar nada",
+        "Escribir el postmortem",
+        "Revertir o apagar el flag para frenar el daño, y luego investigar",
+        "Avisar a los pacientes que reintenten más tarde"
+      ],
+      "answer": 2,
+      "explanation": "Primero se mitiga: volver al estado anterior conocido es más rápido que entender el bug bajo presión."
+    },
+    {
+      "type": "mc",
+      "question": "¿Cuáles son las cuatro métricas DORA clásicas?",
+      "options": [
+        "Frecuencia de despliegue, cobertura de tests, velocidad del sprint y tiempo de recuperación",
+        "Frecuencia de despliegue, tiempo de entrega de cambios, tasa de fallas por cambio y tiempo de recuperación",
+        "Tiempo de entrega de cambios, uptime del servicio, deuda técnica acumulada y satisfacción del cliente",
+        "Frecuencia de despliegue, tiempo de entrega, cantidad de bugs abiertos y horas de guardia"
+      ],
+      "answer": 1,
+      "explanation": "DORA mide velocidad (frecuencia y tiempo de entrega) y estabilidad (fallas por cambio y recuperación) juntas, para que una no se compre a costa de la otra."
+    },
+    {
+      "type": "mc",
+      "question": "Tu equipo despliega una vez al mes y cada despliegue da miedo. ¿Qué suele mejorar ambas cosas?",
+      "options": [
+        "Desplegar todavía menos, juntando más cambios para que cada despliegue valga la pena",
+        "Agregar una semana de congelamiento y QA manual completo antes de cada despliegue",
+        "Sumar más aprobaciones de líderes y un comité de cambios antes de cada despliegue",
+        "Desplegar cambios más chicos y más seguido, con pruebas automáticas y rollback fácil"
+      ],
+      "answer": 3,
+      "explanation": "Lotes grandes traen muchos cambios mezclados y difíciles de aislar. Lotes chicos y frecuentes bajan el riesgo de cada uno."
+    },
+    {
+      "type": "mc",
+      "question": "Un equipo sube mucho su frecuencia de despliegue, pero su tasa de fallas por cambio se duplica. ¿Qué lees?",
+      "options": [
+        "Ganaron velocidad a costa de estabilidad; falta reforzar pruebas, tamaño de cambios o lanzamiento gradual",
+        "Que van bien: más despliegues implican más fallas, y es un costo normal y esperable del ritmo",
+        "Que la métrica de fallas está inflada, porque con más despliegues se cuentan más incidentes",
+        "Que deben volver a desplegar una vez al mes hasta que la tasa de fallas vuelva a bajar"
+      ],
+      "answer": 0,
+      "explanation": "Las métricas se leen juntas. Más velocidad con más fallas indica que faltan redes de seguridad, no que haya que frenar."
     }
   ],
-  "lessons": [],
-  "mission": null,
-  "explorable": []
+  "lessons": [
+    {
+      "id": "p1",
+      "title": "PRs pequeños y poco trabajo en curso",
+      "cards": [
+        "Un cambio en tu rama no le sirve a nadie. El primer paso para entregar es convertirlo en un **PR pequeño**: una idea, pocas líneas y fácil de revisar.",
+        "Un PR chico se revisa en minutos, falla de formas fáciles de entender y se revierte sin arrastrar nada más. Un PR gigante esconde errores y choca con el trabajo de otros.",
+        "Para features grandes usa **pasos integrables**: cada PR deja main funcionando, aunque el usuario todavía no vea nada. Lo incompleto queda apagado.",
+        "Limita tu **trabajo en curso**. Cinco cosas al 80 % valen menos que una terminada: antes de empezar algo nuevo, mueve lo que ya tienes abierto."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "Agregas pagos con tarjeta a una tienda online. ¿Qué primer PR es mejor?",
+          "options": [
+            "Todo el flujo de pago completo, con pantalla, API y base de datos",
+            "La tabla nueva y el modelo de datos, sin nada visible para el usuario",
+            "La pantalla de pago sin lógica, para mostrarla en la demo",
+            "Un PR de refactor de todo el carrito antes de empezar"
+          ],
+          "answer": 1,
+          "explanation": "Un paso de base, que no cambia lo que ve el usuario, se revisa rápido y deja main estable para los siguientes."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué señales indican que un PR es demasiado grande? Elige todas las que apliquen.",
+          "options": [
+            "Su descripción necesita «y además» varias veces",
+            "Toca 40 archivos de partes distintas del sistema",
+            "Tiene un solo commit",
+            "Nadie lo quiere revisar desde hace días",
+            "Incluye un test nuevo"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Varias ideas mezcladas, muchos archivos y reviewers que lo evitan son síntomas de tamaño. Un commit o un test no dicen nada del tamaño."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo entregarías una feature de «guardar dirección favorita» en una app de delivery.",
+          "options": [
+            "Agregar la columna y el modelo, sin uso todavía",
+            "Agregar el endpoint que guarda y lee la dirección, apagado por flag",
+            "Agregar la pantalla, también detrás del flag",
+            "Encender el flag para el equipo y probar",
+            "Encenderlo para todos y borrar el flag"
+          ],
+          "explanation": "Cada paso se integra solo y deja todo funcionando. Lo visible llega al final y se enciende de forma controlada."
+        },
+        {
+          "type": "mc",
+          "question": "Llevas dos semanas en una rama larga y main avanzó mucho. ¿Cuál es el riesgo principal?",
+          "options": [
+            "Que tu rama quede desactualizada solo en estilo, algo que el formateador arregla solo",
+            "Que la CI tarde más al correr, porque tiene que compilar todos los cambios de main",
+            "Un merge con muchos conflictos y cambios ajenos que nadie revisó junto al tuyo",
+            "Ninguno grave mientras tus tests pasen en tu rama, porque prueban lo que tú cambiaste"
+          ],
+          "answer": 2,
+          "explanation": "Mientras más se aleja la rama, más cosas chocan al integrar. Integrar seguido mantiene los choques chicos."
+        },
+        {
+          "type": "match",
+          "question": "¿Ayuda o frena el flujo de entrega?",
+          "categories": [
+            "Ayuda",
+            "Frena"
+          ],
+          "items": [
+            [
+              "Un PR por cada idea independiente",
+              0
+            ],
+            [
+              "Empezar una tarea nueva mientras tres PRs esperan review",
+              1
+            ],
+            [
+              "Integrar a main al menos una vez al día",
+              0
+            ],
+            [
+              "Guardar varios cambios para un solo PR de fin de mes",
+              1
+            ],
+            [
+              "Dejar lo incompleto detrás de un flag apagado",
+              0
+            ]
+          ],
+          "explanation": "Lo que mantiene los cambios chicos y en movimiento ayuda; acumular trabajo sin terminar lo frena."
+        },
+        {
+          "type": "mc",
+          "question": "Tienes tres tareas en curso y te piden una urgente. ¿Qué haces?",
+          "options": [
+            "La empiezo de inmediato porque es urgente y retomo las otras tres cuando termine",
+            "Digo que no hasta cerrar las tres actuales, sin importar qué tan urgente sea la nueva",
+            "Trabajo un rato en cada una por día para que todas avancen y nadie quede esperando",
+            "Veo si alguna de las tres está casi lista y la cierro, y negocio qué pausar de forma explícita"
+          ],
+          "answer": 3,
+          "explanation": "Cambiar de tarea cuesta. Cerrar lo casi listo y pausar a propósito evita tener cuatro cosas a medias."
+        },
+        {
+          "type": "bug",
+          "question": "Este es el plan de PRs para cambiar el login de una app. ¿Qué paso rompe la idea de pasos integrables?",
+          "options": [
+            "PR 1: agregar el nuevo servicio de autenticación, sin usarlo",
+            "PR 2: agregar un flag para elegir login viejo o nuevo, apagado",
+            "PR 3: borrar el login viejo y conectar todo al nuevo en el mismo cambio",
+            "PR 4: encender el flag para el equipo interno"
+          ],
+          "answer": 2,
+          "explanation": "Borrar el camino viejo antes de probar el nuevo deja sin vuelta atrás. El borrado va al final, cuando el nuevo ya está encendido para todos."
+        },
+        {
+          "type": "mc",
+          "question": "Tu PR agrega una función, pero también renombra una variable usada en 30 archivos. ¿Qué conviene?",
+          "options": [
+            "Sacar el renombre a su propio PR, mecánico y fácil de aprobar",
+            "Dejarlo junto, total es solo un nombre y el reviewer lo entiende al vuelo",
+            "No hacer el renombre nunca",
+            "Avisar en la descripción que ignore esos 30 archivos y mire solo la función"
+          ],
+          "answer": 0,
+          "explanation": "Un cambio mecánico se revisa de un vistazo si va solo; mezclado, entierra la lógica nueva entre ruido."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Review rápido y útil",
+      "cards": [
+        "El review es la segunda mirada antes de que el cambio entre. Su meta es encontrar **errores, riesgos y huecos en las pruebas**, y compartir conocimiento del sistema.",
+        "Conseguir review rápido es tu trabajo: PR chico, una **descripción** con qué cambia, por qué, qué mirar y cómo probarlo, y una persona concreta a quien pedírselo.",
+        "Al revisar, separa lo que **bloquea** de lo que es sugerencia. Deja el estilo al formateador y al linter, y responde pronto: un PR esperando es valor detenido.",
+        "Como autor, responde cada comentario. Si no estás de acuerdo, explica por qué; si es largo, propón hablarlo diez minutos."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Este comentario de review bloquea el merge o es una sugerencia?",
+          "categories": [
+            "Bloquea",
+            "Sugerencia"
+          ],
+          "items": [
+            [
+              "La consulta no filtra por usuario: cualquiera podría ver pedidos ajenos",
+              0
+            ],
+            [
+              "Yo lo habría llamado totalPedido en vez de total",
+              1
+            ],
+            [
+              "Si el pago falla, el pedido queda marcado como pagado",
+              0
+            ],
+            [
+              "Podrías extraer esta función más adelante",
+              1
+            ],
+            [
+              "No hay test para el caso de carrito vacío que este cambio toca",
+              0
+            ]
+          ],
+          "explanation": "Bloquea lo que rompe seguridad, datos o comportamiento, o deja sin probar lo que cambió. Lo demás es opinión y no debe frenar."
+        },
+        {
+          "type": "mc",
+          "question": "¿Qué descripción de PR acelera más el review?",
+          "options": [
+            "«Arreglos varios en el carrito», con capturas de pantalla del antes y el después",
+            "Un enlace al ticket, que ya explica el problema, el contexto y los criterios de aceptación",
+            "«Corrige el envío gratis. Mirar la condición de monto mínimo. Probar con carritos de 49 y de 51»",
+            "La lista completa de archivos modificados, con una línea por archivo sobre qué cambió en él"
+          ],
+          "answer": 2,
+          "explanation": "Qué cambia, dónde mirar y cómo probarlo: con eso el reviewer arranca en segundos en vez de reconstruir el contexto."
+        },
+        {
+          "type": "multi",
+          "question": "Vas a pedir review de un cambio en el cobro de una app de suscripciones. ¿Qué conviene incluir? Elige todas las que apliquen.",
+          "options": [
+            "Qué cambia y por qué",
+            "Qué parte es más riesgosa y merece más atención",
+            "Cómo probarlo localmente",
+            "Una disculpa por el tamaño del PR",
+            "El plan para volver atrás si falla"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Contexto, foco, prueba y plan de vuelta le dan al reviewer lo que necesita. Disculparse no reduce el tamaño: dividir sí."
+        },
+        {
+          "type": "mc",
+          "question": "Un reviewer deja 25 comentarios sobre espacios y comillas. ¿Cuál es la mejora de fondo?",
+          "options": [
+            "Responder cada comentario y corregirlos todos a mano para cerrar el PR",
+            "Configurar un formateador y un linter que corran solos en la CI",
+            "Pedir otro reviewer que se enfoque en la lógica y no en el formato",
+            "Acordar en el equipo no comentar estilo en los reviews de ahora en adelante"
+          ],
+          "answer": 1,
+          "explanation": "Lo que una herramienta puede decidir no debería gastar tiempo humano. Así el review se concentra en lógica y riesgo."
+        },
+        {
+          "type": "order",
+          "question": "Ordena el ciclo de un buen review, desde el autor hasta el merge.",
+          "options": [
+            "El autor abre un PR chico con descripción clara",
+            "Pide review a una persona concreta",
+            "El reviewer marca lo que bloquea y lo que es sugerencia",
+            "El autor responde cada comentario y corrige lo que bloquea",
+            "El reviewer aprueba y el cambio se integra"
+          ],
+          "explanation": "El autor prepara el terreno, el reviewer separa lo importante, y nadie deja comentarios sin respuesta."
+        },
+        {
+          "type": "mc",
+          "question": "No estás de acuerdo con un comentario que bloquea tu PR. ¿Qué haces?",
+          "options": [
+            "Lo marco como resuelto y explico mi postura en un comentario general del PR",
+            "Lo integro igual porque tengo permisos y el reviewer puede reabrir el tema después",
+            "Busco otro reviewer que apruebe y dejo el comentario abierto para discutirlo luego",
+            "Explico mi razón en el hilo y, si sigue el desacuerdo, lo hablamos diez minutos"
+          ],
+          "answer": 3,
+          "explanation": "Resolver en silencio o saltarse al reviewer rompe la confianza. Una conversación corta casi siempre desbloquea."
+        },
+        {
+          "type": "bug",
+          "question": "Esta es la guía de review de un equipo. ¿Qué línea va en contra de un review rápido?",
+          "options": [
+            "Revisar los PRs pendientes al empezar el día y después del almuerzo",
+            "Separar en cada comentario si bloquea o es sugerencia",
+            "No aprobar ningún PR hasta que todos los del equipo lo hayan revisado",
+            "Dejar el estilo al formateador automático"
+          ],
+          "answer": 2,
+          "explanation": "Exigir a todo el equipo multiplica la espera sin multiplicar el valor. Una o dos personas con contexto bastan."
+        },
+        {
+          "type": "mc",
+          "question": "Un PR tuyo es grande y no hay forma de partirlo ya. ¿Cómo ayudas al reviewer?",
+          "options": [
+            "Ofrezco un recorrido de 15 minutos y sugiero un orden de lectura por commits",
+            "Pido que lo apruebe rápido y me comprometo a arreglar lo que salga después del merge",
+            "Lo dejo en la cola y espero a que tenga una tarde libre para leerlo entero con calma",
+            "Lo integro detrás de un flag y pido el review después, cuando ya esté en main"
+          ],
+          "answer": 0,
+          "explanation": "Bajar el costo de entender el cambio es parte de entregar. Un recorrido guiado ahorra horas de lectura."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Pruebas automáticas en la CI",
+      "cards": [
+        "La **integración continua** corre verificaciones en cada cambio: compilar, tests, linter, búsqueda de secretos. Si algo falla, el cambio no avanza.",
+        "Un buen pipeline es **rápido y confiable**. Si tarda una hora, la gente junta cambios; si falla al azar, la gente reintenta hasta que pase y deja de creerle.",
+        "Ordena las verificaciones de **más barata a más cara**: primero lo que falla rápido, después los tests lentos. Así te enteras antes.",
+        "Las pruebas que importan son las que fallarían si rompes algo. Un test que pasa con el código roto no protege nada."
+      ],
+      "challenges": [
+        {
+          "type": "order",
+          "question": "Ordena los pasos de un pipeline de CI de más barato a más caro.",
+          "options": [
+            "Revisar formato y lint",
+            "Compilar",
+            "Correr los tests unitarios",
+            "Correr los tests de integración con base de datos",
+            "Correr las pruebas de punta a punta en navegador"
+          ],
+          "explanation": "Lo que falla rápido va primero: si el formato está mal, no tiene sentido esperar diez minutos de pruebas de navegador."
+        },
+        {
+          "type": "bug",
+          "question": "Este es el pipeline de una app de turnos médicos. ¿Qué línea hace que la CI no proteja nada?",
+          "options": [
+            "paso 1: instalar dependencias",
+            "paso 2: compilar",
+            "paso 3: correr tests, continuar aunque fallen",
+            "paso 4: desplegar a producción"
+          ],
+          "answer": 2,
+          "explanation": "Si un test rojo no detiene el pipeline, el despliegue sale igual. La CI tiene que ser un freno, no un aviso."
+        },
+        {
+          "type": "mc",
+          "question": "Una prueba de integración falla una de cada diez veces por un tiempo de espera. ¿Qué es lo correcto?",
+          "options": [
+            "Reintentarla tres veces automáticamente y no mirar más",
+            "Ponerla en cuarentena con un ticket y dueño, y arreglar la causa",
+            "Borrarla sin avisar",
+            "Subir el tiempo de espera a cinco minutos"
+          ],
+          "answer": 1,
+          "explanation": "Reintentar en silencio esconde el problema. La cuarentena con dueño mantiene el verde confiable mientras se arregla."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué verificaciones conviene que corran en cada PR? Elige todas las que apliquen.",
+          "options": [
+            "Compilación",
+            "Tests unitarios",
+            "Búsqueda de secretos",
+            "Una revisión manual de todo el sistema por QA",
+            "Linter y formato"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Lo automático y rápido corre en cada cambio. Una revisión manual completa no escala por PR y no es una verificación de CI."
+        },
+        {
+          "type": "mc",
+          "question": "Tu pipeline tarda 50 minutos. ¿Qué efecto suele tener en el equipo?",
+          "options": [
+            "Ninguno grave, porque mientras corre el equipo avanza con otras tareas",
+            "Más cuidado al escribir código, porque un error cuesta casi una hora de espera",
+            "Mejor calidad, porque un pipeline largo suele significar que se prueba más",
+            "Juntan más cambios por PR para no esperar tanto, y los PRs crecen"
+          ],
+          "answer": 3,
+          "explanation": "Un pipeline lento empuja a hacer lotes grandes, que es justo lo contrario de entregar seguido y seguro."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué paso de la CI atrapa cada problema?",
+          "categories": [
+            "Linter o compilación",
+            "Tests",
+            "Búsqueda de secretos"
+          ],
+          "items": [
+            [
+              "Una variable usada pero nunca declarada",
+              0
+            ],
+            [
+              "El descuento se aplica dos veces al total",
+              1
+            ],
+            [
+              "Una contraseña de base de datos pegada en un archivo de configuración",
+              2
+            ],
+            [
+              "Un import a un módulo que no existe",
+              0
+            ],
+            [
+              "Al cancelar un pedido no se devuelve el stock",
+              1
+            ]
+          ],
+          "explanation": "Errores de estructura los ve el compilador o el linter; errores de comportamiento, los tests; credenciales expuestas, el escáner de secretos."
+        },
+        {
+          "type": "mc",
+          "question": "Agregaste un test para un bug. ¿Cómo sabes que el test sirve?",
+          "options": [
+            "Porque pasa en verde en tu máquina y también en la CI",
+            "Porque la cobertura de la línea que arreglaste subió al 100 %",
+            "Quitas temporalmente el fix y confirmas que el test falla",
+            "Porque el reviewer lo leyó y confirmó que cubre el caso del bug"
+          ],
+          "answer": 2,
+          "explanation": "Un test que pasa con y sin el fix no protege nada. Verlo fallar sin el fix demuestra que detecta el bug."
+        },
+        {
+          "type": "mc",
+          "question": "Un compañero propone saltarse la CI «solo esta vez» para un fix urgente. ¿Qué respondes?",
+          "options": [
+            "Que sí, siempre que otra persona revise el diff a mano y lo prueben juntos en sandbox",
+            "Que el fix pase por la CI; si es lenta, al menos los pasos críticos, y se mejora la CI después",
+            "Que lo despliegue desde su máquina con los mismos tests corridos en local antes",
+            "Que espere a la próxima ventana de despliegue para que pase por todo el proceso normal"
+          ],
+          "answer": 1,
+          "explanation": "Los fixes urgentes son los que más fallan, porque se hacen bajo presión. Saltarse la red justo ahí es el mayor riesgo."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Feature flags: desplegar no es lanzar",
+      "cards": [
+        "Un **feature flag** es un interruptor en tiempo de ejecución que decide quién ve un comportamiento. Permite que el código llegue a producción **apagado**.",
+        "Así **desplegar** (poner código en producción) y **lanzar** (encenderlo para usuarios) se vuelven dos decisiones separadas. Lanzar o apagar toma segundos, sin despliegue nuevo.",
+        "Hay flags **temporales** de lanzamiento, que se borran al llegar al 100 %, y flags **permanentes** de operación o de permisos. Confundirlos deja deuda.",
+        "Un flag debe tener un valor por defecto **seguro**, apagado, por si el servicio de flags no responde. Y cada flag temporal nace con su ticket de borrado."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "El servicio de flags se cae y tu app no puede leer el valor. ¿Qué debería pasar con una feature nueva?",
+          "options": [
+            "Encenderse para todos, para no bloquear a los usuarios por una falla externa",
+            "Quedar apagada, porque el valor por defecto es el seguro",
+            "Mostrar un error al usuario explicando que la función no está disponible",
+            "Encenderse al azar según el último porcentaje configurado"
+          ],
+          "answer": 1,
+          "explanation": "Si el flag falla abierto, un problema de infraestructura lanza algo que nadie decidió lanzar. El defecto debe ser apagado."
+        },
+        {
+          "type": "match",
+          "question": "¿El flag es temporal de lanzamiento o permanente?",
+          "categories": [
+            "Temporal",
+            "Permanente"
+          ],
+          "items": [
+            [
+              "Encender el nuevo checkout poco a poco",
+              0
+            ],
+            [
+              "Apagar las recomendaciones si el servicio de recomendaciones se satura",
+              1
+            ],
+            [
+              "Dar acceso al reporte avanzado solo a clientes del plan Pro",
+              1
+            ],
+            [
+              "Probar el nuevo diseño del menú con el equipo interno",
+              0
+            ],
+            [
+              "Migrar del cálculo de envío viejo al nuevo",
+              0
+            ]
+          ],
+          "explanation": "Los de lanzamiento se borran cuando llegan al 100 %. Los de operación y de permisos son parte del producto y se quedan."
+        },
+        {
+          "type": "order",
+          "question": "Ordena el ciclo de vida de un flag de lanzamiento.",
+          "options": [
+            "Crear el flag apagado, con su ticket de borrado",
+            "Desplegar el código detrás del flag",
+            "Encenderlo para el equipo interno",
+            "Subirlo por grupos hasta el 100 %",
+            "Borrar el flag y el camino viejo"
+          ],
+          "explanation": "El flag nace con fecha de muerte. Si no se borra, quedan dos caminos de código vivos para siempre."
+        },
+        {
+          "type": "bug",
+          "question": "Este código decide si mostrar el nuevo carrito. ¿Qué línea tiene el problema?",
+          "options": [
+            "const activo = flags.get('nuevo-carrito', false)",
+            "if (activo) mostrarCarritoNuevo()",
+            "else mostrarCarritoViejo()",
+            "if (flags.get('nuevo-carrito', true)) cobrarConReglaNueva()"
+          ],
+          "answer": 3,
+          "explanation": "El mismo flag se lee en dos lugares con distinto valor por defecto. Si el servicio falla, ves el carrito viejo pero se cobra con la regla nueva."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué riesgos trae acumular flags viejos? Elige todas las que apliquen.",
+          "options": [
+            "Caminos de código que nadie prueba",
+            "Combinaciones de flags imposibles de razonar",
+            "Que alguien apague por error algo que ya todos usan",
+            "Que la app cargue más lento por cada flag",
+            "Más código que leer y mantener"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "El costo de un flag viejo es sobre todo de mantenimiento y riesgo. Leer un flag suele ser barato; el problema son los caminos muertos."
+        },
+        {
+          "type": "mc",
+          "question": "Producto quiere lanzar la nueva búsqueda el lunes a las 9, pero el código está listo el jueves. ¿Qué haces?",
+          "options": [
+            "Desplegar el jueves con el flag apagado y encenderlo el lunes a las 9",
+            "Esperar al lunes para desplegar",
+            "Desplegar el jueves encendido y pedir que nadie lo use",
+            "Desplegar el lunes a las 9 y cruzar los dedos"
+          ],
+          "answer": 0,
+          "explanation": "El flag separa el riesgo técnico del despliegue de la decisión de negocio. El lunes solo se mueve un interruptor."
+        },
+        {
+          "type": "mc",
+          "question": "Hay un bug en la feature nueva y está encendida al 30 %. Tienes un fix listo. ¿Qué haces primero?",
+          "options": [
+            "Desplegar el fix directo con el flag encendido y vigilar las métricas",
+            "Subir al 100 % junto con el fix para que llegue a todos al mismo tiempo",
+            "Apagar el flag, desplegar el fix y volver a encenderlo de a poco",
+            "Dejarlo al 30 % hasta el fix, total el otro 70 % no lo ve"
+          ],
+          "answer": 2,
+          "explanation": "Apagar frena el daño ya. El fix pasa por la CI con calma y el encendido vuelve a empezar por un grupo chico."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cuándo NO alcanza un flag para volver atrás?",
+          "options": [
+            "Cuando el cambio solo muestra una pantalla nueva que los usuarios ya empezaron a usar",
+            "Cuando el cambio ya modificó datos de forma irreversible, como borrar una columna",
+            "Cuando el flag está al 5 % y el servicio de flags tarda varios minutos en propagar",
+            "Cuando el cambio es de estilo, porque los flags solo sirven para lógica de backend"
+          ],
+          "answer": 1,
+          "explanation": "Un flag apaga código, no deshace datos. Los cambios de datos necesitan migraciones compatibles hacia atrás y un plan propio."
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Canarios, monitoreo y rollback",
+      "cards": [
+        "Un **lanzamiento gradual** expone el cambio a un grupo chico primero: el equipo, un 1 %, un 5 %. Si algo falla, falla para pocos.",
+        "Antes de lanzar, define qué mirar y qué es malo: **errores, latencia y la métrica de negocio**, con umbrales. Compara el grupo canario contra el resto, no contra tu intuición.",
+        "Ten escrito el **plan de vuelta**: apagar el flag, revertir el despliegue o volver a la versión anterior. Mitigar primero, investigar después.",
+        "Cuidado con los cambios de **datos**: deben convivir con la versión anterior, para que volver atrás no rompa nada. Primero se agrega, después se migra, al final se borra."
+      ],
+      "challenges": [
+        {
+          "type": "order",
+          "question": "Ordena un lanzamiento gradual bien hecho.",
+          "options": [
+            "Definir métricas y umbrales para avanzar o volver atrás",
+            "Encender para el equipo interno",
+            "Subir al 5 % y comparar contra el resto",
+            "Subir al 50 % y seguir mirando",
+            "Llegar al 100 % y confirmar la métrica de impacto"
+          ],
+          "explanation": "Los umbrales se fijan antes de ver datos, para no racionalizar después. Cada escalón se compara antes de subir."
+        },
+        {
+          "type": "mc",
+          "question": "En el canario al 5 %, los errores son 0,2 % y en el resto 0,2 %, pero la latencia subió de 300 ms a 900 ms. ¿Qué haces?",
+          "options": [
+            "Subo al 25 %, no hay más errores",
+            "Me quedo o vuelvo atrás e investigo la latencia antes de subir",
+            "Subo al 100 % para tener más datos",
+            "Ignoro la latencia, lo importante son los errores"
+          ],
+          "answer": 1,
+          "explanation": "Sin errores no es igual a sano. Triplicar la latencia afecta al usuario y suele ser el aviso previo de una caída."
+        },
+        {
+          "type": "bug",
+          "question": "Este es el plan de lanzamiento del nuevo cálculo de propinas de una app de delivery. ¿Qué línea es el problema?",
+          "options": [
+            "Encender para el equipo interno un día",
+            "Subir al 5 % y comparar propinas y errores contra el resto",
+            "Si el 5 % se ve bien, pasar directo al 100 % el viernes a las 18 h",
+            "Tener listo apagar el flag si algo falla"
+          ],
+          "answer": 2,
+          "explanation": "Saltar del 5 % al 100 % pierde los escalones intermedios, y un viernes tarde deja a pocos mirando cuando algo falla."
+        },
+        {
+          "type": "multi",
+          "question": "Lanzaste una versión y los pagos empiezan a fallar. ¿Qué acciones son de mitigación inmediata? Elige todas las que apliquen.",
+          "options": [
+            "Apagar el flag de la feature",
+            "Volver a la versión anterior desplegada",
+            "Escribir el postmortem",
+            "Buscar la línea exacta que causó el error",
+            "Avisar al canal de incidentes que se está mitigando"
+          ],
+          "answers": [
+            0,
+            1,
+            4
+          ],
+          "explanation": "Mitigar es frenar el daño y avisar. Encontrar la causa y escribir el postmortem vienen después, sin el usuario sufriendo."
+        },
+        {
+          "type": "match",
+          "question": "¿Señal de salud o de impacto?",
+          "categories": [
+            "Salud",
+            "Impacto"
+          ],
+          "items": [
+            [
+              "Porcentaje de errores 5xx",
+              0
+            ],
+            [
+              "Tiempo de respuesta del percentil 95",
+              0
+            ],
+            [
+              "Pedidos completados por cada 100 visitas",
+              1
+            ],
+            [
+              "Reinicios de los servidores",
+              0
+            ],
+            [
+              "Citas reservadas por semana",
+              1
+            ]
+          ],
+          "explanation": "La salud dice si el sistema funciona; el impacto, si el cambio logró lo que prometía. Necesitas mirar ambas."
+        },
+        {
+          "type": "order",
+          "question": "Quieres renombrar una columna de base de datos sin romper el rollback. Ordena los pasos.",
+          "options": [
+            "Agregar la columna nueva, sin quitar la vieja",
+            "Escribir en ambas columnas y copiar los datos existentes",
+            "Cambiar las lecturas a la columna nueva",
+            "Dejar de escribir en la vieja",
+            "Borrar la columna vieja"
+          ],
+          "explanation": "Cada paso convive con la versión anterior, así que puedes volver atrás en cualquier momento. Borrar va al final."
+        },
+        {
+          "type": "mc",
+          "question": "¿Por qué conviene comparar el grupo canario contra el resto y no contra la semana pasada?",
+          "options": [
+            "Porque los datos de la semana pasada ya se agregaron y pierden el detalle por usuario",
+            "Porque el resto vive las mismas condiciones del momento, como tráfico o un proveedor lento",
+            "Porque comparar dos grupos al mismo tiempo es más simple de calcular en el tablero",
+            "Porque la semana pasada suele tener más errores, así el canario siempre sale mejor parado"
+          ],
+          "answer": 1,
+          "explanation": "Comparar en paralelo aísla el efecto del cambio. Contra el pasado, cualquier cambio del entorno parece culpa tuya, o la esconde."
+        },
+        {
+          "type": "mc",
+          "question": "Una alerta salta por cualquier error, incluso uno aislado, y suena veinte veces al día. ¿Qué pasa con el tiempo?",
+          "options": [
+            "El equipo reacciona más rápido",
+            "Nada, más alertas es más seguro",
+            "Mejora la calidad porque todos están atentos",
+            "El equipo aprende a ignorarla y se pierde la que importa"
+          ],
+          "answer": 3,
+          "explanation": "Una alerta útil se basa en tasas y umbrales que afectan al usuario. El ruido entrena a no mirar."
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Done es cuando el usuario lo tiene",
+      "cards": [
+        "**Terminado** no es aprobado ni mergeado. Es cuando el usuario tiene el cambio, verificaste en producción que funciona y mediste si movió lo que buscabas.",
+        "Las **métricas DORA** miden la entrega de un equipo: **frecuencia de despliegue**, **tiempo de entrega** de un cambio, **tasa de fallas por cambio** y **tiempo de recuperación**. Las dos primeras son velocidad; las dos últimas, estabilidad.",
+        "Se leen juntas: los mejores equipos son rápidos **y** estables, porque cambios chicos, pruebas automáticas y lanzamientos graduales mejoran las cuatro.",
+        "Mide para mejorar el sistema, no para comparar personas. Si una métrica se vuelve meta individual, la gente la optimiza y deja de decir la verdad."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Qué métrica DORA describe cada dato?",
+          "categories": [
+            "Velocidad",
+            "Estabilidad"
+          ],
+          "items": [
+            [
+              "Desplegamos 12 veces esta semana",
+              0
+            ],
+            [
+              "Un cambio tarda en promedio dos días desde el commit hasta producción",
+              0
+            ],
+            [
+              "1 de cada 10 despliegues necesitó un rollback o un fix urgente",
+              1
+            ],
+            [
+              "Tras una caída, volvimos a la normalidad en 40 minutos",
+              1
+            ],
+            [
+              "El tiempo desde que se mergea un PR hasta que está en producción",
+              0
+            ]
+          ],
+          "explanation": "Frecuencia y tiempo de entrega miden qué tan rápido llega el valor; fallas por cambio y recuperación, qué tan seguro llega."
+        },
+        {
+          "type": "mc",
+          "question": "Tu tiempo de entrega es de 9 días, pero escribir el código toma 1. ¿Dónde buscas primero?",
+          "options": [
+            "En la velocidad de escritura de los desarrolladores",
+            "En las esperas: review, colas de QA, ventanas de despliegue",
+            "En el lenguaje de programación",
+            "En la cantidad de tests"
+          ],
+          "answer": 1,
+          "explanation": "Casi todo el tiempo de entrega suele ser espera, no trabajo. Ahí está el mayor margen de mejora."
+        },
+        {
+          "type": "multi",
+          "question": "Un gerente quiere usar las métricas DORA para premiar a cada desarrollador. ¿Qué problemas trae? Elige todas las que apliquen.",
+          "options": [
+            "La gente parte cambios artificialmente para subir la frecuencia",
+            "Se esconden fallas para no empeorar su tasa",
+            "Las métricas describen al equipo y al sistema, no a una persona",
+            "Mejora la colaboración entre equipos",
+            "Se deja de ayudar a otros porque no suma a la métrica propia"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Cuando una medida se vuelve meta individual, se optimiza la medida y no el resultado. DORA es para mejorar el sistema."
+        },
+        {
+          "type": "order",
+          "question": "Ordena lo que pasa desde que mergeas hasta que el cambio está realmente terminado.",
+          "options": [
+            "El cambio se integra a main",
+            "La CI lo despliega a producción apagado",
+            "Se enciende de forma gradual hasta el 100 %",
+            "Verificas en producción que el usuario obtiene el resultado",
+            "Mides la métrica de impacto y borras el flag"
+          ],
+          "explanation": "Mergear es el principio del camino a producción, no el final. Terminado es cuando el usuario lo tiene y sabes si sirvió."
+        },
+        {
+          "type": "mc",
+          "question": "Lanzaste un filtro nuevo en la tienda online. Dos semanas después, casi nadie lo usa y las ventas no cambiaron. ¿Está terminado?",
+          "options": [
+            "Sí, porque está en producción sin errores y cumple lo que pedía el ticket",
+            "Sí, el ticket está cerrado y el uso suele crecer solo con el paso de los meses",
+            "Se entregó, pero la hipótesis no se cumplió: toca decidir si se ajusta o se quita",
+            "No, porque falta agregarle más opciones de filtrado para que los usuarios lo usen"
+          ],
+          "answer": 2,
+          "explanation": "Medir cierra el ciclo con aprendizaje. Un cambio que no mueve nada es información valiosa, no un éxito ni un fracaso a esconder."
+        },
+        {
+          "type": "bug",
+          "question": "Esta es la definición de terminado de un equipo. ¿Qué línea está mal?",
+          "options": [
+            "El cambio pasó review y CI",
+            "Está desplegado y encendido para los usuarios",
+            "Se verificó en producción con un caso real o una métrica",
+            "El ticket se cierra en cuanto se aprueba el PR"
+          ],
+          "answer": 3,
+          "explanation": "Cerrar el ticket al aprobar el PR declara terminado algo que todavía no llegó a nadie. Debe cerrarse tras verificar en producción."
+        },
+        {
+          "type": "mc",
+          "question": "El equipo A despliega una vez al mes con 5 % de fallas. El equipo B despliega cada día con 5 % de fallas y se recupera en 15 minutos. ¿Qué concluyes?",
+          "options": [
+            "El A es más seguro, porque con menos despliegues acumula muchas menos fallas en total",
+            "Son equivalentes, porque lo que importa es la tasa de fallas y ambos tienen 5 %",
+            "El B entrega mucho más valor con el mismo riesgo por cambio y se recupera rápido",
+            "El B es imprudente: desplegar cada día multiplica las fallas que llegan a los usuarios"
+          ],
+          "answer": 2,
+          "explanation": "Con la misma tasa de fallas, desplegar seguido trae más valor, y cada falla es chica y se arregla rápido."
+        },
+        {
+          "type": "mc",
+          "question": "Tu tiempo de recuperación es de 6 horas. ¿Qué lo baja más?",
+          "options": [
+            "Pedir más aprobaciones antes de cada despliegue para que fallen menos cambios",
+            "Desplegar menos seguido, para tener menos incidentes que recuperar en el mes",
+            "Una guardia más grande con más gente disponible para investigar cada incidente",
+            "Rollback de un paso, flags para apagar features y alertas que avisen pronto"
+          ],
+          "answer": 3,
+          "explanation": "Recuperar rápido depende de detectar pronto y volver atrás fácil, no de frenar los despliegues."
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "title": "Lanza el nuevo checkout sin sustos",
+    "prompt": "Tu equipo rehízo el checkout de una tienda online: nuevo cálculo de envío y un paso menos para pagar. Son unas 2.000 líneas en una rama y el negocio quiere tenerlo antes de una campaña de descuentos en tres semanas. Explica (de 5 a 15 líneas) cómo lo llevarías hasta los usuarios: cómo partes el trabajo, cómo consigues review, qué verifica la CI, cómo lo enciendes, qué miras, cuándo vuelves atrás y cuándo lo das por terminado.",
+    "placeholder": "Por ejemplo: parto la rama en PRs chicos, el primero agrega…",
+    "criteria": [
+      "PRs chicos e integrables, con lo incompleto apagado detrás de un flag",
+      "Review pedido a alguien concreto, con qué mirar y cómo probarlo",
+      "CI que bloquea: tests del cálculo de envío y del pago, y ninguna excepción por la prisa",
+      "Lanzamiento gradual con escalones, lejos de la campaña, y comparando contra el resto",
+      "Métricas de salud y de negocio con umbrales y un plan de vuelta atrás escrito antes",
+      "Terminado cuando se verifica en producción, se mide el impacto y se borra el flag"
+    ]
+  },
+  "explorable": [
+    {
+      "id": "ship",
+      "title": "Plataforma de lanzamiento",
+      "bg": "#33261c",
+      "card": "Lleva un cambio desde tu rama hasta las manos del usuario, sin sustos.",
+      "view": {
+        "land": [
+          1000,
+          600
+        ],
+        "port": [
+          600,
+          860
+        ]
+      },
+      "center": {
+        "land": [
+          500,
+          290
+        ],
+        "port": [
+          300,
+          400
+        ]
+      },
+      "centerName": "Tu cambio",
+      "words": {
+        "unit": "estaciones",
+        "the": "Las",
+        "on": "encendidas",
+        "one": "la estación",
+        "mode": "Modo control de vuelo",
+        "faults": "fallas"
+      },
+      "intro": [
+        "Bienvenido a la Plataforma de lanzamiento.",
+        "En el centro está tu cambio, listo en tu rama. Mientras siga ahí no vale nada: nadie lo usa.",
+        "Entregar es llevarlo hasta el usuario de forma segura, rápida y sin drama. Hay siete estaciones de lanzamiento; vamos a encenderlas una por una."
+      ],
+      "finale": [
+        "¡Encendiste las siete estaciones de lanzamiento!",
+        "Ahora mira un despegue completo, o ponte a prueba en el modo control de vuelo."
+      ],
+      "simEnd": "Eso es entregar: cambios pequeños, revisados rápido, probados por máquinas, encendidos poco a poco y vigilados hasta que el usuario los tiene.",
+      "diagIntro": [
+        "Ahora estás en control de vuelo de otro equipo. Te cuento qué les salió mal y tú tocas la estación que les faltó.",
+        "Son cuatro casos. Mira bien la plataforma."
+      ],
+      "order": [
+        "pr",
+        "review",
+        "ci",
+        "flag",
+        "canary",
+        "monitor",
+        "flujo"
+      ],
+      "pieces": {
+        "pr": {
+          "name": "PR pequeño",
+          "kind": "node",
+          "color": "#ffb347",
+          "art": "parcel",
+          "land": [
+            175,
+            170
+          ],
+          "port": [
+            140,
+            170
+          ],
+          "lines": [
+            "Esta caja es el pull request: el paquete con tu cambio.",
+            "Mientras más chico, mejor. Un PR de 50 líneas se revisa en minutos; uno de 2.000 se revisa por encima o se queda días esperando.",
+            "Si el cambio es grande, pártelo en pasos que se puedan integrar uno a uno, aunque el usuario todavía no vea nada. Integrar seguido a la rama principal evita los choques gigantes al final."
+          ],
+          "questions": [
+            {
+              "question": "Tu feature necesita 1.500 líneas. ¿Cómo la entregas?",
+              "options": [
+                "Un solo PR al final, para que el reviewer vea la feature completa y coherente",
+                "Varios PRs chicos que se integran seguido, con lo incompleto escondido",
+                "Una rama larga que se actualiza con main cada día y se integra al terminar"
+              ],
+              "answer": 1,
+              "explanation": "Pedazos chicos se revisan bien y se integran sin choques. Lo que no está listo se esconde con un flag."
+            },
+            {
+              "question": "Tu PR mezcla un refactor grande con un fix de 10 líneas. ¿Qué conviene?",
+              "options": [
+                "Separarlo en dos PRs que se revisen por separado",
+                "Dejarlo junto para que haya un solo review",
+                "Pedir que solo revisen la parte del fix"
+              ],
+              "answer": 0,
+              "explanation": "Dos PRs chicos se revisan bien y rápido; mezclados, el fix queda escondido dentro del refactor."
+            },
+            {
+              "question": "¿Por qué un PR de 2.000 líneas suele salir peor que varios de 50?",
+              "options": [
+                "Porque las herramientas no aceptan PRs tan grandes",
+                "Porque tarda mucho más en compilar",
+                "Porque se revisa por encima o se queda días esperando"
+              ],
+              "answer": 2,
+              "explanation": "Nadie puede revisar bien 2.000 líneas de una vez, así que se aprueba sin mirar o se queda parado."
+            },
+            {
+              "question": "Tu PR agrega un endpoint que todavía ninguna pantalla usa. Un compañero dice que es código muerto. ¿Qué respondes?",
+              "options": [
+                "Que tiene razón: lo cierro y lo vuelvo a abrir junto con la pantalla que lo usa",
+                "Que es un paso integrable: entra estable a main y el próximo PR lo conecta detrás de un flag",
+                "Que lo dejo en la rama hasta que la pantalla esté lista, así entra todo probado junto"
+              ],
+              "answer": 1,
+              "explanation": "Integrar pasos que todavía no se ven es justo lo que evita la rama larga. Lo importante es que main siga funcionando."
+            },
+            {
+              "question": "Vas a reemplazar la búsqueda de una app de recetas. ¿Qué secuencia de PRs es más segura?",
+              "options": [
+                "Borrar la búsqueda vieja y agregar la nueva en el mismo PR",
+                "Agregar la nueva al lado, apagada; encenderla de a poco; borrar la vieja al final",
+                "Agregar la nueva encendida y borrar la vieja una semana después"
+              ],
+              "answer": 1,
+              "explanation": "Tener ambos caminos durante la transición deja siempre una vuelta atrás. Borrar es el último paso, no el primero."
+            },
+            {
+              "question": "Un PR de 60 líneas cambia a la vez el cálculo de impuestos y el texto de un botón. ¿Cuál es el problema?",
+              "options": [
+                "Ninguno, con 60 líneas el reviewer puede leer todo el cambio en pocos minutos",
+                "Mezcla dos ideas: si hay que revertir el impuesto, también se revierte el botón",
+                "Que es demasiado chico: conviene sumarle más cambios para que valga un review"
+              ],
+              "answer": 1,
+              "explanation": "Chico no basta: también debe ser una sola idea. Así se revisa con foco y se revierte sin arrastrar lo que no falló."
+            }
+          ]
+        },
+        "review": {
+          "name": "Review",
+          "kind": "node",
+          "color": "#7ee0ff",
+          "art": "magnifier",
+          "land": [
+            825,
+            170
+          ],
+          "port": [
+            460,
+            170
+          ],
+          "lines": [
+            "Esta lupa es el review: otra persona lee tu cambio antes de que entre.",
+            "Un PR que espera es trabajo que no llega a nadie. Pide review temprano, di qué mirar y cómo probarlo, y responde rápido a cada comentario.",
+            "Al revisar, busca lo que importa: errores, riesgos, lo que falta probar. El estilo se lo dejas a las herramientas."
+          ],
+          "questions": [
+            {
+              "question": "Tu PR lleva tres días sin review. ¿Qué haces?",
+              "options": [
+                "Espero sin insistir, porque presionar suele bajar la calidad del review",
+                "Lo integro sin review si la CI está verde y aviso en el canal del equipo",
+                "Pido a una persona concreta, le digo qué mirar y si lo hacemos juntos en 15 minutos"
+              ],
+              "answer": 2,
+              "explanation": "El review rápido se consigue pidiéndolo bien: alguien concreto, contexto claro y poco tamaño."
+            },
+            {
+              "question": "Abres un PR y pides review. ¿Qué pones en la descripción?",
+              "options": [
+                "Qué cambia, qué mirar con cuidado y cómo probarlo",
+                "Solo el número del ticket",
+                "La lista de todos los archivos tocados"
+              ],
+              "answer": 0,
+              "explanation": "Con contexto claro, quien revisa sabe dónde enfocarse y responde mucho más rápido."
+            },
+            {
+              "question": "Revisas un PR y ves comillas simples donde el equipo usa dobles. ¿En qué te enfocas?",
+              "options": [
+                "Dejo un comentario por cada comilla antes que nada",
+                "Busco errores y riesgos; el estilo lo corrige el formateador",
+                "Rechazo el PR hasta que el estilo quede perfecto"
+              ],
+              "answer": 1,
+              "explanation": "El tiempo de review vale más en errores, riesgos y pruebas faltantes; el estilo lo resuelven las herramientas."
+            },
+            {
+              "question": "Un reviewer aprueba en dos minutos un PR de 800 líneas. ¿Qué te dice eso?",
+              "options": [
+                "Que el código era claro y bien probado, así que no hizo falta más",
+                "Que probablemente no lo leyó a fondo, y el tamaño fue el culpable",
+                "Que el reviewer conoce bien ese módulo y lee mucho más rápido que el resto"
+              ],
+              "answer": 1,
+              "explanation": "Un PR grande no se revisa bien en minutos. La aprobación rápida de algo enorme suele ser un sello, no una revisión."
+            },
+            {
+              "question": "Recibes un comentario que dice «esto no me convence» sin más. ¿Qué haces como autor?",
+              "options": [
+                "Pregunto qué riesgo ve y qué cambiaría, para poder resolverlo",
+                "Lo marco como resuelto, porque sin detalle no hay nada concreto que cambiar",
+                "Rehago la parte señalada con otro enfoque, por si acaso era eso lo que molestaba"
+              ],
+              "answer": 0,
+              "explanation": "Un comentario vago no se puede resolver. Pedir el riesgo concreto convierte la duda en algo accionable."
+            },
+            {
+              "question": "En tu equipo los PRs esperan en promedio dos días para el primer comentario. ¿Qué acuerdo ayuda más?",
+              "options": [
+                "Que cada uno revise cuando le sobre tiempo, para no cortar su propio trabajo",
+                "Que el líder técnico revise todos los PRs, así hay un único criterio y menos espera",
+                "Revisar PRs pendientes antes de empezar trabajo nuevo, en momentos fijos del día"
+              ],
+              "answer": 2,
+              "explanation": "Priorizar terminar sobre empezar, con momentos fijos de review, baja la espera sin interrumpir a cada rato."
+            }
+          ]
+        },
+        "ci": {
+          "name": "Pruebas automáticas",
+          "kind": "node",
+          "color": "#5ee08f",
+          "art": "pipeline",
+          "land": [
+            825,
+            425
+          ],
+          "port": [
+            460,
+            640
+          ],
+          "lines": [
+            "Esta cinta es la integración continua: cada cambio pasa por pruebas que corren solas.",
+            "Compilar, correr los tests, revisar el estilo, buscar secretos. Si algo falla, el cambio no avanza, y te enteras en minutos, no en producción.",
+            "Una prueba que falla a veces y nadie arregla enseña a ignorar el rojo. Arréglala o quítala: una alarma que nadie cree no protege nada."
+          ],
+          "questions": [
+            {
+              "question": "Una prueba falla una de cada cinco veces sin razón clara. ¿Qué haces?",
+              "options": [
+                "La arreglo o la saco y abro un ticket",
+                "Vuelvo a correr hasta que pase",
+                "Desactivo todas las pruebas"
+              ],
+              "answer": 0,
+              "explanation": "Si el equipo se acostumbra a reintentar, deja de creerle al rojo, y el día que falle de verdad nadie lo mira."
+            },
+            {
+              "question": "Tu cambio rompe un test en la integración continua. ¿Qué pasa en un pipeline bien armado?",
+              "options": [
+                "Se despliega igual y se avisa después",
+                "El test se marca como ignorado automáticamente",
+                "El cambio no avanza y te enteras en minutos"
+              ],
+              "answer": 2,
+              "explanation": "La CI existe para frenar el cambio roto temprano, antes de que llegue a producción."
+            },
+            {
+              "question": "Alguien sube por error una clave de API en un PR. ¿Qué paso de la CI debería frenarlo?",
+              "options": [
+                "La compilación",
+                "La búsqueda de secretos",
+                "Los tests de interfaz"
+              ],
+              "answer": 1,
+              "explanation": "Compilar y testear no miran el contenido sensible; la búsqueda de secretos existe justo para eso."
+            },
+            {
+              "question": "Main está en rojo desde la mañana y varios siguen integrando encima. ¿Cuál es la regla sana?",
+              "options": [
+                "Seguir integrando con cuidado, ya que el que lo rompió lo está arreglando",
+                "Arreglar o revertir el cambio que lo rompió antes de integrar más",
+                "Desactivar el paso que falla hasta la tarde para que el resto pueda seguir"
+              ],
+              "answer": 1,
+              "explanation": "Sobre un main roto no se sabe qué cambio rompe qué. Volver a verde es la prioridad del equipo."
+            },
+            {
+              "question": "Tus tests pasan siempre, pero en producción fallan cosas que deberían haber atrapado. ¿Qué sospechas primero?",
+              "options": [
+                "Que los tests no verifican el comportamiento real: mockean lo que importa o no afirman nada útil",
+                "Que producción tiene más usuarios y datos, así que esos fallos no se pueden reproducir en tests",
+                "Que la CI corre en un entorno distinto y hace falta replicar la infraestructura de producción"
+              ],
+              "answer": 0,
+              "explanation": "Un test que siempre pasa no prueba nada si no fallaría ante el bug. Hay que revisar qué está afirmando."
+            },
+            {
+              "question": "La CI de una app de facturación corre 40 minutos de pruebas de navegador antes de revisar el formato. ¿Qué cambiarías?",
+              "options": [
+                "Nada, el orden no importa porque al final todo tiene que pasar igual",
+                "Correr primero lo rápido, como formato, compilación y unitarios, y lo lento al final",
+                "Quitar las pruebas de navegador del pipeline y correrlas una vez por noche"
+              ],
+              "answer": 1,
+              "explanation": "Si algo barato va a fallar, mejor saberlo en un minuto que después de 40. El orden define cuánto esperas el aviso."
+            }
+          ]
+        },
+        "flag": {
+          "name": "Feature flag",
+          "kind": "frame",
+          "color": "#c3a3ff",
+          "lines": [
+            "Este cerco es el feature flag: un interruptor que decide quién ve tu cambio.",
+            "Separa desplegar de lanzar. El código llega a producción apagado, y lo enciendes cuando quieres y para quien quieres.",
+            "Si algo sale mal, lo apagas en segundos, sin esperar un despliegue nuevo. Cuando ya está encendido para todos, borra el flag: cada flag viejo es deuda."
+          ],
+          "questions": [
+            {
+              "question": "¿Para qué sirve desplegar algo apagado detrás de un flag?",
+              "options": [
+                "Para que nadie lo pruebe en producción hasta que QA termine de aprobarlo",
+                "Para integrar el código ya y decidir aparte cuándo y para quién se enciende",
+                "Para poder saltarse los tests de lo que todavía no está listo para usuarios"
+              ],
+              "answer": 1,
+              "explanation": "Desplegar es técnico; lanzar es una decisión de producto. El flag los separa."
+            },
+            {
+              "question": "Encendiste un flag y aparece un bug grave. ¿Cuál es la forma más rápida de frenarlo?",
+              "options": [
+                "Revertir el commit y esperar el pipeline",
+                "Apagar el flag, sin desplegar nada",
+                "Pedir a los usuarios que no usen la función"
+              ],
+              "answer": 1,
+              "explanation": "El flag se apaga en segundos; un revert necesita pasar por todo el pipeline de despliegue."
+            },
+            {
+              "question": "Un flag lleva seis meses encendido para todos. ¿Qué haces?",
+              "options": [
+                "Lo dejo por si acaso, no molesta",
+                "Lo apago un rato para ver qué pasa",
+                "Borro el flag y el camino viejo que protegía"
+              ],
+              "answer": 2,
+              "explanation": "Cada flag viejo es deuda: dos caminos de código que mantener cuando ya solo se usa uno."
+            },
+            {
+              "question": "El flag del nuevo cobro se lee en el frontend y en el backend, cada uno con su propio valor por defecto. ¿Qué riesgo hay?",
+              "options": [
+                "Ninguno, así cada capa elige el defecto que mejor le convenga a su propio código",
+                "Que el frontend muestre el precio nuevo y el backend cobre el viejo, o al revés",
+                "Que la app cargue más lento, porque cada capa consulta el servicio de flags por separado"
+              ],
+              "answer": 1,
+              "explanation": "Dos lecturas del mismo flag con distinto defecto pueden divergir justo cuando el servicio de flags falla."
+            },
+            {
+              "question": "¿Para quién conviene encender un flag de lanzamiento primero?",
+              "options": [
+                "Para los clientes más grandes, que son los que más aportan feedback útil",
+                "Para todos los usuarios de un país chico, así el impacto queda acotado",
+                "Para el equipo interno, que sabe que es nuevo y avisa si algo falla"
+              ],
+              "answer": 2,
+              "explanation": "El equipo interno es el grupo más barato para equivocarse: conoce el contexto y reporta rápido."
+            },
+            {
+              "question": "Un flag protege un cambio que también migra datos al formato nuevo. ¿Qué pasa si lo apagas?",
+              "options": [
+                "Todo vuelve a como estaba, porque el flag controla tanto el código como los datos",
+                "El código vuelve al camino viejo, pero los datos ya migrados siguen en el formato nuevo",
+                "Los datos se revierten solos al formato viejo la próxima vez que se lean desde el código"
+              ],
+              "answer": 1,
+              "explanation": "El flag controla código, no datos. Por eso el camino viejo debe poder leer los datos nuevos, o la migración necesita su propio plan."
+            }
+          ]
+        },
+        "canary": {
+          "name": "Lanzamiento gradual",
+          "kind": "node",
+          "color": "#ffd166",
+          "art": "canary",
+          "land": [
+            175,
+            425
+          ],
+          "port": [
+            140,
+            640
+          ],
+          "lines": [
+            "Este canario es el lanzamiento gradual: primero lo recibe un grupo chico.",
+            "Empiezas con 1 % o 5 % de los usuarios, o con tu propio equipo. Si todo va bien, subes: 25 %, 50 %, 100 %.",
+            "Si algo falla, falla para pocos. El nombre viene de los mineros, que bajaban un canario para detectar el gas antes que ellos."
+          ],
+          "questions": [
+            {
+              "question": "Vas a cambiar cómo se calcula un cobro. ¿Cómo lo lanzas?",
+              "options": [
+                "A todos a la vez fuera del horario pico, para que el impacto sea menor",
+                "Primero a un grupo chico, comparo resultados y voy subiendo",
+                "A todos, con un rollback listo por si soporte recibe quejas de clientes"
+              ],
+              "answer": 1,
+              "explanation": "Cuando el error cuesta caro, el primer grupo debe ser chico y vigilado."
+            },
+            {
+              "question": "Tu cambio está al 5 % y las métricas se ven bien. ¿Cuál es el siguiente paso?",
+              "options": [
+                "Pasar directo al 100 %, porque el 5 % ya demostró que funciona bien",
+                "Subir a un grupo más grande, como 25 %, y seguir mirando",
+                "Esperar un mes completo al 5 % antes de tocar nada, por si aparece algo"
+              ],
+              "answer": 1,
+              "explanation": "Se sube por escalones y en cada uno se vigila, así un problema tardío sigue afectando a pocos."
+            },
+            {
+              "question": "¿Qué ganas lanzando primero a tu propio equipo o a un 1 % de usuarios?",
+              "options": [
+                "Que el cambio ya no necesite tests",
+                "Que el lanzamiento llegue antes a todos",
+                "Que si algo falla, afecte a pocos"
+              ],
+              "answer": 2,
+              "explanation": "El grupo chico funciona como el canario: detecta el problema antes de que llegue a todos."
+            },
+            {
+              "question": "¿Cuándo conviene decidir los umbrales para subir o volver atrás en un canario?",
+              "options": [
+                "Antes de lanzar, por escrito",
+                "Al ver los primeros datos",
+                "Cuando alguien se queje"
+              ],
+              "answer": 0,
+              "explanation": "Con los datos a la vista es fácil convencerse de que «no está tan mal». Fijarlos antes evita racionalizar."
+            },
+            {
+              "question": "Tu canario al 1 % recibe 20 visitas por hora. ¿Cuál es el problema?",
+              "options": [
+                "Ninguno, mientras menos usuarios vean el cambio, más seguro es el lanzamiento",
+                "Hay muy pocos datos para comparar con confianza; conviene un grupo mayor o más tiempo",
+                "Que el 1 % es demasiado alto para un primer paso; convendría empezar con 0,1 %"
+              ],
+              "answer": 1,
+              "explanation": "Un grupo canario tiene que ser chico en riesgo pero suficiente en datos. Con 20 visitas una diferencia puede ser puro azar."
+            },
+            {
+              "question": "Eliges como grupo canario a los usuarios que entran de madrugada. ¿Qué riesgo tiene?",
+              "options": [
+                "Ninguno, son pocos usuarios y si algo falla el impacto queda muy acotado",
+                "Que no representan al resto: con menos carga y otros hábitos, los problemas del pico no aparecen",
+                "Que los errores de madrugada llegan tarde al equipo y el canario dura más de lo necesario"
+              ],
+              "answer": 1,
+              "explanation": "Un buen canario representa al resto. Si el grupo es distinto, aprueba algo que falla con el tráfico real."
+            }
+          ]
+        },
+        "monitor": {
+          "name": "Monitoreo",
+          "kind": "node",
+          "color": "#ff8c69",
+          "art": "monitor",
+          "land": [
+            500,
+            525
+          ],
+          "port": [
+            300,
+            730
+          ],
+          "labelY": 72,
+          "lines": [
+            "Esta pantalla es el monitoreo: lo que miras justo después de lanzar.",
+            "Primero la salud: errores, tiempos de respuesta, alertas. Si algo se dispara, apagas el flag o vuelves a la versión anterior. Ten ese plan escrito antes de lanzar.",
+            "Después el impacto: la métrica que tu hipótesis prometía mover. Un cambio sin errores que no movió nada también es una respuesta."
+          ],
+          "questions": [
+            {
+              "question": "Lanzaste hace una hora y los errores subieron de 0,1 % a 3 %. ¿Qué haces?",
+              "options": [
+                "Espero unos minutos más a ver si baja sola, puede ser un pico pasajero",
+                "Escribo un fix rápido y lo despliego directo, sin apagar nada todavía",
+                "Apago el flag o vuelvo atrás, y después investigo con calma"
+              ],
+              "answer": 2,
+              "explanation": "Primero se detiene el daño; la causa se busca sin el usuario sufriendo."
+            },
+            {
+              "question": "¿Cuándo conviene escribir el plan para volver atrás?",
+              "options": [
+                "Cuando algo ya falló en producción",
+                "Antes de lanzar",
+                "Después de medir el impacto"
+              ],
+              "answer": 1,
+              "explanation": "Con el plan escrito antes, reaccionas en minutos en vez de improvisar bajo presión."
+            },
+            {
+              "question": "Lanzaste sin errores, pero en dos semanas no se movió la métrica que buscabas. ¿Qué concluyes?",
+              "options": [
+                "Es una respuesta: la hipótesis no se cumplió y la reviso",
+                "Fue un éxito, porque se lanzó sin errores y nadie tuvo que volver atrás",
+                "Que el monitoreo está mal configurado, porque algo tendría que haber cambiado"
+              ],
+              "answer": 0,
+              "explanation": "Sin errores no significa útil; que la métrica no se mueva también te enseña algo sobre la hipótesis."
+            },
+            {
+              "question": "Tras lanzar, todo se ve verde en tu tablero, pero soporte recibe quejas de pagos rechazados. ¿Qué le falta a tu monitoreo?",
+              "options": [
+                "Más paneles de infraestructura, como memoria, CPU y latencia de cada servidor",
+                "Una métrica de negocio como pagos exitosos por intento, no solo errores del servidor",
+                "Revisar el tablero más seguido durante las primeras horas después de lanzar"
+              ],
+              "answer": 1,
+              "explanation": "Un pago rechazado puede responder 200 sin error técnico. Medir el resultado que le importa al usuario lo hace visible."
+            },
+            {
+              "question": "¿Qué alerta es más útil para una app de delivery?",
+              "options": [
+                "Avisar por cada error individual, para no dejar pasar ningún problema",
+                "Avisar cuando la CPU de los servidores pasa del 50 % por más de un minuto",
+                "Avisar cuando más del 2 % de los pedidos falla durante cinco minutos"
+              ],
+              "answer": 2,
+              "explanation": "Una tasa sostenida que afecta al usuario es accionable. Errores sueltos o CPU alta solos generan ruido."
+            },
+            {
+              "question": "Volviste atrás tras un incidente y todo se normalizó. ¿Qué falta?",
+              "options": [
+                "Nada más: si todo se normalizó, el incidente queda resuelto y se cierra",
+                "Entender la causa, arreglarla con un test y ver qué señal habría avisado antes",
+                "Desplegar el mismo cambio otra vez de a poco, para ver si el error se repite"
+              ],
+              "answer": 1,
+              "explanation": "Revertir frena el daño, pero el bug sigue ahí. Aprender del incidente evita repetirlo y mejora la detección."
+            }
+          ]
+        },
+        "flujo": {
+          "name": "Terminar antes de empezar",
+          "kind": "ring",
+          "color": "#4cc9b0",
+          "lines": [
+            "Este anillo es el flujo: cuántos cambios tienes a medio camino al mismo tiempo.",
+            "Cinco cosas al 80 % no le sirven a nadie. Limita el trabajo en curso: termina, entrega y recién ahí empieza lo siguiente.",
+            "Y «terminado» no es «mergeado»: es cuando el usuario lo tiene y mediste si le sirvió. Un equipo sano mira cuánto tarda un cambio en llegar y con qué frecuencia entrega."
+          ],
+          "questions": [
+            {
+              "question": "Tienes cuatro PRs abiertos esperando y te ofrecen una tarea nueva. ¿Qué es mejor?",
+              "options": [
+                "Empiezo la nueva, ya volveré a los otros",
+                "Primero muevo los cuatro hasta el usuario",
+                "Abro un quinto PR para no aburrirme"
+              ],
+              "answer": 1,
+              "explanation": "El trabajo a medio camino no entrega valor y se pone viejo. Terminar es más rápido que empezar."
+            },
+            {
+              "question": "¿Cuándo está «terminado» un cambio?",
+              "options": [
+                "Cuando el PR se aprueba y la CI pasa en verde",
+                "Cuando se mergea a main y se despliega sin errores",
+                "Cuando el usuario lo tiene y mediste si le sirvió"
+              ],
+              "answer": 2,
+              "explanation": "Aprobado o mergeado todavía no llega a nadie; el valor existe cuando el usuario lo usa."
+            },
+            {
+              "question": "Tu equipo quiere saber si entrega bien. ¿Qué conviene medir?",
+              "options": [
+                "Cuánto tarda un cambio en llegar y cada cuánto entregan",
+                "Cuántas tareas empiezan por semana y cuántas horas les dedican",
+                "Cuántas líneas de código escriben y cuántos PRs abren por persona"
+              ],
+              "answer": 0,
+              "explanation": "Empezar o escribir mucho no es entregar; el tiempo hasta el usuario y la frecuencia sí lo muestran."
+            },
+            {
+              "question": "Tu tablero tiene 12 tareas «en curso» para 4 personas. ¿Qué cambio ayuda más?",
+              "options": [
+                "Agregar columnas al tablero para ver mejor en qué etapa está cada tarea",
+                "Contratar a dos personas más para repartir mejor las tareas abiertas",
+                "Poner un límite de trabajo en curso y no empezar nada hasta bajar de él"
+              ],
+              "answer": 2,
+              "explanation": "Con tres tareas por persona todo avanza lento. Limitar lo abierto obliga a terminar antes de empezar."
+            },
+            {
+              "question": "El tiempo de entrega de tu equipo es de 10 días, y 7 de esos son esperando review o despliegue. ¿Qué te dice?",
+              "options": [
+                "Que hay que acelerar la escritura de código para compensar las esperas",
+                "Que el cuello de botella está en las esperas, no en el trabajo",
+                "Que 10 días está bien para un equipo con review obligatorio y CI completa"
+              ],
+              "answer": 1,
+              "explanation": "Si la mayor parte es espera, acelerar la escritura no cambia nada. Hay que atacar las colas."
+            },
+            {
+              "question": "Tu equipo despliega más seguido este trimestre y también le fallan más cambios. ¿Cómo lo lees?",
+              "options": [
+                "Como un éxito, porque más despliegues siempre traen algunas fallas extra esperables",
+                "Como velocidad comprada con estabilidad; toca reforzar pruebas, tamaño o lanzamiento gradual",
+                "Como un error de medición: con más despliegues se cuentan más fallas, no hay más riesgo"
+              ],
+              "answer": 1,
+              "explanation": "Velocidad y estabilidad se miran juntas. Si una sube a costa de la otra, faltan redes de seguridad."
+            }
+          ]
+        }
+      },
+      "sim": [
+        {
+          "piece": "pr",
+          "text": "La feature se parte en tres PRs chicos. El primero agrega el código, apagado."
+        },
+        {
+          "piece": "review",
+          "text": "Pides review a una persona concreta, con dos líneas de contexto. Lo revisa en veinte minutos."
+        },
+        {
+          "piece": "ci",
+          "text": "Las pruebas corren solas. Una falla: faltaba un caso vacío. Lo arreglas antes de integrar."
+        },
+        {
+          "piece": "flag",
+          "text": "El código llega a producción apagado detrás de un flag. Nadie lo ve todavía."
+        },
+        {
+          "piece": "canary",
+          "text": "Lo enciendes para el 5 % de los usuarios."
+        },
+        {
+          "piece": "monitor",
+          "text": "Errores normales y la métrica sube en ese grupo. Subes al 50 % y luego al 100 %."
+        },
+        {
+          "piece": "flujo",
+          "text": "Borras el flag, cierras el ticket y recién ahí empiezas lo siguiente."
+        }
+      ],
+      "faults": [
+        {
+          "text": "Un PR gigante pasó dos semanas en review y al integrarlo chocó con todo.",
+          "piece": "pr"
+        },
+        {
+          "text": "Los PRs del equipo esperan días hasta que alguien los mira.",
+          "piece": "review"
+        },
+        {
+          "text": "Un error que un test habría detectado llegó directo a producción.",
+          "piece": "ci"
+        },
+        {
+          "text": "Para apagar un cambio roto tuvieron que esperar una hora a un despliegue nuevo.",
+          "piece": "flag"
+        },
+        {
+          "text": "Un cambio con un error llegó a todos los usuarios al mismo tiempo.",
+          "piece": "canary"
+        },
+        {
+          "text": "Los usuarios llevaban dos días viendo errores y el equipo se enteró por las quejas.",
+          "piece": "monitor"
+        },
+        {
+          "text": "Todos tienen cinco cosas empezadas y nada llega al usuario.",
+          "piece": "flujo"
+        },
+        {
+          "text": "Un comentario de review avisó que la consulta no filtraba por usuario, pero el autor lo marcó como resuelto sin cambiar nada.",
+          "piece": "review"
+        },
+        {
+          "text": "La prueba de pagos falla a veces, todos reintentan hasta que pasa, y el día que falló de verdad nadie la miró.",
+          "piece": "ci"
+        },
+        {
+          "text": "El nuevo cálculo pasó del equipo interno directo al 100 % y el problema solo aparecía con tráfico real.",
+          "piece": "canary"
+        }
+      ]
+    }
+  ]
 }

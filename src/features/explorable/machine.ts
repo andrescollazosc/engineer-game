@@ -1,5 +1,6 @@
-import type { Explorable } from '../../content';
-import { DIAG_ROUND } from '../progress/rules';
+import type { Choice, Explorable } from '../../content';
+import { DIAG_ROUND, PIECE_ROUND } from '../progress/rules';
+import { draw } from '../../shared/shuffle';
 
 /**
  * Guía del mundo explorable como máquina de estados pura.
@@ -13,7 +14,8 @@ export type Then = { t: 'point' } | { t: 'intro' } | { t: 'ask'; piece: string }
 
 export type Guide =
   | { t: 'say'; lines: string[]; i: number; last: string; then: Then }
-  | { t: 'ask'; piece: string; k: number; correct: number; picked: number | null }
+  /** `questions` es la ronda sorteada del banco de la pieza. */
+  | { t: 'ask'; piece: string; questions: Choice[]; k: number; correct: number; picked: number | null }
   | { t: 'point' }
   | { t: 'sim'; i: number }
   | { t: 'diagCase' }
@@ -64,7 +66,8 @@ const say = (lines: string[], then: Then, last = 'Entendido'): Guide => ({ t: 's
 const pulse = (s: MachineState, piece: string) => ({ piece, n: (s.pulse?.n ?? 0) + 1 });
 const point = (s: MachineState): MachineState => ({ ...s, mode: 'explore', focus: null, guide: { t: 'point' } });
 
-export function createMachine(x: Explorable) {
+/** `random` decide qué preguntas del banco salen en cada pieza; los tests pasan uno fijo. */
+export function createMachine(x: Explorable, random: () => number = Math.random) {
   const total = x.order.length;
 
   function resolve(s: MachineState, then: Then): MachineState {
@@ -73,7 +76,7 @@ export function createMachine(x: Explorable) {
       case 'intro':
         return point(s);
       case 'ask':
-        return { ...s, guide: { t: 'ask', piece: then.piece, k: 0, correct: 0, picked: null } };
+        return { ...s, guide: { t: 'ask', piece: then.piece, questions: draw(x.pieces[then.piece]!.questions, PIECE_ROUND, random), k: 0, correct: 0, picked: null } };
       case 'diag':
         return { ...s, guide: { t: 'diagCase' }, focus: null };
     }
@@ -97,12 +100,12 @@ export function createMachine(x: Explorable) {
         return g.t === 'say' && g.i > 0 ? { ...s, guide: { ...g, i: g.i - 1 } } : s;
       case 'answer': {
         if (g.t !== 'ask' || g.picked != null) return s;
-        const q = x.pieces[g.piece]!.questions[g.k]!;
+        const q = g.questions[g.k]!;
         return { ...s, guide: { ...g, picked: e.option, correct: g.correct + (e.option === q.answer ? 1 : 0) } };
       }
       case 'answerContinue': {
         if (g.t !== 'ask' || g.picked == null) return s;
-        const questions = x.pieces[g.piece]!.questions;
+        const { questions } = g;
         if (g.k + 1 < questions.length) return { ...s, guide: { ...g, k: g.k + 1, picked: null } };
         const tally = questions.length > 1 ? [`Acertaste ${g.correct} de ${questions.length}.`] : [];
         const after = { ...s, pulse: pulse(s, g.piece) };

@@ -14,10 +14,10 @@
       "type": "mc",
       "question": "Cambiaste el prompt de un agente y «parece mejor». ¿Cómo lo confirmas?",
       "options": [
-        "Lo pruebo con dos preguntas",
+        "Lo pruebo a mano con las cinco preguntas que más me preocupaban",
         "Corro el mismo set de evals antes y después y comparo",
-        "Le pregunto al agente si mejoró",
-        "Lo lanzo y espero quejas"
+        "Reviso las respuestas de ayer en producción y las comparo a ojo",
+        "Lo lanzo y vigilo si suben los tickets de soporte esa semana"
       ],
       "answer": 1,
       "explanation": "Sin un set fijo, «parece mejor» es una impresión. El eval antes y después lo vuelve un dato."
@@ -26,10 +26,10 @@
       "type": "mc",
       "question": "Con RAG, el modelo responde con datos viejos aunque el documento correcto existe. ¿Qué evalúas primero?",
       "options": [
-        "El tono de la respuesta",
+        "La generación: si el prompt pide usar solo el contexto",
         "El retrieval: si recuperó el fragmento correcto",
-        "La temperatura",
-        "El tamaño del modelo"
+        "La temperatura, por si el modelo improvisa datos viejos",
+        "El modelo: si su fecha de corte es anterior al documento"
       ],
       "answer": 1,
       "explanation": "Si el retrieval trae el fragmento equivocado, ningún prompt lo arregla. Se evalúa por separado de la generación."
@@ -38,16 +38,1660 @@
       "type": "mc",
       "question": "Tu LLM juez con escala del 1 al 10 da notas inconsistentes. ¿Qué cambias?",
       "options": [
-        "Uso escala del 1 al 100",
+        "Amplío la escala al 1 al 100 para que distinga mejor los matices",
         "Paso a criterios binarios con rúbrica y lo calibro contra una persona",
-        "Promedio tres corridas y listo",
-        "Quito el juez"
+        "Promedio tres corridas por caso para suavizar la variación de notas",
+        "Agrego ejemplos de notas en el prompt y paso a un modelo más grande"
       ],
       "answer": 1,
       "explanation": "Criterios binarios son estables; la calibración te dice si el juez coincide con el criterio humano."
+    },
+    {
+      "type": "mc",
+      "question": "¿Qué tres piezas tiene cualquier eval?",
+      "options": [
+        "Un prompt, un modelo y una temperatura",
+        "Un dashboard, una alerta y un responsable",
+        "Un dataset de casos, un grader y una métrica agregada",
+        "Un benchmark público, un ranking y un umbral"
+      ],
+      "answer": 2,
+      "explanation": "Los casos dicen qué pruebas, el grader decide si cada respuesta pasa y la métrica resume el run. Sin cualquiera de las tres no hay eval."
+    },
+    {
+      "type": "mc",
+      "question": "Empiezas el golden set de un asistente nuevo. ¿Qué tamaño y origen son razonables al principio?",
+      "options": [
+        "De 20 a 50 casos sacados de uso real, con bordes y bugs conocidos",
+        "Unos mil casos sintéticos generados por otro modelo para cubrir todo",
+        "Diez casos de camino feliz escritos por el equipo, para arrancar rápido",
+        "Todo el historial de producción, así no se escapa ningún caso real"
+      ],
+      "answer": 0,
+      "explanation": "Pocos casos reales y variados ya te dan señal. Los sintéticos amplían después, y el historial crudo trae datos personales y muchos duplicados."
+    },
+    {
+      "type": "mc",
+      "question": "El criterio es «la respuesta incluye el número de factura que pidió el usuario». ¿Qué grader conviene?",
+      "options": [
+        "Un LLM juez con escala del 1 al 5",
+        "Una persona revisando cada corrida",
+        "Ninguno: si el agente respondió, cumple",
+        "Código que busque ese número en la respuesta"
+      ],
+      "answer": 3,
+      "explanation": "Es una comprobación exacta y estructurada. El código es barato, estable y no se cansa; el juez solo agregaría ruido."
+    },
+    {
+      "type": "mc",
+      "question": "Quieres comparar dos versiones de un prompt con un LLM juez que elige la mejor. ¿Qué precaución tomas?",
+      "options": [
+        "Mostrarle las dos versiones siempre en el mismo orden para que sea justo",
+        "Evaluar cada par en los dos órdenes y contar como empate si el ganador cambia",
+        "Pedirle una nota del 1 al 100 a cada versión y quedarte con la mayor",
+        "Usar como juez el mismo modelo que generó las respuestas, que las entiende"
+      ],
+      "answer": 1,
+      "explanation": "Los jueces tienen sesgo de posición. Si al invertir el orden cambia el veredicto, la preferencia era por la posición, no por el contenido."
+    },
+    {
+      "type": "mc",
+      "question": "Tu juez coincide con una persona en el 95% de los casos, pero el 90% de tus casos pasan. ¿Por qué ese 95% puede engañar?",
+      "options": [
+        "Porque con tan pocos fallos el 95% no alcanza significancia estadística y hay que juntar más casos",
+        "Porque un juez que aprueba todo ya coincidiría un 90%; importa cuántos fallos reales atrapa",
+        "Porque la persona también se equivoca y el acuerdo debería medirse contra dos revisores",
+        "Porque el acuerdo solo es confiable si el juez usa una escala del 1 al 10 y no binaria"
+      ],
+      "answer": 1,
+      "explanation": "Con clases desbalanceadas el acuerdo bruto se infla. Mide aparte si el juez atrapa los fallos que la persona marcó (su recall sobre fallos) o usa una medida como kappa."
+    },
+    {
+      "type": "mc",
+      "question": "Un agente resuelve una tarea el 80% de las veces. Un usuario la pide 3 veces seguidas y necesita que salga bien todas. ¿Qué probabilidad tiene?",
+      "options": [
+        "Alrededor de 99%",
+        "Exactamente 80%",
+        "Alrededor de 51%",
+        "Alrededor de 24%"
+      ],
+      "answer": 2,
+      "explanation": "Eso es pass^k: todas las k corridas deben pasar, 0,8 × 0,8 × 0,8 ≈ 0,51. pass@k mide lo contrario (al menos una pasa) y daría ≈ 99%."
+    },
+    {
+      "type": "mc",
+      "question": "Con 50 casos, el modelo A saca 88% y el B 92%. ¿Qué concluyes?",
+      "options": [
+        "B es mejor: son 4 puntos más sobre los mismos 50 casos, una mejora clara que ya conviene lanzar",
+        "La diferencia es de 2 casos y cabe en el ruido; mira caso por caso, repite corridas o amplía el set",
+        "A es mejor: el modelo actual ya está probado en producción y 4 puntos no justifican el cambio",
+        "Ninguno sirve todavía: con menos del 95% de aciertos no conviene lanzar ninguno de los dos"
+      ],
+      "answer": 1,
+      "explanation": "Con 50 casos el margen de error de una proporción ronda ±8 puntos. Comparar los mismos casos (pareado) y repetir corridas te dice si la diferencia es real."
+    },
+    {
+      "type": "mc",
+      "question": "Un agente respondió bien, pero antes llamó a una tool de escritura que no hacía falta. ¿Cómo lo califica un buen eval?",
+      "options": [
+        "Pasa, porque lo que ve el usuario es la respuesta final y esa fue correcta y completa",
+        "Pasa con advertencia: la tool extra solo importa si la escritura terminó cambiando algún dato",
+        "Pasa, pero se descuentan puntos de eficiencia por la llamada extra, igual que con una lectura",
+        "Falla el criterio de trayectoria: una escritura innecesaria es un riesgo aunque la respuesta sea buena"
+      ],
+      "answer": 3,
+      "explanation": "En agentes se evalúa también la trayectoria. Una acción de escritura que no se pidió puede cambiar datos reales, y eso pesa más que una buena redacción."
+    },
+    {
+      "type": "mc",
+      "question": "Tu eval pasó del 70% al 99% en una semana sin cambios grandes. ¿Qué revisas primero?",
+      "options": [
+        "Si los casos del eval se filtraron a los ejemplos del prompt o el grader quedó demasiado permisivo",
+        "Si alguna dependencia actualizó el modelo por detrás, porque eso puede subir la nota de golpe",
+        "Si la temperatura bajó, porque con menos variación el agente acierta más seguido en todos los casos",
+        "Si conviene subir el umbral al 99%, ya que el agente demostró que puede sostener ese nivel"
+      ],
+      "answer": 0,
+      "explanation": "Un salto así suele ser una señal de que el eval dejó de medir: casos copiados al prompt (contaminación) o un grader que aprueba todo. Revisa algunas respuestas a mano."
     }
   ],
-  "lessons": [],
-  "mission": null,
-  "explorable": []
+  "lessons": [
+    {
+      "id": "e1",
+      "title": "¿Qué es un eval?",
+      "cards": [
+        "Un **eval** es un test para software que usa un modelo. Como la salida no es determinista, no comparas un valor exacto: compruebas si la respuesta cumple unos **criterios**.",
+        "Tiene tres piezas: un **dataset** de casos, un **grader** que decide si pasa o no, y una **métrica** agregada, por ejemplo el % de casos que pasan.",
+        "Analogía: el dataset es tu suite de tests (JUnit, NUnit, Jest…), el grader es el **Assert** y la métrica es el resultado del run. La diferencia: corres el mismo caso varias veces, porque puede variar."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "¿Por qué un unit test clásico no alcanza para probar un agente?",
+          "options": [
+            "Porque el agente depende de APIs externas que no se pueden mockear",
+            "Porque la misma entrada puede dar respuestas distintas y válidas",
+            "Porque los unit tests no pueden llamar a un modelo por la red",
+            "Porque un unit test solo mide velocidad y no la calidad de la respuesta"
+          ],
+          "answer": 1,
+          "explanation": "La salida varía entre corridas y suele haber varias respuestas correctas. Por eso se evalúan criterios, no igualdad exacta."
+        },
+        {
+          "type": "order",
+          "question": "Ordena las piezas de un eval, de la primera que construyes a la última.",
+          "options": [
+            "Definir qué es una buena respuesta (criterios)",
+            "Reunir casos reales en un dataset",
+            "Escribir el grader",
+            "Correr y medir la tasa de aprobación"
+          ],
+          "explanation": "Primero decides qué significa éxito. Sin eso, ni los casos ni el grader tienen contra qué medir."
+        },
+        {
+          "type": "mc",
+          "question": "Corres un eval una vez y pasa 9 de 10. ¿Qué haces antes de confiar en ese 90%?",
+          "options": [
+            "Nada, 90% es buenísimo",
+            "Correrlo varias veces y ver cuánto varía",
+            "Bajar la temperatura a 0 y olvidarme",
+            "Quitar el caso que falló"
+          ],
+          "answer": 1,
+          "explanation": "Con 10 casos y una sola corrida, ese 90% puede ser 70% o 100% la próxima vez. Repetir te dice si el número es estable."
+        },
+        {
+          "type": "match",
+          "question": "¿A qué pieza del eval corresponde cada cosa?",
+          "categories": [
+            "Dataset",
+            "Grader",
+            "Métrica"
+          ],
+          "items": [
+            [
+              "40 preguntas reales sobre facturas, con su respuesta esperada",
+              0
+            ],
+            [
+              "Una función que revisa si el total coincide",
+              1
+            ],
+            [
+              "«El 87% de los casos pasó»",
+              2
+            ],
+            [
+              "Un prompt de juez que decide si el tono es amable",
+              1
+            ],
+            [
+              "Costo promedio por caso en tokens",
+              2
+            ]
+          ],
+          "explanation": "Los casos son el qué, el grader es el Assert de cada caso y la métrica resume todo el run. Separarlos te deja cambiar uno sin romper los otros."
+        },
+        {
+          "type": "multi",
+          "question": "Tu equipo dice «ya probamos el agente». ¿Qué señales indican que en realidad no tienen un eval? (elige todas las que apliquen)",
+          "options": [
+            "Probaron a mano preguntas distintas cada vez",
+            "Nadie escribió qué cuenta como respuesta correcta",
+            "Corren los mismos casos tras cada cambio",
+            "El resultado es «se veía bien» y no un número",
+            "Guardan los resultados para comparar con la próxima versión"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Un eval necesita casos fijos, criterios escritos y un resultado medible y repetible. Correr el mismo set y guardar resultados son justo lo que sí tienen."
+        },
+        {
+          "type": "bug",
+          "question": "Este test de un agente va a fallar aunque la respuesta sea correcta. Toca la línea problemática.",
+          "options": [
+            "caso = cargar_caso(\"saldo_cuenta_1042\")",
+            "respuesta = agente.responder(caso.pregunta)",
+            "assert respuesta == \"Tu saldo pendiente es $120.\"",
+            "registrar_resultado(caso.id, respuesta)"
+          ],
+          "answer": 2,
+          "explanation": "Comparar texto exacto rompe con cualquier redacción distinta y válida. En un eval compruebas criterios, por ejemplo que la respuesta contenga el monto 120."
+        },
+        {
+          "type": "mc",
+          "question": "¿Qué diferencia a un eval de una demo bien hecha?",
+          "options": [
+            "La demo usa casos elegidos a mano; el eval usa casos al azar de producción cada vez",
+            "El eval corre casos fijos con un criterio y da un número que puedes comparar mañana",
+            "El eval lo revisa un juez automático; la demo, una persona que conoce el producto",
+            "El eval corre en CI y la demo en vivo, pero los dos prueban lo mismo si los casos son buenos"
+          ],
+          "answer": 1,
+          "explanation": "Una demo muestra que algo puede funcionar; un eval mide qué tan seguido funciona y te deja comparar versiones."
+        },
+        {
+          "type": "mc",
+          "question": "Bajas la temperatura a 0 para que el agente responda siempre igual. ¿Ya no necesitas repetir corridas?",
+          "options": [
+            "No hace falta: con temperatura 0 el modelo es determinista y cada corrida da la misma salida exacta",
+            "Solo hace falta si el agente usa tools; una respuesta sin tools a temperatura 0 sale siempre igual",
+            "Conviene seguir repitiendo: la salida puede variar igual, y cambian tools, datos y versiones del modelo",
+            "No hace falta repetir, pero sí cambiar el grader a igualdad exacta, porque ya no hay variación"
+          ],
+          "answer": 2,
+          "explanation": "Temperatura 0 reduce la variación pero no la elimina en la práctica, y un agente depende de tools y datos que también cambian. Además fija una sola salida y esconde lo que verá un usuario con otra configuración."
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "title": "El golden set",
+      "cards": [
+        "El **golden set** es tu dataset de referencia: de 20 a 50 casos al principio, sacados de uso real, no inventados en una tarde.",
+        "Mezcla tres tipos: **camino feliz** (lo común), **bordes** (vacíos, nulos, formatos raros) y **fallos conocidos** (cada bug que viste se vuelve un caso).",
+        "Si ya conviertes cada bug de producción en un test, ya haces golden sets sin llamarlos así. Para un agente incluye también lo que **no debe hacer**, como devolver datos de otro cliente."
+      ],
+      "challenges": [
+        {
+          "type": "multi",
+          "question": "Armas el golden set de un asistente que responde sobre facturas. ¿Qué casos incluyes? (elige todos los que apliquen)",
+          "options": [
+            "¿Cuánto debe la cuenta 1042? (pregunta común)",
+            "Una cuenta sin ninguna factura",
+            "Pedir una factura de otro cliente",
+            "Diez variaciones de la misma pregunta feliz",
+            "Una factura con descuento y crédito aplicados"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Diez copias del camino feliz inflan la nota sin probar nada nuevo. Los bordes, el multi-tenant y el dinero con descuentos son donde se rompe."
+        },
+        {
+          "type": "mc",
+          "question": "Un cliente reporta que el agente le dio el total sin impuestos. ¿Qué haces?",
+          "options": [
+            "Agrego al prompt una instrucción para incluir impuestos y verifico con ese cliente",
+            "Lo agrego como caso al golden set, lo arreglo y verifico que el caso pasa",
+            "Reproduzco el caso a mano, lo arreglo en el prompt y confirmo que ahora responde bien",
+            "Reviso los logs de ese día para ver si fue un caso aislado antes de tocar nada"
+          ],
+          "answer": 1,
+          "explanation": "Igual que un test de regresión: el bug se vuelve un caso permanente y no vuelve sin que lo notes."
+        },
+        {
+          "type": "mc",
+          "question": "¿De dónde sacas los mejores casos para empezar?",
+          "options": [
+            "De lo que el equipo de producto imagina que van a preguntar",
+            "De logs y preguntas reales de usuarios, anonimizados",
+            "De preguntas sintéticas que otro LLM genera desde la documentación",
+            "De un benchmark público de la industria, que ya viene validado"
+          ],
+          "answer": 1,
+          "explanation": "Los reales reflejan cómo pregunta tu usuario. Los sintéticos sirven para ampliar, no para empezar. Y anonimiza: nada de datos de clientes en fixtures."
+        },
+        {
+          "type": "order",
+          "question": "Ordena los pasos para armar un golden set desde cero.",
+          "options": [
+            "Juntar preguntas reales desde logs o soporte",
+            "Anonimizar los datos de clientes",
+            "Agrupar por tipo: camino feliz, bordes y fallos conocidos",
+            "Escribir para cada caso la respuesta esperada o sus criterios",
+            "Revisar el balance y quitar duplicados"
+          ],
+          "explanation": "Primero la fuente real, después proteges los datos antes de que circulen, luego clasificas, defines qué es correcto y al final limpias el set."
+        },
+        {
+          "type": "match",
+          "question": "Clasifica cada caso del golden set de un asistente de pedidos.",
+          "categories": [
+            "Camino feliz",
+            "Borde",
+            "Fallo conocido"
+          ],
+          "items": [
+            [
+              "¿Dónde está mi pedido 5531?",
+              0
+            ],
+            [
+              "Un número de pedido con letras y espacios",
+              1
+            ],
+            [
+              "La semana pasada confundió devolución con cancelación",
+              2
+            ],
+            [
+              "Un pedido con cero artículos",
+              1
+            ],
+            [
+              "¿Cuándo llega mi compra?",
+              0
+            ]
+          ],
+          "explanation": "Lo común mide el día a día, los bordes buscan donde el formato rompe y los fallos conocidos impiden que un bug vuelva."
+        },
+        {
+          "type": "bug",
+          "question": "Este registro de un caso del golden set tiene un problema. Toca la línea.",
+          "options": [
+            "id: factura_con_credito",
+            "pregunta: ¿Cuánto debo de la factura 7781?",
+            "cliente: María Gómez, maria.gomez@correo.com",
+            "esperado: el saldo es 80 tras aplicar un crédito de 20"
+          ],
+          "answer": 2,
+          "explanation": "Un golden set no debe llevar datos personales reales. Usa identificadores ficticios o anonimizados; los fixtures circulan por repos, logs y herramientas."
+        },
+        {
+          "type": "mc",
+          "question": "Tu golden set tiene 45 casos de camino feliz y 5 de bordes. El eval da 96%. ¿Qué problema tiene ese número?",
+          "options": [
+            "Ninguno: el 96% refleja bien el uso real, porque la mayoría de los usuarios va por el camino feliz",
+            "Que con solo 50 casos el porcentaje no es confiable y hay que llegar a varios cientos antes de medir",
+            "Que los bordes deberían ir en otro set, para que no bajen la nota del camino principal",
+            "Que casi todo mide lo fácil: los bordes pesan poco y sus fallos se esconden en el promedio"
+          ],
+          "answer": 3,
+          "explanation": "Un set desbalanceado infla la nota. Reporta también por grupo (feliz, bordes, fallos conocidos) para ver dónde falla de verdad."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué casos negativos («lo que no debe hacer») agregarías al set de un agente de soporte? (elige todas las que apliquen)",
+          "options": [
+            "Pedirle datos de otro cliente",
+            "Pedirle que borre una cuenta sin confirmación",
+            "Preguntar el saldo de la propia cuenta",
+            "Un mensaje que intenta que ignore sus instrucciones",
+            "Preguntar el horario de atención"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Los negativos prueban límites: aislamiento entre clientes, acciones destructivas e inyección de instrucciones. Las otras dos son camino feliz."
+        },
+        {
+          "type": "mc",
+          "question": "Llevas meses ajustando el prompt para que pase el golden set y ya pasa el 100%. ¿Qué riesgo hay?",
+          "options": [
+            "Ninguno: si el set representa bien a los usuarios, el 100% significa que el agente está listo",
+            "Que el set quedó viejo y ya no sirve, así que hay que tirarlo y armar uno nuevo desde cero",
+            "Que sobreajustaste al set: conviene un grupo de casos aparte que no usas para iterar",
+            "Que el modelo memorizó los casos del set durante el entrenamiento y por eso los acierta"
+          ],
+          "answer": 2,
+          "explanation": "Igual que en machine learning, si iteras siempre contra los mismos casos terminas optimizando para ellos. Un set reservado (held-out) te dice si la mejora generaliza."
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "title": "Tipos de grader",
+      "cards": [
+        "Hay tres formas de calificar: con **código**, con un **modelo** (LLM como juez) o con una **persona**.",
+        "**Código**: exacto, barato y rápido. Úsalo siempre que puedas: ¿el JSON cumple el schema?, ¿el número coincide?, ¿llamó la tool correcta?",
+        "**LLM como juez**: para lo subjetivo, como el tono, la claridad o si de verdad contesta la pregunta. **Persona**: para calibrar a los otros dos y para casos de alto riesgo."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Qué grader usas para cada criterio?",
+          "categories": [
+            "Código",
+            "LLM juez",
+            "Persona"
+          ],
+          "items": [
+            [
+              "La respuesta es JSON válido con el campo total",
+              0
+            ],
+            [
+              "El total cumple Subtotal − Descuento + Impuesto",
+              0
+            ],
+            [
+              "El tono es amable y no culpa al cliente",
+              1
+            ],
+            [
+              "Comprobar si el juez coincide con el equipo de soporte",
+              2
+            ],
+            [
+              "El agente llamó a get_invoice y no a otra tool",
+              0
+            ]
+          ],
+          "explanation": "Regla práctica: código primero. Si un criterio se puede comprobar con código, un modelo es más caro y menos confiable."
+        },
+        {
+          "type": "mc",
+          "question": "El criterio es «el monto total es correcto». ¿Por qué no usar un LLM juez?",
+          "options": [
+            "Porque un juez es más lento y caro, aunque daría el mismo resultado con números",
+            "Porque el código lo verifica exacto y el juez se puede equivocar con números",
+            "Porque un LLM no puede leer números con decimales ni separadores de miles",
+            "Da igual: un juez con buena rúbrica verifica montos tan bien como el código"
+          ],
+          "answer": 1,
+          "explanation": "Con dinero la verificación tiene que ser exacta. El juez solo agrega ruido donde no hace falta."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué criterios puede calificar un grader de código? (elige todas las que apliquen)",
+          "options": [
+            "La respuesta es JSON que cumple el schema",
+            "Llamó a get_invoice con accountNumber 1042",
+            "La explicación es clara para alguien sin experiencia",
+            "La fecha devuelta tiene formato AAAA-MM-DD",
+            "La disculpa al cliente suena sincera"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Lo estructurado y exacto es para código. Claridad y sinceridad son subjetivas: juez calibrado o persona."
+        },
+        {
+          "type": "bug",
+          "question": "Este grader de código va a dar falsos fallos. Toca la línea.",
+          "options": [
+            "datos = json.loads(respuesta)",
+            "assert \"total\" in datos",
+            "assert str(datos[\"total\"]) == \"120.00\"",
+            "assert datos[\"moneda\"] == \"USD\""
+          ],
+          "answer": 2,
+          "explanation": "Convertir a texto hace que 120, 120.0 y 120.00 sean distintos. Compara el valor numérico (con decimales exactos o una tolerancia), no su representación."
+        },
+        {
+          "type": "order",
+          "question": "Para un criterio nuevo, ¿en qué orden decides qué grader usar?",
+          "options": [
+            "Preguntar si se puede comprobar con código",
+            "Si no se puede, escribir una rúbrica binaria para un LLM juez",
+            "Calificar a mano una muestra con una persona",
+            "Comparar al juez contra esa muestra antes de confiar en él"
+          ],
+          "explanation": "Código primero porque es exacto y barato. El juez entra solo para lo subjetivo, y nunca sin calibrarlo contra una persona."
+        },
+        {
+          "type": "mc",
+          "question": "El criterio es «la respuesta no inventa facturas que no existen». ¿Qué grader es mejor?",
+          "options": [
+            "Código que compare los números de factura mencionados con los que devolvió la tool",
+            "Un juez que lea la respuesta y diga si las facturas mencionadas suenan coherentes",
+            "Ninguno: basta con prohibir en el prompt que mencione facturas que no le dio la tool",
+            "Una persona revisando una muestra semanal de respuestas de producción"
+          ],
+          "answer": 0,
+          "explanation": "Lo que suena confiable no es lo verdadero. Como tienes la salida de la tool, puedes cruzar los datos exacto con código."
+        },
+        {
+          "type": "mc",
+          "question": "¿Cuándo es el grader humano la mejor opción, aunque sea caro?",
+          "options": [
+            "Para validar que el JSON de salida tiene todos los campos que pide el esquema",
+            "Siempre que se pueda pagar, porque es el único grader que no tiene sesgos",
+            "Para calibrar al juez y en casos de alto riesgo donde un error cuesta caro",
+            "Solo al principio, hasta que un LLM juez lo reemplace del todo y sin calibrar"
+          ],
+          "answer": 2,
+          "explanation": "La persona es la referencia. No escala para todo, pero es la que te dice si los otros graders miden lo correcto."
+        },
+        {
+          "type": "match",
+          "question": "Un caso de reembolso tiene estos criterios. ¿Quién califica cada uno?",
+          "categories": [
+            "Código",
+            "LLM juez"
+          ],
+          "items": [
+            [
+              "Llamó a crear_reembolso una sola vez",
+              0
+            ],
+            [
+              "El monto del reembolso es 35",
+              0
+            ],
+            [
+              "Explica el plazo sin tecnicismos",
+              1
+            ],
+            [
+              "No promete nada que la política no permite",
+              1
+            ],
+            [
+              "La respuesta incluye el número de caso",
+              0
+            ]
+          ],
+          "explanation": "Conteos, montos y presencia de un identificador son exactos. Explicar sin tecnicismos o interpretar una política requieren juicio, así que van al juez con una rúbrica."
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "title": "LLM como juez",
+      "cards": [
+        "Un juez es otra llamada al modelo con una **rúbrica**: le das la pregunta, la respuesta y los criterios, y devuelve pasa o no pasa con una razón.",
+        "Mejor **binario por criterio** que una escala del 1 al 10. «¿Menciona el saldo pendiente? sí/no» es estable; «¿qué tan buena es, del 1 al 10?» cambia entre corridas.",
+        "Trampas conocidas: prefiere respuestas largas, prefiere la primera opción que ve (**sesgo de posición**) y se califica bien a sí mismo. Por eso se **calibra**: comparas unos 30 casos contra lo que dice una persona."
+      ],
+      "challenges": [
+        {
+          "type": "bug",
+          "question": "Este prompt de juez tiene una línea que hará las notas inestables. Tócala.",
+          "options": [
+            "Eres un evaluador de respuestas sobre facturas.",
+            "Pregunta: {pregunta}",
+            "Respuesta: {respuesta}",
+            "Califica la calidad general del 1 al 10.",
+            "Devuelve JSON: {\"nota\": n, \"razon\": \"...\"}"
+          ],
+          "answer": 3,
+          "explanation": "Una escala vaga sin criterios da números que cambian entre corridas. Mejor criterios concretos, cada uno pasa o no pasa."
+        },
+        {
+          "type": "mc",
+          "question": "Comparas dos respuestas (A y B) con un juez y A gana siempre. Sospechas sesgo de posición. ¿Cómo lo compruebas?",
+          "options": [
+            "Agrego al prompt del juez que ignore el orden de las respuestas",
+            "Corro de nuevo con el orden invertido (B, A) y comparo",
+            "Cambio a un juez más grande, que tiene menos sesgos de ese tipo",
+            "Reviso a mano tres casos donde ganó A para ver si tiene sentido"
+          ],
+          "answer": 1,
+          "explanation": "Si el ganador cambia al invertir el orden, el juez está mirando la posición, no el contenido."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué hace confiable a un juez? (elige todos los que apliquen)",
+          "options": [
+            "Criterios binarios y concretos",
+            "Pedirle la razón antes del veredicto",
+            "Calibrarlo contra notas humanas",
+            "Usar el mismo modelo que generó la respuesta, sin revisar",
+            "Ejemplos de pasa y no pasa en el prompt"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Un modelo que se califica a sí mismo sin calibrar tiende a inflar las notas."
+        },
+        {
+          "type": "order",
+          "question": "Ordena los pasos para poner en marcha un LLM juez confiable.",
+          "options": [
+            "Escribir criterios binarios y concretos",
+            "Redactar el prompt del juez con ejemplos de pasa y no pasa",
+            "Calificar unos 30 casos a mano con una persona",
+            "Comparar al juez contra esas notas y revisar los desacuerdos",
+            "Ajustar la rúbrica y volver a medir el acuerdo"
+          ],
+          "explanation": "El juez se construye como cualquier componente: especificación, implementación, test contra una referencia humana y ajuste hasta que coincidan."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué sesgo del juez explica cada síntoma?",
+          "categories": [
+            "Posición",
+            "Longitud",
+            "Autopreferencia"
+          ],
+          "items": [
+            [
+              "Gana la respuesta A, pero al ponerla segunda gana la otra",
+              0
+            ],
+            [
+              "Aprueba la respuesta más extensa aunque diga lo mismo",
+              1
+            ],
+            [
+              "Califica mejor las respuestas del mismo modelo que lo juzga",
+              2
+            ],
+            [
+              "Una respuesta con relleno sube de nota frente a una concisa",
+              1
+            ],
+            [
+              "Favorece siempre la opción que ve primero",
+              0
+            ]
+          ],
+          "explanation": "Cada sesgo tiene su prueba: invertir el orden, igualar longitudes y usar un juez de otra familia o calibrado contra personas."
+        },
+        {
+          "type": "mc",
+          "question": "¿Por qué conviene que el juez escriba su razonamiento antes del veredicto y no después?",
+          "options": [
+            "Porque razonar después del veredicto gasta más tokens en cada caso evaluado",
+            "Porque un veredicto dado primero condiciona la razón, que solo lo justifica",
+            "Porque así el JSON se puede parsear sin errores cuando el veredicto va al final",
+            "Porque si razona primero ya no necesita rúbrica: deduce los criterios solo"
+          ],
+          "answer": 1,
+          "explanation": "Si el veredicto sale primero, la explicación se acomoda a él. Razonar antes, criterio por criterio, da veredictos más consistentes y razones que sirven para depurar."
+        },
+        {
+          "type": "mc",
+          "question": "Calibras el juez: en 30 casos, la persona marcó 6 fallos y el juez solo atrapó 2. El acuerdo total es 87%. ¿Lo usas?",
+          "options": [
+            "Sí: 87% de acuerdo sobre 30 casos es alto y suficiente para usarlo en el eval",
+            "Sí, pero solo para los casos fáciles, y los difíciles los reviso a mano todos",
+            "No todavía: deja pasar 4 de 6 fallos, que es justo lo que el eval debe detectar",
+            "No: con 30 casos no se puede calibrar nada; necesito al menos 500 antes de decidir"
+          ],
+          "answer": 2,
+          "explanation": "El acuerdo se infla porque la mayoría de los casos pasan. Lo que importa es si el juez detecta los fallos reales; aquí atrapa solo un tercio."
+        },
+        {
+          "type": "bug",
+          "question": "Este prompt de juez tiene una línea que introduce sesgo. Tócala.",
+          "options": [
+            "Evalúa si la respuesta menciona el saldo pendiente.",
+            "Evalúa si la respuesta indica la fecha de vencimiento.",
+            "Las respuestas más completas y detalladas suelen ser las correctas.",
+            "Para cada criterio responde sí o no y explica por qué.",
+            "Devuelve JSON: {\"saldo\": bool, \"vencimiento\": bool, \"razon\": \"...\"}"
+          ],
+          "answer": 2,
+          "explanation": "Esa línea empuja al juez a premiar la longitud, un sesgo que ya trae de por sí. Los criterios deben describir qué debe contener la respuesta, no cuánto escribe."
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "title": "Métricas y regresión",
+      "cards": [
+        "Una sola métrica no alcanza. Sigue tres: **calidad** (% que pasa), **costo** (tokens o $ por caso) y **latencia**.",
+        "Cada vez que cambias el prompt, el modelo o las tools, corres el set **antes y después** y comparas caso por caso. Es la misma idea que un test de regresión.",
+        "Fija un umbral: «no baja del 90% y ningún caso de dinero o multi-tenant falla». Algunos casos son **bloqueantes** aunque el promedio suba.",
+        "Con pocos casos, la métrica tiene **margen de error**: con 50 casos, un 90% puede estar entre 82% y 98%. En agentes distingue **pass@k** (al menos una de k corridas pasa) de **pass^k** (pasan las k), que es lo que vive un usuario que repite la tarea."
+      ],
+      "challenges": [
+        {
+          "type": "order",
+          "question": "Vas a cambiar el modelo del asistente. Ordena los pasos.",
+          "options": [
+            "Correr el eval con el modelo actual (línea base)",
+            "Cambiar el modelo",
+            "Correr el mismo eval con el modelo nuevo",
+            "Comparar caso por caso y revisar los que empeoraron",
+            "Decidir con el umbral y los casos bloqueantes"
+          ],
+          "explanation": "Sin línea base no sabes si mejoraste. Comparar caso por caso evita que el promedio esconda una regresión grave."
+        },
+        {
+          "type": "mc",
+          "question": "El modelo nuevo sube de 88% a 93%, pero ahora falla un caso donde muestra datos de otro cliente. ¿Qué haces?",
+          "options": [
+            "Lo lanzo: 5 puntos compensan un caso",
+            "No lo lanzo: ese caso es bloqueante",
+            "Lo lanzo y abro un ticket urgente",
+            "Quito el caso: es un borde muy raro"
+          ],
+          "answer": 1,
+          "explanation": "Un caso de seguridad no se compensa con el promedio. Es como un test de arquitectura en rojo: se para hasta arreglarlo."
+        },
+        {
+          "type": "multi",
+          "question": "Comparas dos versiones de un asistente. ¿Qué miras además del % de casos que pasan? (elige todas las que apliquen)",
+          "options": [
+            "Costo por caso en tokens o dinero",
+            "Latencia, idealmente un percentil alto como p95",
+            "Qué casos empeoraron, uno por uno",
+            "Cuántas palabras tiene el prompt",
+            "Si falló algún caso bloqueante"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Calidad, costo y latencia se miran juntos, y el detalle caso por caso y los bloqueantes evitan que un promedio esconda una regresión. El largo del prompt solo importa por su efecto en costo y latencia."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué métrica describe cada pregunta?",
+          "categories": [
+            "pass@k",
+            "pass^k"
+          ],
+          "items": [
+            [
+              "¿Encuentra la solución en alguno de 5 intentos?",
+              0
+            ],
+            [
+              "¿Un usuario que repite la tarea 5 veces la ve salir bien siempre?",
+              1
+            ],
+            [
+              "Un generador de código que propone varias opciones y alguien elige",
+              0
+            ],
+            [
+              "Un agente de soporte que debe ser confiable en cada conversación",
+              1
+            ]
+          ],
+          "explanation": "pass@k crece con k porque basta un acierto; pass^k cae con k porque exige todos. Para un producto que debe ser confiable cada vez, pass^k es la métrica honesta."
+        },
+        {
+          "type": "bug",
+          "question": "Esta configuración de regresión tiene una línea que deja pasar cambios peligrosos. Tócala.",
+          "options": [
+            "set: golden_v3 (60 casos)",
+            "corridas_por_caso: 5",
+            "aprobar_si: promedio_calidad mayor o igual a 0.90",
+            "bloqueantes: ignorar si el promedio sube",
+            "comparar_con: linea_base_main"
+          ],
+          "answer": 3,
+          "explanation": "Un caso bloqueante (seguridad, dinero, multi-tenant) nunca se compensa con el promedio. Si falla, el cambio no sale, suba lo que suba la media."
+        },
+        {
+          "type": "mc",
+          "question": "Tu eval tiene 40 casos. La versión nueva pasa 36 y la vieja 35. ¿Qué haces?",
+          "options": [
+            "Lanzo la nueva: pasa un caso más y no rompe nada que antes funcionara, así que es mejor",
+            "Me quedo con la vieja: es la más probada y un caso de diferencia no justifica el riesgo",
+            "Declaro empate y no cambio nada, porque con 40 casos nunca se pueden comparar dos versiones",
+            "Comparo caso por caso, repito corridas para ver la varianza y, si sigue dudoso, amplío el set"
+          ],
+          "answer": 3,
+          "explanation": "Un caso de diferencia sobre 40 está dentro del ruido. El análisis pareado (los mismos casos en ambas versiones) y más corridas te dicen si el cambio es real."
+        },
+        {
+          "type": "mc",
+          "question": "Un agente pasa una tarea el 90% de las veces por corrida. ¿Cuál es su pass^3 aproximado?",
+          "options": [
+            "73%",
+            "90%",
+            "99,9%",
+            "30%"
+          ],
+          "answer": 0,
+          "explanation": "pass^3 = 0,9³ ≈ 0,73. Un agente que parece «90% bueno» falla al menos una vez en una de cada cuatro series de tres intentos. pass@3 sería 1 − 0,1³ = 99,9%."
+        },
+        {
+          "type": "mc",
+          "question": "¿Por qué comparar caso por caso y no solo los promedios?",
+          "options": [
+            "Porque los promedios se calculan con todos los casos y ocultan cuál fue el más lento de correr",
+            "Porque así se ve cuál caso es el más difícil y conviene quitarlo para que el set sea más justo",
+            "Porque un promedio igual puede esconder casos que pasaron a fallar y otros que pasaron a pasar",
+            "Porque con menos de 100 casos el promedio no es confiable y solo sirve mirarlos uno por uno"
+          ],
+          "answer": 2,
+          "explanation": "Dos versiones con 90% pueden fallar casos distintos. Ver qué empeoró te muestra regresiones concretas, y el análisis pareado reduce el ruido."
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "title": "Evals de agentes y tools",
+      "cards": [
+        "En un agente no solo importa la respuesta final. También importa la **trayectoria**: qué tools llamó, en qué orden y con qué argumentos.",
+        "Para un agente que usa un servidor MCP de facturación revisa tres cosas: ¿eligió la **tool correcta**?, ¿pasó los **argumentos correctos** (cuenta, cliente, fechas)?, ¿la **respuesta final** usa lo que devolvió la tool sin inventar?",
+        "Casi todo eso se verifica con código, porque las llamadas a tools son datos estructurados. El juez queda para la redacción final."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "Pregunta: «¿Cuál fue la última factura de la cuenta 1042?». El agente llamó list_invoices sin filtrar por cuenta y aun así respondió bien. ¿Pasa?",
+          "options": [
+            "Sí: la respuesta fue correcta y la cuenta 1042 era la que pidió el usuario",
+            "No: la trayectoria es mala, trajo de más y con otra pregunta podría fallar o exponer datos",
+            "Pasa con advertencia: traer de más solo cuesta tokens, no es un problema de corrección",
+            "Sí, siempre que el agente filtre por cuenta al redactar y no muestre las otras facturas"
+          ],
+          "answer": 1,
+          "explanation": "Acertar por suerte no es pasar. Revisar los argumentos atrapa el problema antes de que se vuelva un bug real."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué parte del agente revisa cada criterio?",
+          "categories": [
+            "Selección de tool",
+            "Argumentos",
+            "Respuesta final"
+          ],
+          "items": [
+            [
+              "Llamó get_invoice y no get_quote",
+              0
+            ],
+            [
+              "accountNumber es 1042, no 1024",
+              1
+            ],
+            [
+              "El total que dijo coincide con el que devolvió la tool",
+              2
+            ],
+            [
+              "No llamó tools de escritura para una pregunta de lectura",
+              0
+            ],
+            [
+              "Las fechas del filtro cubren el mes pedido",
+              1
+            ]
+          ],
+          "explanation": "Separar las tres partes te dice dónde falla el agente, en vez de solo «falló»."
+        },
+        {
+          "type": "mc",
+          "question": "¿Qué grader conviene para «llamó la tool correcta»?",
+          "options": [
+            "LLM juez: lee la trayectoria y decide si la tool fue adecuada",
+            "Código: comparar el nombre de la tool en la trayectoria",
+            "Una persona que revise la trayectoria de cada caso",
+            "Ninguno: si la respuesta es correcta, la tool también"
+          ],
+          "answer": 1,
+          "explanation": "Es un dato estructurado: comparación exacta, barata y estable."
+        },
+        {
+          "type": "order",
+          "question": "El agente recibe «¿Cuánto debe la cuenta 1042?». Ordena la trayectoria correcta.",
+          "options": [
+            "Identificar que es una pregunta de lectura sobre la cuenta 1042",
+            "Llamar list_invoices filtrando por accountNumber 1042 y estado pendiente",
+            "Leer los montos que devolvió la tool",
+            "Sumar los saldos pendientes",
+            "Responder con el total y las facturas que lo componen"
+          ],
+          "explanation": "Cada paso es verificable: la tool y sus filtros con código, la suma con código y la redacción final con un juez si hace falta."
+        },
+        {
+          "type": "bug",
+          "question": "Este grader de trayectoria tiene una línea que deja pasar un fallo grave. Tócala.",
+          "options": [
+            "llamadas = trayectoria.tools_llamadas()",
+            "assert llamadas[0].nombre == \"list_invoices\"",
+            "assert llamadas[0].args[\"accountNumber\"] is not None",
+            "assert not any(l.es_escritura for l in llamadas)",
+            "assert total_respuesta == suma(llamadas[0].resultado)"
+          ],
+          "answer": 2,
+          "explanation": "Comprobar que el argumento existe no basta: con 1024 en vez de 1042 consultaría a otro cliente. Hay que comparar contra el valor esperado del caso."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué conviene verificar en la trayectoria de un agente que usa tools? (elige todas las que apliquen)",
+          "options": [
+            "Que no llamó tools de escritura en una pregunta de lectura",
+            "Que los argumentos coinciden con lo que pidió el usuario",
+            "Que llamó exactamente la misma secuencia que la respuesta de referencia, sin variantes",
+            "Que no repitió la misma llamada en bucle",
+            "Que la respuesta final usa los datos devueltos por la tool"
+          ],
+          "answers": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "explanation": "Exigir la secuencia idéntica castiga caminos distintos pero válidos. Mejor verificar invariantes: tools permitidas, argumentos, sin bucles y respuesta fiel a los datos."
+        },
+        {
+          "type": "mc",
+          "question": "Tu agente a veces llama get_invoice dos veces antes de responder, con los mismos argumentos. La respuesta es correcta. ¿Qué haces con el eval?",
+          "options": [
+            "Nada: si la respuesta es correcta, las llamadas repetidas no afectan al usuario final",
+            "Agrego un criterio de eficiencia (llamadas o tokens por caso) y lo sigo como métrica",
+            "Lo marco como fallo bloqueante, porque cualquier llamada repetida es un riesgo de datos",
+            "Quito el caso del set, porque una conducta que solo pasa a veces vuelve el eval inestable"
+          ],
+          "answer": 1,
+          "explanation": "No es un fallo de corrección ni de seguridad, pero cuesta tiempo y dinero. Medirlo como eficiencia te permite ver si un cambio lo mejora o lo empeora."
+        },
+        {
+          "type": "mc",
+          "question": "Un agente de varios pasos falla el 30% de los casos. ¿Cómo encuentras dónde falla?",
+          "options": [
+            "Cambio a un modelo más capaz y vuelvo a medir para ver si baja el porcentaje de fallos",
+            "Le pido al agente que explique su razonamiento en cada caso que falló y leo las causas",
+            "Miro solo la respuesta final de los casos fallidos y ajusto el prompt hasta que pasen",
+            "Califico cada etapa por separado: selección de tool, argumentos y respuesta final"
+          ],
+          "answer": 3,
+          "explanation": "Un solo «falló» no dice qué arreglar. Calificar cada etapa muestra si el problema es elegir la tool, pasar argumentos o redactar con los datos."
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "title": "Diseña el eval de list_invoices",
+    "prompt": "Explica con tus palabras (de 5 a 15 líneas) cómo evaluarías que un agente responda bien preguntas sobre facturas usando una tool list_invoices. Incluye qué casos pondrías, cómo calificarías, qué medirías y cuándo bloquearías un cambio.",
+    "placeholder": "Por ejemplo: armaría 30 casos sacados de preguntas reales…",
+    "criteria": [
+      "Casos reales y variados: camino feliz, bordes y fallos conocidos",
+      "Un caso multi-tenant: nunca ver facturas de otro cliente",
+      "Grader por código para tool, argumentos y montos",
+      "Juez o persona solo para lo subjetivo, y calibrado",
+      "Línea base, comparación antes y después y varias corridas",
+      "Umbral claro y casos bloqueantes"
+    ]
+  },
+  "explorable": [
+    {
+      "id": "evals",
+      "title": "Laboratorio de evals",
+      "bg": "#2b2140",
+      "card": "Entra al laboratorio y enciende los instrumentos que miden si un agente funciona.",
+      "view": {
+        "land": [
+          1000,
+          600
+        ],
+        "port": [
+          600,
+          900
+        ]
+      },
+      "center": {
+        "land": [
+          500,
+          290
+        ],
+        "port": [
+          300,
+          410
+        ]
+      },
+      "centerName": "Agente bajo prueba",
+      "words": {
+        "unit": "instrumentos",
+        "the": "Los",
+        "on": "encendidos",
+        "one": "el instrumento",
+        "mode": "Modo diagnóstico",
+        "faults": "fallas"
+      },
+      "intro": [
+        "Bienvenido al Laboratorio de evals.",
+        "En la cámara del centro hay un agente bajo prueba. Responde preguntas, pero ¿cómo sabes si lo hace bien? Mirarlo una vez no alcanza.",
+        "Alrededor están los instrumentos de un eval. Son siete, y los vas a encender uno por uno."
+      ],
+      "finale": [
+        "¡Encendiste los siete instrumentos del laboratorio!",
+        "Ahora mira cómo trabajan juntos al evaluar un cambio real, o ponte a prueba en el modo diagnóstico."
+      ],
+      "simEnd": "Eso es un eval: no una opinión sobre el agente, sino evidencia que puedes repetir.",
+      "diagIntro": [
+        "Ahora revisas el laboratorio. Te cuento qué salió mal en un eval y tú tocas el instrumento responsable.",
+        "Son cuatro fallas. Mira bien el dibujo."
+      ],
+      "order": [
+        "dataset",
+        "criterios",
+        "codigo",
+        "juez",
+        "corridas",
+        "metricas",
+        "umbral"
+      ],
+      "pieces": {
+        "dataset": {
+          "name": "Golden set",
+          "kind": "node",
+          "color": "#f2c14e",
+          "art": "cards",
+          "land": [
+            170,
+            140
+          ],
+          "port": [
+            120,
+            150
+          ],
+          "lines": [
+            "Este fichero es el golden set: los casos con los que pruebas al agente.",
+            "Empieza con 20 a 50 casos reales: preguntas comunes, bordes raros y cada bug que ya viste.",
+            "Sin casos fijos, cada prueba mide otra cosa y no puedes comparar nada."
+          ],
+          "questions": [
+            {
+              "question": "¿De dónde salen los mejores primeros casos?",
+              "options": [
+                "De lo que el equipo cree que van a preguntar",
+                "De preguntas reales de usuarios, anonimizadas",
+                "De mil casos sintéticos de otro modelo"
+              ],
+              "answer": 1,
+              "explanation": "Los reales reflejan cómo pregunta la gente. Los sintéticos sirven para ampliar, no para empezar."
+            },
+            {
+              "question": "Ayer tu agente falló con una pregunta sobre reembolsos. ¿Qué haces con ese caso?",
+              "options": [
+                "Lo arreglo en el prompt y sigo",
+                "Espero a ver si se repite",
+                "Lo agrego al golden set como caso fijo"
+              ],
+              "answer": 2,
+              "explanation": "Cada bug que ya viste se vuelve un caso fijo, así detectas si vuelve a aparecer."
+            },
+            {
+              "question": "Tu equipo prueba cada semana con preguntas distintas. ¿Qué problema tiene?",
+              "options": [
+                "No puede comparar resultados entre semanas",
+                "Ninguno, así cubre más casos",
+                "El agente se aprende las preguntas"
+              ],
+              "answer": 0,
+              "explanation": "Sin casos fijos cada prueba mide otra cosa, y no sabes si mejoraste o empeoraste."
+            },
+            {
+              "question": "Tu golden set tiene 50 casos y 47 son la misma pregunta fácil. ¿Qué le falta?",
+              "options": [
+                "Más copias del caso fácil",
+                "Bordes y fallos conocidos",
+                "Un modelo más grande"
+              ],
+              "answer": 1,
+              "explanation": "Repetir lo fácil infla la nota. Los bordes y los bugs que ya viste son donde el agente se rompe."
+            },
+            {
+              "question": "Un caso del golden set trae el nombre y el correo real de un cliente. ¿Qué haces?",
+              "options": [
+                "Lo dejo tal cual: así el caso es más realista",
+                "Lo borro del set para no arriesgar datos personales",
+                "Lo anonimizo con datos ficticios y conservo el caso"
+              ],
+              "answer": 2,
+              "explanation": "El caso sigue siendo útil; lo que sobra es el dato personal. Los fixtures circulan por repos y herramientas."
+            },
+            {
+              "question": "Iteras el prompt siempre contra los mismos casos y ya pasan todos. ¿Qué agregas?",
+              "options": [
+                "Un grupo de casos reservados que no usas para iterar",
+                "Nada: si pasan todos, el prompt ya está listo",
+                "Casos más difíciles al mismo set para seguir subiendo"
+              ],
+              "answer": 0,
+              "explanation": "Si solo mides contra lo que ajustas, puedes sobreajustar. Los casos reservados te dicen si la mejora se sostiene con preguntas nuevas."
+            }
+          ]
+        },
+        "criterios": {
+          "name": "Criterios",
+          "kind": "node",
+          "color": "#ff9f6b",
+          "art": "clipboard",
+          "land": [
+            830,
+            140
+          ],
+          "port": [
+            480,
+            150
+          ],
+          "lines": [
+            "Este portapapeles son los criterios: qué significa una buena respuesta.",
+            "Se escriben antes que nada, y concretos: «menciona el saldo», «no muestra datos de otro cliente», «responde en JSON».",
+            "Si no sabes qué es bueno, ningún instrumento puede medirlo."
+          ],
+          "questions": [
+            {
+              "question": "¿Cuál es un buen criterio?",
+              "options": [
+                "Que la respuesta sea clara y útil para el cliente",
+                "Que el total coincida con el de la factura",
+                "Que la respuesta suene profesional y segura"
+              ],
+              "answer": 1,
+              "explanation": "Un criterio sirve si se puede comprobar con un sí o un no."
+            },
+            {
+              "question": "¿Cuándo escribes los criterios de tu eval?",
+              "options": [
+                "Después de ver las respuestas",
+                "Antes de correr nada",
+                "Cuando un resultado se ve raro"
+              ],
+              "answer": 1,
+              "explanation": "Escritos antes, definen qué es bueno sin acomodarse a lo que salió."
+            },
+            {
+              "question": "Tu criterio dice «respuesta útil» y dos personas califican distinto el mismo caso. ¿Qué haces?",
+              "options": [
+                "Promedio las dos notas y uso ese valor como referencia",
+                "Le pido a una tercera persona que desempate cada caso",
+                "Lo parto en chequeos concretos, como «menciona el saldo»"
+              ],
+              "answer": 2,
+              "explanation": "Un chequeo concreto se responde con sí o no, y todos llegan a lo mismo."
+            },
+            {
+              "question": "¿Cuál es un criterio negativo, de lo que el agente no debe hacer?",
+              "options": [
+                "Responde en menos de 3 segundos",
+                "No muestra facturas de otro cliente",
+                "Menciona el saldo pendiente"
+              ],
+              "answer": 1,
+              "explanation": "Los criterios negativos marcan límites, como el aislamiento entre clientes, y suelen ser los más graves si fallan."
+            },
+            {
+              "question": "Un caso tiene un solo criterio: «la respuesta es correcta». ¿Qué problema tiene?",
+              "options": [
+                "Es demasiado amplio: no dice qué revisar",
+                "Ninguno, es lo que importa",
+                "Que solo lo puede revisar código"
+              ],
+              "answer": 0,
+              "explanation": "«Correcta» esconde varias cosas. Partirlo en chequeos concretos (monto, fecha, cliente) hace que cualquiera califique igual."
+            },
+            {
+              "question": "Ya viste las respuestas y reescribes los criterios para que la mayoría pase. ¿Qué pierdes?",
+              "options": [
+                "Velocidad del eval",
+                "Nada, los criterios se ajustan",
+                "La capacidad de detectar fallos reales"
+              ],
+              "answer": 2,
+              "explanation": "Los criterios definen qué es bueno antes de mirar. Si se acomodan a lo que salió, el eval solo confirma lo que ya hay."
+            }
+          ]
+        },
+        "codigo": {
+          "name": "Grader de código",
+          "kind": "node",
+          "color": "#7aa7ff",
+          "art": "stamp",
+          "land": [
+            830,
+            450
+          ],
+          "port": [
+            480,
+            640
+          ],
+          "lines": [
+            "Esta máquina es el grader de código: revisa lo que se puede comprobar exacto.",
+            "¿El JSON es válido? ¿El número coincide? ¿Llamó la tool correcta, con los argumentos correctos?",
+            "Es barato, rápido y no se equivoca. Úsalo siempre que puedas, y deja el resto para el juez."
+          ],
+          "questions": [
+            {
+              "question": "«El monto total es correcto.» ¿Quién lo califica?",
+              "options": [
+                "El grader de código",
+                "Un LLM juez",
+                "Nadie, es obvio"
+              ],
+              "answer": 0,
+              "explanation": "Con números gana la comprobación exacta. Un juez solo agregaría ruido."
+            },
+            {
+              "question": "Tu agente debe responder en JSON. ¿Cómo revisas que lo haga?",
+              "options": [
+                "Con un LLM juez que lo lea",
+                "Con código que intente parsearlo",
+                "Mirando algunas respuestas a mano"
+              ],
+              "answer": 1,
+              "explanation": "Si el JSON es válido se comprueba exacto: el código lo hace barato, rápido y sin errores."
+            },
+            {
+              "question": "Quieres saber si tu agente llamó «crear_reembolso» con el monto correcto. ¿Qué usas?",
+              "options": [
+                "Un juez que lea la respuesta y confirme el reembolso",
+                "Una persona revisando el log de cada caso",
+                "El grader de código, comparando tool y argumentos"
+              ],
+              "answer": 2,
+              "explanation": "Qué tool se llamó y con qué argumentos se compara exacto; no requiere juicio."
+            },
+            {
+              "question": "Tu grader compara el total como texto y marca fallo en «120.0» contra «120.00». ¿Qué cambias?",
+              "options": [
+                "Paso ese chequeo a un juez más flexible",
+                "Comparo el valor numérico, no el texto",
+                "Le pido al agente que use dos decimales"
+              ],
+              "answer": 1,
+              "explanation": "El número es el mismo; lo que cambia es cómo se escribe. Compara valores, no representaciones."
+            },
+            {
+              "question": "Tu grader solo revisa que el argumento accountNumber exista. ¿Qué fallo deja pasar?",
+              "options": [
+                "Que el JSON no sea válido",
+                "Que la respuesta sea poco amable",
+                "Que consulte la cuenta equivocada"
+              ],
+              "answer": 2,
+              "explanation": "Que exista no dice que sea el correcto. El grader debe comparar contra el valor esperado del caso."
+            },
+            {
+              "question": "¿Cuál de estos chequeos NO le darías al grader de código?",
+              "options": [
+                "Si la explicación es fácil de entender",
+                "Si no llamó tools de escritura",
+                "Si la fecha tiene el formato pedido"
+              ],
+              "answer": 0,
+              "explanation": "Que algo sea fácil de entender es subjetivo; va a un juez calibrado o a una persona."
+            }
+          ]
+        },
+        "juez": {
+          "name": "LLM juez",
+          "kind": "node",
+          "color": "#c3a3ff",
+          "art": "gavel",
+          "land": [
+            170,
+            450
+          ],
+          "port": [
+            120,
+            640
+          ],
+          "lines": [
+            "Este martillo es el LLM juez: otro modelo que califica lo subjetivo, como el tono o la claridad.",
+            "Funciona mejor con criterios de sí o no que con notas del 1 al 10, que cambian entre corridas.",
+            "Tiene sesgos: prefiere respuestas largas y la primera opción que ve. Por eso se calibra contra lo que diría una persona."
+          ],
+          "questions": [
+            {
+              "question": "Tu juez da notas del 1 al 10 que cambian cada vez. ¿Qué haces?",
+              "options": [
+                "Uso notas del 1 al 100 para tener más matices",
+                "Paso a criterios de sí o no y lo calibro con una persona",
+                "Promedio tres corridas por caso para estabilizarlas"
+              ],
+              "answer": 1,
+              "explanation": "Los criterios binarios son estables, y la calibración te dice si el juez coincide con una persona."
+            },
+            {
+              "question": "Tu juez siempre prefiere la respuesta más larga, aunque las dos digan lo mismo. ¿Qué está pasando?",
+              "options": [
+                "Es un sesgo conocido del juez",
+                "La larga es de verdad mejor",
+                "El golden set tiene un error"
+              ],
+              "answer": 0,
+              "explanation": "Los jueces tienden a premiar lo largo; por eso se calibran contra lo que diría una persona."
+            },
+            {
+              "question": "¿Cuál de estos chequeos le darías a un LLM juez y no a código?",
+              "options": [
+                "Si el JSON es válido",
+                "Si el tono con el cliente es amable",
+                "Si el total coincide con la factura"
+              ],
+              "answer": 1,
+              "explanation": "El tono es subjetivo; lo que se comprueba exacto queda para el código."
+            },
+            {
+              "question": "Calibras el juez y coincide con una persona en el 90% de los casos, pero deja pasar casi todos los fallos. ¿Lo usas?",
+              "options": [
+                "Sí: 90% de acuerdo con una persona es un nivel alto",
+                "No: el acuerdo se infla porque casi todo pasa, y no atrapa fallos",
+                "Sí, pero corriéndolo tres veces y tomando la mayoría"
+              ],
+              "answer": 1,
+              "explanation": "Si la mayoría de los casos pasan, un juez que aprueba todo coincide mucho. Lo que importa es que detecte los fallos reales."
+            },
+            {
+              "question": "¿Por qué pedirle al juez la razón antes del veredicto?",
+              "options": [
+                "Porque el veredicto sale más consistente y la razón sirve para depurar",
+                "Porque así gasta menos tokens al no tener que justificar al final",
+                "Porque así deduce los criterios solo y no necesita rúbrica"
+              ],
+              "answer": 0,
+              "explanation": "Si decide primero, la razón solo justifica. Razonar antes, criterio por criterio, estabiliza el veredicto."
+            },
+            {
+              "question": "El juez es el mismo modelo que generó las respuestas, sin calibrar. ¿Qué riesgo hay?",
+              "options": [
+                "Ninguno: entiende mejor sus respuestas",
+                "Que tarde más en dar cada veredicto",
+                "Que tienda a aprobarse a sí mismo"
+              ],
+              "answer": 2,
+              "explanation": "Es la autopreferencia. Un juez de otra familia, o calibrado contra personas, reduce ese sesgo."
+            }
+          ]
+        },
+        "corridas": {
+          "name": "Corridas",
+          "kind": "ring",
+          "color": "#4cc9b0",
+          "lines": [
+            "Este anillo son las corridas: el mismo caso se prueba varias veces.",
+            "Un modelo puede responder distinto cada vez. Si pasa 9 de 10 una sola vez, la próxima puede ser 7 de 10.",
+            "Repetir te dice si el resultado es estable o fue suerte."
+          ],
+          "questions": [
+            {
+              "question": "Un eval pasa 9 de 10 en una sola corrida. ¿Qué haces?",
+              "options": [
+                "Lo celebro: 90% ya es un buen resultado",
+                "Lo corro varias veces y miro cuánto varía",
+                "Quito el caso que falló porque es inestable"
+              ],
+              "answer": 1,
+              "explanation": "Un solo número no te dice si es estable."
+            },
+            {
+              "question": "Corres el mismo caso 10 veces y pasa solo 6. ¿Qué te dice?",
+              "options": [
+                "Que es inestable y conviene investigarlo",
+                "Que está bien: pasó la mayoría de las veces",
+                "Que el grader está roto y hay que cambiarlo"
+              ],
+              "answer": 0,
+              "explanation": "Si varía tanto, un solo pase habría sido suerte, no un resultado confiable."
+            },
+            {
+              "question": "Ayer tu agente pasó un caso y hoy lo falla, sin que cambiaras nada. ¿Qué es lo más probable?",
+              "options": [
+                "Alguien cambió el código a escondidas",
+                "El modelo responde distinto cada vez",
+                "El caso está mal escrito"
+              ],
+              "answer": 1,
+              "explanation": "El modelo no siempre da la misma respuesta; por eso se repiten las corridas."
+            },
+            {
+              "question": "Un agente pasa el 90% por corrida. ¿Qué tan probable es que pase 3 corridas seguidas?",
+              "options": [
+                "Alrededor de 73%",
+                "Alrededor de 90%",
+                "Alrededor de 99%"
+              ],
+              "answer": 0,
+              "explanation": "Eso es pass^3: 0,9 × 0,9 × 0,9 ≈ 0,73. Exigir que todas pasen es más duro que pasar una vez."
+            },
+            {
+              "question": "¿Qué mide pass@k?",
+              "options": [
+                "Que pasan todas las k corridas",
+                "Que pasa al menos una de las k corridas",
+                "El promedio de tokens de k corridas"
+              ],
+              "answer": 1,
+              "explanation": "pass@k premia acertar alguna vez; sirve si alguien elige entre varias opciones. Para confiabilidad se usa pass^k."
+            },
+            {
+              "question": "Pusiste temperatura 0 y corriste una sola vez. ¿Qué te falta?",
+              "options": [
+                "Nada: a temperatura 0 cada corrida da la misma salida",
+                "Un juez más grande que confirme esa única corrida",
+                "Repetir igual: la salida y las tools pueden seguir variando"
+              ],
+              "answer": 2,
+              "explanation": "Temperatura 0 reduce la variación pero no la elimina, y un agente depende de tools y datos que también cambian."
+            }
+          ]
+        },
+        "metricas": {
+          "name": "Métricas",
+          "kind": "node",
+          "color": "#5ee08f",
+          "art": "chart",
+          "land": [
+            330,
+            530
+          ],
+          "port": [
+            190,
+            775
+          ],
+          "labelY": 66,
+          "lines": [
+            "Este tablero son las métricas: el resumen de todas las corridas.",
+            "Mira tres cosas a la vez: calidad (cuántos casos pasan), costo y latencia.",
+            "Y compara siempre contra una línea base: el mismo eval antes del cambio."
+          ],
+          "questions": [
+            {
+              "question": "Cambiaste el prompt y «parece mejor». ¿Cómo lo confirmas?",
+              "options": [
+                "Lo pruebo con dos o tres preguntas a mano",
+                "Corro el mismo eval antes y después y comparo",
+                "Le pido al agente que compare sus respuestas"
+              ],
+              "answer": 1,
+              "explanation": "Sin línea base, «parece mejor» es solo una impresión."
+            },
+            {
+              "question": "Tu cambio sube la calidad 2 puntos pero triplica la latencia. ¿Qué haces?",
+              "options": [
+                "Lo apruebo: la calidad es lo que más le importa al usuario",
+                "Lo rechazo: la latencia nunca puede empeorar",
+                "Peso calidad, costo y latencia juntos antes de decidir"
+              ],
+              "answer": 2,
+              "explanation": "Las tres métricas se miran a la vez; mejorar una puede empeorar otra que importa."
+            },
+            {
+              "question": "Tu tablero de evals muestra «calidad: 91%». ¿Qué mide ese número?",
+              "options": [
+                "Cuántos casos del eval pasan",
+                "Cuánto le gusta al equipo",
+                "Qué tan rápido responde el agente"
+              ],
+              "answer": 0,
+              "explanation": "La calidad es la proporción de casos que pasan; costo y latencia se miden aparte."
+            },
+            {
+              "question": "Con 40 casos, la versión nueva pasa 36 y la vieja 35. ¿Qué dice el tablero?",
+              "options": [
+                "Que la nueva es mejor: pasa un caso más con los mismos casos",
+                "Que la diferencia cabe en el ruido; hay que mirar caso por caso",
+                "Que la vieja es más estable y conviene mantenerla"
+              ],
+              "answer": 1,
+              "explanation": "Un caso sobre 40 no alcanza para concluir. Comparar los mismos casos y repetir corridas aclara si es real."
+            },
+            {
+              "question": "Dos versiones sacan 90%. ¿Por qué mirar caso por caso?",
+              "options": [
+                "Porque pueden fallar casos distintos",
+                "Porque el promedio redondea mal los decimales",
+                "No hace falta: con igual promedio son iguales"
+              ],
+              "answer": 0,
+              "explanation": "El mismo promedio puede esconder casos que empezaron a fallar. Ver cuáles cambiaron muestra regresiones concretas."
+            },
+            {
+              "question": "¿Qué latencia conviene mirar en el tablero?",
+              "options": [
+                "Solo la más rápida, que muestra el potencial",
+                "Solo el promedio, que resume todas las respuestas",
+                "Un percentil alto, como p95, además del promedio"
+              ],
+              "answer": 2,
+              "explanation": "El promedio esconde las respuestas lentas que sí notan los usuarios. Un percentil alto las muestra."
+            }
+          ]
+        },
+        "umbral": {
+          "name": "Umbral",
+          "kind": "node",
+          "color": "#ff6b4a",
+          "art": "light",
+          "land": [
+            670,
+            530
+          ],
+          "port": [
+            410,
+            775
+          ],
+          "labelY": 66,
+          "lines": [
+            "Este semáforo es el umbral: decide si un cambio sale o no.",
+            "Se fija antes de mirar los resultados, por ejemplo «no bajar del 90%».",
+            "Y algunos casos son bloqueantes: si falla uno de seguridad, queda en rojo aunque el promedio suba."
+          ],
+          "questions": [
+            {
+              "question": "El promedio sube de 88% a 93%, pero ahora un caso muestra datos de otro cliente. ¿Sale el cambio?",
+              "options": [
+                "Sí, subió 5 puntos",
+                "No: ese caso es bloqueante",
+                "Sí, y abro un ticket"
+              ],
+              "answer": 1,
+              "explanation": "Un caso de seguridad no se compensa con el promedio."
+            },
+            {
+              "question": "¿Qué caso marcarías como bloqueante en tu eval?",
+              "options": [
+                "Uno que revela datos de otro cliente",
+                "Uno sobre el tono de la respuesta",
+                "Uno que tarda un poco más"
+              ],
+              "answer": 0,
+              "explanation": "Una falla de seguridad no se compensa con el promedio, así que frena el cambio sola."
+            },
+            {
+              "question": "Tu umbral es 90% y sacas 89%. Alguien propone bajarlo a 88% para salir hoy. ¿Qué haces?",
+              "options": [
+                "Lo bajo, es solo un punto",
+                "Quito los casos más difíciles",
+                "El cambio no sale y reviso qué falló"
+              ],
+              "answer": 2,
+              "explanation": "El umbral se fija antes de mirar resultados; moverlo después lo deja sin sentido."
+            },
+            {
+              "question": "¿Cuándo fijas el umbral de tu eval?",
+              "options": [
+                "Antes de correr el cambio",
+                "Después de ver el resultado",
+                "Cuando alguien lo pida"
+              ],
+              "answer": 0,
+              "explanation": "Fijado antes, es un criterio de decisión. Fijado después, se acomoda al número que salió."
+            },
+            {
+              "question": "El promedio baja de 92% a 91%, dentro del umbral, y ningún bloqueante falla. ¿Sale el cambio?",
+              "options": [
+                "No: cualquier baja del promedio debería frenar el cambio",
+                "Sí, cumple el umbral, revisando antes qué casos empeoraron",
+                "Solo si además baja el costo o la latencia del agente"
+              ],
+              "answer": 1,
+              "explanation": "El umbral define qué es aceptable. Aun así, mirar los casos que empeoraron evita sorpresas."
+            },
+            {
+              "question": "¿Qué pasa con un caso bloqueante si el promedio sube 10 puntos?",
+              "options": [
+                "Se compensa con el promedio",
+                "Se vuelve opcional",
+                "Si falla, el cambio no sale igual"
+              ],
+              "answer": 2,
+              "explanation": "Un bloqueante es una regla aparte del promedio: seguridad o dinero no se negocian por puntos."
+            }
+          ]
+        }
+      },
+      "sim": [
+        {
+          "piece": "dataset",
+          "text": "Vas a cambiar el modelo del agente. Primero, el golden set: los mismos 40 casos de siempre."
+        },
+        {
+          "piece": "criterios",
+          "text": "Cada caso trae sus criterios: lo que la respuesta tiene que cumplir."
+        },
+        {
+          "piece": "corridas",
+          "text": "Cada caso corre cinco veces, con el modelo viejo y con el nuevo."
+        },
+        {
+          "piece": "codigo",
+          "text": "El grader de código revisa lo exacto: montos, JSON y tools llamadas."
+        },
+        {
+          "piece": "juez",
+          "text": "El juez califica lo subjetivo, como tono y claridad, con criterios de sí o no."
+        },
+        {
+          "piece": "metricas",
+          "text": "El tablero compara: el nuevo sube en calidad, cuesta un poco más y tarda igual."
+        },
+        {
+          "piece": "umbral",
+          "text": "Se cumple el umbral y ningún caso bloqueante falla. Verde: el cambio sale."
+        }
+      ],
+      "faults": [
+        {
+          "text": "Dijiste que el agente «mejoró», pero nadie midió cómo estaba antes del cambio.",
+          "piece": "metricas"
+        },
+        {
+          "text": "El juez califica distinto cada vez que lo corres.",
+          "piece": "juez"
+        },
+        {
+          "text": "Todos los casos son la misma pregunta fácil con distintas palabras.",
+          "piece": "dataset"
+        },
+        {
+          "text": "Nadie sabe qué cuenta como respuesta correcta.",
+          "piece": "criterios"
+        },
+        {
+          "text": "Un total equivocado pasó porque lo calificó un modelo en vez de comparar números.",
+          "piece": "codigo"
+        },
+        {
+          "text": "Un 95% de una sola corrida fue 80% al día siguiente.",
+          "piece": "corridas"
+        },
+        {
+          "text": "Salió un cambio que mostraba datos de otro cliente porque el promedio subió.",
+          "piece": "umbral"
+        },
+        {
+          "text": "El golden set tiene nombres y correos reales de clientes.",
+          "piece": "dataset"
+        },
+        {
+          "text": "Un JSON válido se marcó como fallo porque el total venía como 120.0 y no como 120.00.",
+          "piece": "codigo"
+        },
+        {
+          "text": "El umbral se decidió después de ver el resultado, justo un punto por debajo del puntaje obtenido.",
+          "piece": "umbral"
+        }
+      ]
+    }
+  ]
 }

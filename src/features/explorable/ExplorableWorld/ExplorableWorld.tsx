@@ -175,10 +175,9 @@ function GuideBubble({ world: x, state, next, dispatch, onClose }: BubbleProps) 
 function Ask({ world: x, state, dispatch }: { world: Explorable; state: MachineState; dispatch: BubbleProps['dispatch'] }) {
   const game = useGame();
   const g = state.guide as Extract<MachineState['guide'], { t: 'ask' }>;
-  const piece = x.pieces[g.piece]!;
-  const q = piece.questions[g.k]!;
+  const q = g.questions[g.k]!;
   const [order] = useState(() => shuffledIndexes(q.options.length));
-  const total = piece.questions.length;
+  const total = g.questions.length;
   const cls = (i: number) => (g.picked == null ? 'opt' : `opt ${i === q.answer ? 'ok' : i === g.picked ? 'no' : ''}`.trim());
 
   const onContinue = () => {

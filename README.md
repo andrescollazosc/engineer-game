@@ -2,8 +2,8 @@
 
 Juego abierto para que cualquier persona aprenda ingeniería de producto: un mapa con mundos, lecciones cortas con retos, una misión final y mundos explorables pieza por pieza. No lleva datos personales ni de ninguna empresa: los ejemplos son genéricos.
 
-- Publicado: https://andrescollazosc.github.io/engineer-game/ (hoy sirve la versión de un solo archivo, `legacy/index.html` en esta rama).
-- Esta rama (`react`) es la migración a React + TypeScript + Vite.
+- Publicado: https://andrescollazosc.github.io/engineer-game/. Cada push a `main` corre los tests, compila y publica (`.github/workflows/pages.yml`).
+- La versión original de un solo archivo sigue en https://andrescollazosc.github.io/engineer-game/legacy/.
 
 ## Correr el proyecto
 
@@ -36,13 +36,25 @@ src/
     quiz/               retos, examen de nivel, lecciones y misión final
     explorable/         mundos explorables: máquina de estados, escena y guía
   shared/               modal, confeti, texto con negrita, barajar
-legacy/index.html       el juego original de un solo archivo
-scripts/extract-legacy.mjs   pasa el contenido del juego original a JSON
+legacy/index.html       el juego original de un solo archivo (se publica en /legacy/)
 ```
 
 ## Agregar o cambiar preguntas
 
-Todo el contenido está en `src/content/worlds/<id>.json`. Si el JSON está mal (una respuesta que apunta a una opción que no existe, una pieza que no está), `npm test` y `npm run build` fallan y dicen el archivo y el lugar exactos.
+Todo el contenido está en `src/content/worlds/<id>.json`, y esos archivos son la fuente: se editan a mano. Si el JSON está mal (una respuesta que apunta a una opción que no existe, una pieza que no está), `npm test` y `npm run build` fallan y dicen el archivo y el lugar exactos.
+
+Cada mundo trae **bancos** más grandes que una partida, y cada ronda sortea del banco para que repetir no sea ver lo mismo:
+
+| Banco | Tamaño mínimo | Sale por ronda |
+|---|---|---|
+| Examen de nivel | 12 preguntas | 3 |
+| Retos de cada lección (6 lecciones) | 8, de al menos 3 tipos | 4 |
+| Preguntas de cada pieza explorable | 6 | 3 |
+| Averías del modo diagnóstico | 8 | 4 |
+
+Las rondas están en `src/features/progress/rules.ts` y los mínimos en `src/content/banks.test.ts`. Para revisar un solo mundo: `npx vitest run src/content/banks.test.ts -t "banco de eval"`.
+
+Los ids de lección (`a1`, `e3`…) guardan las estrellas de cada jugador: no se cambian ni se repiten entre mundos.
 
 Tipos de reto en las lecciones (`type`):
 
@@ -56,15 +68,9 @@ Tipos de reto en las lecciones (`type`):
 
 En las tarjetas de lección, `**así**` se muestra en negrita.
 
-## Estado de la migración
+## Diferencias con la versión original
 
-| Mundo | En React |
-|---|---|
-| Construir con agentes | Completo: examen, 6 lecciones, misión final y Mundo Harness |
-| Descubrir, Especificar, Medir la IA, Entregar, React | Solo el examen de nivel. Sus lecciones y mundos explorables siguen en `legacy/` y se pasan con `npm run extract -- <ids>` |
-
-Diferencias con la versión original:
-
+- Todos los mundos tienen examen, 6 lecciones, misión final y mundo explorable, con bancos de preguntas más grandes.
 - La misión final se califica con la rúbrica (autoevaluación). La original la calificaba Claude solo dentro de claude.ai; en GitHub Pages ya era autoevaluación.
 - No hay sincronización con la base de datos de claude.ai: el progreso vive en el navegador, con exportar e importar.
 

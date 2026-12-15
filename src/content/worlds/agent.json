@@ -23,10 +23,10 @@
       "type": "mc",
       "question": "En sesiones largas el agente olvida reglas del proyecto. ¿Cuál es la mejor solución?",
       "options": [
-        "Repetir las reglas en cada mensaje",
-        "Poner las reglas estables en CLAUDE.md o en memoria y mantener el contexto corto y relevante",
-        "Usar un modelo más grande",
-        "Escribir las reglas en mayúsculas"
+        "Pegar al inicio de cada mensaje el bloque completo de reglas, para que siempre queden al final del contexto",
+        "Poner las reglas estables en CLAUDE.md o en memoria y mantener el contexto de la tarea corto y relevante",
+        "Pasar a un modelo con ventana de contexto más grande, para que las reglas del inicio nunca se salgan",
+        "Marcar las reglas como IMPORTANTE y en mayúsculas dentro del prompt, para que pesen más que el resto"
       ],
       "answer": 1,
       "explanation": "Context engineering: lo estable vive en archivos que se cargan siempre; el contexto de la tarea se mantiene limpio."
@@ -35,10 +35,10 @@
       "type": "mc",
       "question": "¿Qué es MCP?",
       "options": [
-        "Un modelo de lenguaje",
+        "Un modelo de lenguaje especializado en llamar APIs externas a partir de instrucciones en texto",
         "Un protocolo estándar para que un modelo use tools y recursos expuestos por un servidor",
-        "Un framework de frontend",
-        "Una base de datos vectorial"
+        "Un formato de prompt que describe en Markdown las funciones disponibles para el modelo",
+        "Una base de datos vectorial donde el agente guarda y recupera el contexto entre sesiones"
       ],
       "answer": 1,
       "explanation": "El servidor declara tools con su schema y el cliente (Claude, por ejemplo) las ofrece al modelo."
@@ -47,13 +47,121 @@
       "type": "mc",
       "question": "¿Cuándo conviene lanzar un subagente?",
       "options": [
-        "Para editar una línea",
+        "Para cada cambio pequeño, así el contexto principal nunca se ensucia con ediciones",
         "Para tareas independientes en paralelo o búsquedas amplias donde solo necesitas la conclusión",
-        "Siempre, es más rápido",
-        "Nunca"
+        "Para cualquier tarea larga, porque un subagente siempre termina antes que el agente principal",
+        "Para revisar su propio trabajo, dándole tu hipótesis para que la confirme más rápido"
       ],
       "answer": 1,
       "explanation": "Un subagente cuesta contexto y tokens. Vale la pena cuando trabaja en paralelo o te ahorra leer muchos archivos."
+    },
+    {
+      "type": "mc",
+      "question": "¿Por qué darle al agente más contexto no siempre mejora el resultado?",
+      "options": [
+        "Porque el modelo cobra por archivo leído y el costo extra limita cuánto razona",
+        "Porque todo lo que entra compite por su atención y lo irrelevante diluye lo importante",
+        "Porque el contexto se trunca desde el final y se pierde justo la instrucción de la tarea",
+        "Porque el modelo solo atiende a lo último que leyó y descarta lo del principio"
+      ],
+      "answer": 1,
+      "explanation": "La ventana de contexto es un presupuesto: el ruido hace que lo relevante pese menos en cada decisión."
+    },
+    {
+      "type": "mc",
+      "question": "En un agente, ¿qué es el harness?",
+      "options": [
+        "Todo lo que rodea al modelo: el loop, las tools, los permisos, los hooks y la verificación",
+        "El ajuste fino de los pesos del modelo para que siga las convenciones del equipo",
+        "El archivo de reglas del proyecto que se carga al inicio de cada sesión del agente",
+        "La interfaz de chat y el historial de conversación desde donde le das las tareas"
+      ],
+      "answer": 0,
+      "explanation": "El modelo decide; el harness ejecuta, limita y comprueba. Sin harness, un modelo solo responde texto."
+    },
+    {
+      "type": "mc",
+      "question": "Quieres que una regla se cumpla siempre, sin depender de que el modelo la recuerde. ¿Qué usas?",
+      "options": [
+        "Una nota en la memoria persistente, que se carga en todas las sesiones",
+        "Una instrucción en mayúsculas al inicio del prompt de cada tarea",
+        "Un hook que el harness ejecuta de forma determinista",
+        "Una regla destacada en CLAUDE.md con un ejemplo de cómo cumplirla"
+      ],
+      "answer": 2,
+      "explanation": "Lo que está en contexto es una sugerencia que el modelo puede olvidar; un hook corre siempre."
+    },
+    {
+      "type": "mc",
+      "question": "En una tool MCP, ¿qué lee el modelo para decidir si la usa y cómo?",
+      "options": [
+        "El código fuente del servidor y los tipos de sus funciones",
+        "El nombre, la descripción y el schema de entrada",
+        "Los logs de las llamadas anteriores y si tuvieron éxito",
+        "Nada: el cliente elige la tool y el modelo solo la llama"
+      ],
+      "answer": 1,
+      "explanation": "La descripción y el schema son la documentación del modelo. Si son vagos, la tool se usa mal."
+    },
+    {
+      "type": "mc",
+      "question": "Una tool MCP recibe un id de cliente como argumento. ¿Dónde se valida que el usuario tenga acceso a ese cliente?",
+      "options": [
+        "En la descripción de la tool, pidiéndole al modelo que no abuse",
+        "En el cliente MCP, antes de enviar la llamada",
+        "En el servidor, a partir de la identidad del usuario autenticado",
+        "No hace falta si el id es un UUID"
+      ],
+      "answer": 2,
+      "explanation": "El modelo puede ser engañado o equivocarse; la autorización solo es real si la hace el servidor con el token del usuario."
+    },
+    {
+      "type": "mc",
+      "question": "¿Por qué una skill instalada casi no consume contexto mientras no se usa?",
+      "options": [
+        "Porque se guarda comprimida y el modelo solo la descomprime cuando la necesita",
+        "Porque al inicio el modelo ve solo su nombre y descripción, y lee el resto si la tarea encaja",
+        "Porque corre en un servidor aparte y solo devuelve al modelo el resultado final",
+        "Porque se carga entera una sola vez al iniciar y luego se descarta del contexto"
+      ],
+      "answer": 1,
+      "explanation": "Las skills se cargan bajo demanda: la descripción funciona como índice y el cuerpo entra solo cuando hace falta."
+    },
+    {
+      "type": "mc",
+      "question": "Tienes un procedimiento de cinco pasos que solo aplica cuando haces un release. ¿Dónde lo pones?",
+      "options": [
+        "En CLAUDE.md, para que esté siempre presente",
+        "En una skill con una descripción que diga cuándo usarla",
+        "En la memoria personal",
+        "En cada mensaje cuando haya release"
+      ],
+      "answer": 1,
+      "explanation": "CLAUDE.md es para reglas que aplican siempre. Un procedimiento ocasional va en una skill para no gastar contexto el resto del tiempo."
+    },
+    {
+      "type": "mc",
+      "question": "¿Cuál es la falla más peligrosa de un agente porque no deja rastro?",
+      "options": [
+        "Que entre en un loop de reintentos y agote el presupuesto de tokens sin avisar",
+        "Que pida permisos de más y el usuario termine aprobando todo sin leerlo",
+        "El éxito silencioso: dice «listo» sin haber verificado nada",
+        "Que elija la tool equivocada y devuelva datos de otro cliente en la respuesta"
+      ],
+      "answer": 2,
+      "explanation": "Un error visible se arregla; un «listo» falso llega a producción. Por eso el diseño exige un paso de verificación."
+    },
+    {
+      "type": "mc",
+      "question": "Le pasas a un subagente tu sospecha como si fuera un hecho. ¿Qué riesgo corres?",
+      "options": [
+        "Ninguno: si la sospecha es correcta, el subagente solo trabaja más rápido",
+        "Que la confirme sin cuestionarla, porque solo sabe lo que pones en el brief",
+        "Que la descarte por completo y investigue desde cero, duplicando el trabajo",
+        "Que pida más contexto y se quede esperando tu respuesta antes de seguir"
+      ],
+      "answer": 1,
+      "explanation": "El subagente no tiene tu contexto ni tus dudas. Si el brief afirma una hipótesis, tiende a devolverla confirmada."
     }
   ],
   "lessons": [
@@ -102,10 +210,10 @@
           "type": "mc",
           "question": "Llevas tres horas en una sesión y el agente empieza a mezclar un ticket con otro. ¿Qué haces?",
           "options": [
-            "Le repito todo en mayúsculas",
+            "Le repito las reglas y el ticket correcto en mayúsculas para que no los confunda",
             "Pido un resumen del estado y sigo en una sesión limpia (o compacto)",
-            "Cambio a un modelo más grande",
-            "Sigo, ya se le pasará"
+            "Cambio a un modelo con más contexto para que quepan ambos tickets sin mezclarse",
+            "Sigo en la misma sesión y le corrijo cada vez que mezcle algo del otro ticket"
           ],
           "answer": 1,
           "explanation": "El problema es el contexto sucio, no el modelo. Un resumen bien hecho conserva lo importante y descarta el ruido."
@@ -114,13 +222,98 @@
           "type": "mc",
           "question": "Para que el agente entienda un bug, ¿qué le das?",
           "options": [
-            "Los 40 archivos del servicio, por si acaso",
+            "Los 40 archivos del servicio, así no le falta nada para entender el bug",
             "El síntoma, el ticket, las rutas que sospechas y cómo reproducirlo",
-            "Solo «arregla el bug»",
-            "Todo el historial de git"
+            "Solo «arregla el bug» y el nombre del servicio, para que explore sin sesgos",
+            "El historial de git del último mes, para que vea qué cambió antes del bug"
           ],
           "answer": 1,
           "explanation": "Punteros y un buen planteamiento rinden más que volcar archivos: el agente lee lo que necesita y el contexto queda limpio."
+        },
+        {
+          "type": "bug",
+          "question": "Este mensaje inicial le mete ruido al agente. Toca la línea que sobra.",
+          "options": [
+            "Tarea: el botón «Pagar» queda deshabilitado con un código postal válido.",
+            "Ticket: el de soporte con capturas, en la carpeta docs/tickets.",
+            "Sospecho de: src/checkout/postal-code.validator.ts",
+            "Te pego abajo los 3000 líneas del log completo de ayer, por si acaso.",
+            "Listo es: el test del validador cubre el caso y pasa."
+          ],
+          "answer": 3,
+          "explanation": "Pegar un log entero llena el presupuesto de contexto con ruido. Mejor un puntero o el fragmento relevante: el agente puede leer más si lo necesita."
+        },
+        {
+          "type": "multi",
+          "question": "¿Cuáles son señales de que el contexto de la sesión ya está sucio? (elige todas las que apliquen)",
+          "options": [
+            "Mezcla detalles de una tarea anterior con la actual",
+            "Repite un intento que ya falló hace rato",
+            "Contradice una regla que siguió al principio",
+            "Te pregunta por una ruta que no le diste",
+            "Termina la tarea y corre los tests"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Mezclar tareas, reciclar intentos fallidos y olvidar lo del principio son síntomas de un contexto saturado. Preguntar por lo que falta es sano, y terminar verificando es lo esperado."
+        },
+        {
+          "type": "mc",
+          "question": "Vas a dejar una tarea a medias y seguirla mañana en una sesión nueva. ¿Qué guardas?",
+          "options": [
+            "La conversación entera exportada a un archivo, para no perder ningún detalle",
+            "Un resumen corto: qué se hizo, qué falta, decisiones tomadas y rutas clave",
+            "Nada: la memoria del agente guarda la sesión y mañana la retoma igual",
+            "El último mensaje del agente, que ya resume lo que hizo hasta ese punto"
+          ],
+          "answer": 1,
+          "explanation": "Un buen resumen es contexto destilado: la sesión nueva arranca limpia pero con lo esencial, sin arrastrar intentos fallidos."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo preparas el contexto para una tarea nueva.",
+          "options": [
+            "Confirmar que las reglas estables del proyecto están al día",
+            "Escribir la tarea con el síntoma y el objetivo",
+            "Agregar punteros: rutas, tickets y cómo reproducir",
+            "Decir cómo se ve «terminado»",
+            "Arrancar en una sesión limpia"
+          ],
+          "explanation": "Primero la base que se carga siempre, luego la tarea concreta, sus punteros y el criterio de cierre. Con eso arrancas limpio, sin restos de otras tareas."
+        },
+        {
+          "type": "match",
+          "question": "¿Pegar o apuntar?",
+          "categories": [
+            "Pégalo en el mensaje",
+            "Dale un puntero"
+          ],
+          "items": [
+            [
+              "El mensaje de error exacto que ves",
+              0
+            ],
+            [
+              "Un archivo de 2000 líneas del servicio",
+              1
+            ],
+            [
+              "Los pasos para reproducir el bug",
+              0
+            ],
+            [
+              "La especificación completa en el wiki",
+              1
+            ],
+            [
+              "El historial de commits del último año",
+              1
+            ]
+          ],
+          "explanation": "Lo corto y decisivo va directo. Lo largo va como ruta o enlace: el agente lo abre solo si le hace falta, y no gasta contexto si no."
         }
       ]
     },
@@ -137,10 +330,10 @@
           "type": "mc",
           "question": "Quieres que siempre se corra el formateador del proyecto después de que el agente edite un archivo. ¿Dónde lo pones?",
           "options": [
-            "En la memoria: «acuérdate de formatear»",
+            "En la memoria: «formatea siempre después de editar un archivo»",
             "En un hook PostToolUse que lo ejecuta tras cada edición",
-            "En CLAUDE.md con negritas",
-            "Se lo pido al final de cada tarea"
+            "En CLAUDE.md, en negritas y con el comando exacto a correr",
+            "Se lo pido al final de cada tarea, antes de revisar el diff"
           ],
           "answer": 1,
           "explanation": "Lo que debe ocurrir siempre se automatiza en el harness. La memoria es una sugerencia; el hook es una garantía."
@@ -174,6 +367,90 @@
             4
           ],
           "explanation": "Los pesos son el modelo. Todo lo demás lo controlas tú, y ahí está la mayor parte de la calidad de un agente."
+        },
+        {
+          "type": "match",
+          "question": "¿Harness o contexto?",
+          "categories": [
+            "Harness (siempre pasa)",
+            "Contexto (criterio)"
+          ],
+          "items": [
+            [
+              "Bloquear el comando que borra el disco",
+              0
+            ],
+            [
+              "Preferir nombres de variables descriptivos",
+              1
+            ],
+            [
+              "Correr el linter después de cada edición",
+              0
+            ],
+            [
+              "Explicar el porqué en los mensajes de commit",
+              1
+            ],
+            [
+              "Pedir aprobación antes de hacer push",
+              0
+            ]
+          ],
+          "explanation": "Lo que no puede fallar se automatiza en el harness. El estilo y el juicio son contexto: el modelo los aplica con criterio."
+        },
+        {
+          "type": "bug",
+          "question": "Esta configuración de hooks no protege lo que promete. Toca la línea culpable.",
+          "options": [
+            "# Objetivo: que el agente nunca pueda hacer push forzado",
+            "hook: PreToolUse",
+            "matcher: Bash",
+            "acción: si el comando contiene «push --force», avisar en el log y continuar"
+          ],
+          "answer": 3,
+          "explanation": "Un hook de protección debe bloquear la llamada, no solo avisar. Si continúa, el push forzado se ejecuta igual."
+        },
+        {
+          "type": "mc",
+          "question": "¿Por qué un hook que bloquea comandos peligrosos se configura antes de la tool y no después?",
+          "options": [
+            "Porque después de la tool el hook no tiene acceso a los argumentos",
+            "Porque después ya se ejecutó: solo antes puedes impedirlo",
+            "Porque los hooks posteriores son más lentos",
+            "Da igual, ambos bloquean"
+          ],
+          "answer": 1,
+          "explanation": "Un hook PreToolUse puede frenar la acción. Uno PostToolUse llega tarde para un borrado: sirve para formatear o verificar, no para prevenir."
+        },
+        {
+          "type": "multi",
+          "question": "Un hook que corre en cada edición tarda 40 segundos. ¿Qué problemas trae? (elige todas las que apliquen)",
+          "options": [
+            "Cada vuelta del loop se vuelve lenta",
+            "El agente puede agotar su límite de tiempo antes de terminar",
+            "Deja de ser determinista",
+            "Encarece y frena sesiones con muchas ediciones",
+            "El modelo deja de ver sus tools"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Un hook sigue siendo determinista aunque sea lento, pero se paga en cada vuelta. Los hooks frecuentes deben ser rápidos; lo pesado va al final o en la verificación."
+        },
+        {
+          "type": "mc",
+          "question": "Tu agente se equivoca de estilo de vez en cuando, pero nada se rompe. ¿Lo conviertes en un hook?",
+          "options": [
+            "Sí: si el estilo importa, un hook que rechace las ediciones mal escritas lo garantiza",
+            "No: es criterio; mejóralo en el contexto y deja los hooks para lo que debe pasar siempre",
+            "Sí, con un hook que revise el estilo y le pida al modelo reescribir cada edición",
+            "No: lo dejo así, porque los errores de estilo no se pueden corregir con contexto"
+          ],
+          "answer": 1,
+          "explanation": "Los hooks son deterministas y rígidos. Usarlos para cuestiones de juicio vuelve el harness frágil; el estilo se guía con contexto y ejemplos."
         }
       ]
     },
@@ -203,10 +480,10 @@
           "type": "mc",
           "question": "Tu tool devuelve un JSON de 2 MB con todas las facturas. ¿Qué cambias?",
           "options": [
-            "Nada, el modelo lo lee todo",
+            "Nada: el modelo tiene contexto de sobra para leerlo",
             "Paginación, filtros y solo los campos útiles",
-            "Lo comprimo en base64",
-            "Subo el límite de contexto"
+            "Lo comprimo en base64 para que ocupe menos tokens",
+            "Subo el límite de contexto del cliente para que quepa"
           ],
           "answer": 1,
           "explanation": "Una respuesta enorme llena el contexto y esconde lo importante. Diseña la tool para que devuelva lo justo."
@@ -215,13 +492,99 @@
           "type": "mc",
           "question": "La tool recibe el id del cliente como argumento. ¿Cómo evitas que un usuario vea datos de otro cliente?",
           "options": [
-            "Le digo al modelo en la descripción que no lo haga",
+            "En la descripción de la tool le indico al modelo que solo use el id del usuario actual",
             "El servidor toma el cliente del token del usuario y verifica la propiedad",
-            "Valido que el id sea un número",
-            "Confío en el cliente"
+            "Valido en el servidor que el id tenga formato correcto y exista en la base",
+            "El cliente MCP filtra el id antes de enviarlo, así el servidor recibe solo ids válidos"
           ],
           "answer": 1,
           "explanation": "El modelo puede ser manipulado; el servidor no. La autorización vive donde está la credencial, en el servidor."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué hace que una tool MCP sea fácil de usar para un modelo? (elige todas las que apliquen)",
+          "options": [
+            "Un nombre que dice qué hace, como list_invoices",
+            "Una descripción que dice cuándo usarla y qué devuelve",
+            "Errores que explican qué argumento corregir",
+            "Una sola tool genérica que recibe SQL libre",
+            "Respuestas paginadas con los campos útiles"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Nombres claros, descripciones precisas, errores accionables y respuestas compactas guían al modelo. Una tool de SQL libre es difícil de usar bien y peligrosa: abre todo sin control."
+        },
+        {
+          "type": "match",
+          "question": "¿Tool, resource o prompt?",
+          "categories": [
+            "Tool",
+            "Resource",
+            "Prompt"
+          ],
+          "items": [
+            [
+              "Crear un ticket nuevo",
+              0
+            ],
+            [
+              "El contenido de un archivo de configuración",
+              1
+            ],
+            [
+              "Una plantilla «revisar un PR» que el usuario elige",
+              2
+            ],
+            [
+              "Enviar un correo",
+              0
+            ],
+            [
+              "El esquema de la base de datos para consultar",
+              1
+            ]
+          ],
+          "explanation": "Las tools son acciones que el modelo invoca. Los resources son datos para leer. Los prompts son plantillas reutilizables que normalmente elige el usuario."
+        },
+        {
+          "type": "mc",
+          "question": "Una tool falla y devuelve solo «Error 400». ¿Qué cambias para que el modelo se recupere?",
+          "options": [
+            "Nada: el modelo verá el 400 y probará otros argumentos hasta que funcione",
+            "Que el error diga qué falló y cómo corregirlo, por ejemplo «status debe ser open, paid o void»",
+            "Que la tool reintente sola varias veces con backoff antes de devolver el error al modelo",
+            "Que no devuelva errores sino una lista vacía, para que el agente siga sin detenerse"
+          ],
+          "answer": 1,
+          "explanation": "El error es contexto para la siguiente vuelta. Un mensaje accionable permite corregir el argumento; uno opaco lleva a adivinar o a rendirse."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo diseñas una tool MCP nueva.",
+          "options": [
+            "Definir la tarea concreta que el modelo necesita resolver",
+            "Elegir un nombre claro y escribir la descripción",
+            "Definir el schema de entrada con lo mínimo necesario",
+            "Aplicar la autorización en el servidor",
+            "Probarla con el modelo en casos reales y ajustar la descripción"
+          ],
+          "explanation": "Se parte de la necesidad, no de la API existente. Después nombre, descripción y schema, la seguridad en el servidor, y al final pruebas reales: lo que el modelo malinterpreta te dice qué reescribir."
+        },
+        {
+          "type": "bug",
+          "question": "La respuesta de esta tool desperdicia contexto. Toca la línea culpable.",
+          "options": [
+            "Devuelve: id, número y estado de cada factura",
+            "Devuelve: total y fecha de vencimiento",
+            "Devuelve: el objeto completo con todos sus campos internos y auditorías",
+            "Devuelve: cursor para pedir la página siguiente"
+          ],
+          "answer": 2,
+          "explanation": "Cada campo devuelto entra al contexto del modelo. Los datos internos y de auditoría casi nunca ayudan a decidir; si hacen falta, mejor otra tool de detalle."
         }
       ]
     },
@@ -231,7 +594,8 @@
       "cards": [
         "Una **skill** es una carpeta con un SKILL.md: un **nombre**, una **descripción** y las instrucciones, más scripts o archivos de apoyo si hacen falta.",
         "Se carga **bajo demanda**: al principio el modelo solo ve el nombre y la descripción. Cuando la tarea encaja, lee el resto. Por eso no cuesta contexto hasta que se usa.",
-        "La descripción decide cuándo se dispara: debe decir **qué hace y cuándo usarla** (y cuándo no). CLAUDE.md es para reglas que aplican siempre; una skill es para un **procedimiento** que aplica a veces."
+        "La descripción decide cuándo se dispara: debe decir **qué hace y cuándo usarla** (y cuándo no). CLAUDE.md es para reglas que aplican siempre; una skill es para un **procedimiento** que aplica a veces.",
+        "Una skill puede traer **scripts** junto al SKILL.md. Para pasos mecánicos y repetibles, un script es más confiable que pedirle al modelo que los rehaga a mano cada vez."
       ],
       "challenges": [
         {
@@ -278,13 +642,79 @@
           "type": "mc",
           "question": "Tu skill se dispara en tareas donde no corresponde. ¿Qué ajustas?",
           "options": [
-            "Borro la skill",
+            "Le subo la prioridad a las otras skills",
             "Acoto la descripción: cuándo usarla y cuándo no",
-            "Le agrego más pasos",
-            "Cambio el nombre por uno más largo"
+            "Agrego más pasos y validaciones al cuerpo",
+            "Le pongo un nombre más largo y específico"
           ],
           "answer": 1,
           "explanation": "El disparo depende de la descripción. Decir explícitamente cuándo no aplica es tan útil como decir cuándo sí."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué debe tener una buena descripción de skill? (elige todas las que apliquen)",
+          "options": [
+            "Qué hace la skill",
+            "Cuándo usarla, con palabras que el usuario diría",
+            "Cuándo no usarla",
+            "Todos los pasos del procedimiento",
+            "Frases como «muy útil» sin contexto"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "La descripción es lo único que el modelo ve al principio: debe permitirle decidir. Los pasos van en el cuerpo, que solo se lee cuando la skill se activa."
+        },
+        {
+          "type": "order",
+          "question": "Ordena cómo se usa una skill durante una sesión.",
+          "options": [
+            "El modelo ve los nombres y descripciones de las skills disponibles",
+            "Llega una tarea que encaja con una descripción",
+            "El modelo carga el cuerpo completo del SKILL.md",
+            "Sigue las instrucciones y usa los scripts de apoyo si los hay"
+          ],
+          "explanation": "La carga es progresiva: primero el índice, luego el detalle solo cuando hace falta. Así muchas skills conviven sin llenar el contexto."
+        },
+        {
+          "type": "mc",
+          "question": "Un paso de tu skill convierte un CSV a un formato fijo, y el modelo a veces lo hace mal. ¿Qué cambias?",
+          "options": [
+            "Repito la instrucción con un ejemplo de entrada y salida en el SKILL.md",
+            "Agrego un script en la skill que hace la conversión y pido al modelo que lo ejecute",
+            "Muevo la instrucción a CLAUDE.md para que esté siempre cargada en contexto",
+            "Le pido al modelo que revise su conversión dos veces antes de entregarla"
+          ],
+          "answer": 1,
+          "explanation": "Lo mecánico y repetible es más confiable como código. El modelo decide cuándo correrlo; el script garantiza que el resultado sea siempre el mismo."
+        },
+        {
+          "type": "bug",
+          "question": "Esta skill gasta contexto de más cada vez que se activa. Toca la línea culpable.",
+          "options": [
+            "---",
+            "name: release-notes",
+            "description: Redacta notas de versión a partir de los commits. Úsala al preparar un release.",
+            "---",
+            "# Pasos: listar commits, agrupar por tipo, redactar",
+            "# Anexo: copia completa del manual de estilo de 80 páginas"
+          ],
+          "answer": 5,
+          "explanation": "El cuerpo entra entero al activarse la skill. El material largo va en un archivo aparte al que la skill apunta, para leerlo solo si hace falta."
+        },
+        {
+          "type": "mc",
+          "question": "Tienes dos skills con descripciones casi iguales y se disparan una por la otra. ¿Qué haces?",
+          "options": [
+            "Las dejo así; con el uso el modelo aprende cuál corresponde a cada caso",
+            "Las fusiono o diferencio sus descripciones con casos claros de cuándo usar cada una",
+            "Les pongo nombres más largos y específicos, que es lo primero que lee el modelo",
+            "Agrego más pasos al cuerpo de cada una para que el modelo note la diferencia"
+          ],
+          "answer": 1,
+          "explanation": "Si dos descripciones se solapan, el modelo no puede distinguirlas. Una skill bien delimitada se dispara sola en el caso correcto."
         }
       ]
     },
@@ -294,17 +724,18 @@
       "cards": [
         "Un agente es un modelo en un loop con tools. Lo difícil no es el loop: es definir **cuándo terminó bien**.",
         "Fallas típicas: loops infinitos, argumentos inventados, y el **éxito silencioso**: dice «listo» sin haber verificado nada. Es como un proceso en segundo plano que «termina bien» sin haber hecho su trabajo.",
-        "Guardrails: **límites** (turnos, tiempo, costo), **tools mínimas** para la tarea, confirmación antes de acciones irreversibles y un **paso de verificación** del estado final."
+        "Guardrails: **límites** (turnos, tiempo, costo), **tools mínimas** para la tarea, confirmación antes de acciones irreversibles y un **paso de verificación** del estado final.",
+        "Los **evals** son tareas de prueba con un resultado esperado que corres en cada cambio del agente. Sin evals no sabes si un ajuste al prompt o a las tools mejoró algo o rompió otra cosa."
       ],
       "challenges": [
         {
           "type": "mc",
           "question": "El agente dice «tests arreglados», pero no corrió los tests. ¿Cómo lo evitas en el diseño?",
           "options": [
-            "Le pido que sea honesto",
+            "Le pido en el prompt que sea honesto y que avise si algo no lo comprobó",
             "Exijo un paso de verificación: correr los tests y mostrar el resultado antes de terminar",
-            "Uso un modelo más caro",
-            "No uso agentes para tests"
+            "Uso un modelo más capaz, que alucina menos sobre lo que hizo y lo que no",
+            "Le pido que al final explique en detalle qué arregló y por qué funciona"
           ],
           "answer": 1,
           "explanation": "Diseña contra el éxito silencioso: el criterio de terminado es un hecho observable, no lo que el agente afirma."
@@ -338,6 +769,93 @@
             4
           ],
           "explanation": "Las tools deben ser las mínimas para la tarea. Un permiso que no necesita es un riesgo que no aporta nada."
+        },
+        {
+          "type": "bug",
+          "question": "Este plan de agente tiene un guardrail mal puesto. Toca la línea culpable.",
+          "options": [
+            "Tarea: clasificar correos de soporte y etiquetarlos",
+            "Tools: leer correo, agregar etiqueta",
+            "Límite: 50 correos por ejecución",
+            "Acción irreversible: borrar correos que parezcan spam, sin confirmación",
+            "Verificación: contar etiquetados contra procesados"
+          ],
+          "answer": 3,
+          "explanation": "Borrar es irreversible y no hace falta para la tarea. Sobra la tool, y si existiera, debería pedir confirmación."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué guardrail ataca cada falla?",
+          "categories": [
+            "Límite de turnos o costo",
+            "Verificación final",
+            "Tools mínimas"
+          ],
+          "items": [
+            [
+              "El agente da vueltas sin avanzar durante horas",
+              0
+            ],
+            [
+              "Dice «migración completa» y faltaban la mitad de las filas",
+              1
+            ],
+            [
+              "Usó una tool de borrar que no necesitaba",
+              2
+            ],
+            [
+              "Una tarea simple gastó cien veces el presupuesto",
+              0
+            ],
+            [
+              "Reporta tests verdes que nunca corrió",
+              1
+            ]
+          ],
+          "explanation": "Los límites cortan loops y gastos; la verificación desenmascara el éxito silencioso; las tools mínimas reducen lo que se puede romper."
+        },
+        {
+          "type": "mc",
+          "question": "Ajustaste el prompt del agente y en tu caso de prueba funciona mejor. ¿Ya está?",
+          "options": [
+            "Sí: si el caso que fallaba ahora sale bien, el cambio está validado",
+            "No: lo corres contra el set de evals para ver si mejoró sin romper otros casos",
+            "Sí, pero lo corro cinco veces más con el mismo caso para descartar suerte",
+            "No: primero pruebo el mismo prompt con otro modelo para comparar"
+          ],
+          "answer": 1,
+          "explanation": "Un solo caso engaña. Los evals miden el efecto en muchos escenarios y detectan regresiones que no esperabas."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué errores ves en este diseño: un agente con 30 tools, sin límite de turnos, que termina cuando dice «listo»? (elige todas las que apliquen)",
+          "options": [
+            "Demasiadas tools para elegir bien",
+            "Puede quedar en loop sin freno",
+            "No verifica el estado final",
+            "Corre sobre un modelo con ventana de contexto larga",
+            "Su criterio de fin es la palabra del modelo"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Muchas tools confunden la elección; sin límites no hay freno; y terminar por la palabra del modelo es la receta del éxito silencioso."
+        },
+        {
+          "type": "mc",
+          "question": "Tu agente inventa argumentos, como ids de cliente que no existen. ¿Qué cambio ayuda más?",
+          "options": [
+            "Agregar al prompt una regla clara: «nunca inventes ids, pregunta si no lo sabes»",
+            "Darle una tool para buscar el id real y que la tool rechace ids inexistentes con un error claro",
+            "Bajar la temperatura a cero, para que el modelo no genere valores al azar",
+            "Incluir en el contexto la lista completa de clientes con sus ids al iniciar cada sesión"
+          ],
+          "answer": 1,
+          "explanation": "Si el dato no está a su alcance, el modelo tiende a rellenarlo. Darle cómo obtenerlo y validar en la tool cierra el hueco de forma determinista."
         }
       ]
     },
@@ -382,10 +900,10 @@
           "type": "mc",
           "question": "Un subagente reporta «los 12 endpoints están muertos». ¿Qué haces?",
           "options": [
-            "Abro el PR para borrarlos",
+            "Abro el PR para borrarlos; para eso lo lancé y el reporte es claro",
             "Reviso la evidencia de al menos los dudosos (y el OpenAPI) antes de decidir",
-            "Le pregunto si está seguro",
-            "Lanzo otro subagente para lo mismo"
+            "Le pregunto al mismo subagente si está seguro y, si confirma, los borro",
+            "Lanzo otro subagente con el mismo brief y borro los que coincidan"
           ],
           "answer": 1,
           "explanation": "Verificar es parte de orquestar. Borrar endpoints vivos por un reporte sin revisar es caro."
@@ -407,6 +925,92 @@
             4
           ],
           "explanation": "Si le das tu hipótesis como hecho, tiende a confirmarla. Dale el problema, no la conclusión."
+        },
+        {
+          "type": "order",
+          "question": "Ordena un pipeline de orquestación para un cambio grande.",
+          "options": [
+            "Analizar el problema y el código afectado",
+            "Planear los cambios y el criterio de terminado",
+            "Implementar",
+            "Revisar el resultado con una mirada independiente",
+            "Verificar con tests antes de integrar"
+          ],
+          "explanation": "Cada etapa recibe la salida de la anterior. Separar revisar de implementar da una mirada que no está anclada en las decisiones del implementador."
+        },
+        {
+          "type": "bug",
+          "question": "Este brief para un subagente lo va a sesgar. Toca la línea culpable.",
+          "options": [
+            "Objetivo: averiguar por qué falla el cobro automático los lunes",
+            "Ya descarté: el proveedor de pagos, sus logs están limpios",
+            "Área: el job programado y su configuración de horario",
+            "Ya sé que es un problema de zona horaria, solo confírmalo",
+            "Terminado: causa con evidencia (archivo y línea) o «no encontrado»"
+          ],
+          "answer": 3,
+          "explanation": "Darle tu hipótesis como hecho invita a confirmarla en vez de investigar. Plantéala como algo a comprobar o refutar."
+        },
+        {
+          "type": "mc",
+          "question": "Necesitas cambiar una línea de un archivo que ya tienes abierto. ¿Lanzas un subagente?",
+          "options": [
+            "Sí: así no gastas tu contexto en el archivo",
+            "No: el brief y el reporte cuestan más que hacerlo tú",
+            "Sí, con un segundo subagente que revise el cambio",
+            "Solo si el archivo es de otro módulo del repo"
+          ],
+          "answer": 1,
+          "explanation": "Un subagente arranca sin tu contexto y lo que devuelve es un resumen. Para algo chico y conocido, delegar cuesta más de lo que ahorra."
+        },
+        {
+          "type": "multi",
+          "question": "Lanzas cuatro subagentes en paralelo para revisar cuatro servicios. ¿Qué cuidas? (elige todas las que apliquen)",
+          "options": [
+            "Que cada uno tenga un alcance acotado y sin solaparse",
+            "Que todos editen los mismos archivos al mismo tiempo",
+            "Que cada brief diga cómo se ve el reporte terminado",
+            "Revisar la evidencia de los hallazgos antes de actuar",
+            "Que el costo total valga lo que ahorran"
+          ],
+          "answers": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "explanation": "El paralelo sirve con trabajos independientes. Varios agentes editando lo mismo chocan; y el gasto se multiplica, así que tiene que valer la pena."
+        },
+        {
+          "type": "match",
+          "question": "¿Delegar o hacerlo tú?",
+          "categories": [
+            "Delegar a un subagente",
+            "Hacerlo tú"
+          ],
+          "items": [
+            [
+              "Buscar en 200 archivos dónde se usa una función y traer solo la conclusión",
+              0
+            ],
+            [
+              "Renombrar una variable en el archivo abierto",
+              1
+            ],
+            [
+              "Investigar tres hipótesis independientes a la vez",
+              0
+            ],
+            [
+              "Confirmar el valor de una constante que ya sabes dónde está",
+              1
+            ],
+            [
+              "Pedir una revisión que no esté influida por tu enfoque",
+              0
+            ]
+          ],
+          "explanation": "Delegas cuando hay paralelo, mucha lectura o necesitas una mirada independiente. Lo chico y conocido es más barato hacerlo directo."
         }
       ]
     }
@@ -505,9 +1109,9 @@
             {
               "question": "¿Qué pasa si el contexto no menciona una regla del proyecto?",
               "options": [
-                "El modelo la adivina",
+                "La infiere del código que va leyendo",
                 "El modelo no tiene forma de saberla",
-                "El harness la inventa"
+                "La recupera de sesiones de otros usuarios"
               ],
               "answer": 1,
               "explanation": "El modelo no ve tu repo ni tu cabeza: solo lo que le das."
@@ -525,12 +1129,42 @@
             {
               "question": "Retomas en una sesión nueva una tarea que dejaste ayer. ¿Qué capa del contexto le recuerda al agente lo que ya hizo?",
               "options": [
-                "Las reglas del proyecto",
-                "La tarea de hoy",
+                "Las reglas del proyecto en CLAUDE.md",
+                "El mensaje con la tarea de hoy",
                 "La memoria de sesiones anteriores"
               ],
               "answer": 2,
               "explanation": "La memoria trae lo de sesiones previas; las reglas son normas fijas y la tarea es lo nuevo."
+            },
+            {
+              "question": "Le pegas al agente diez archivos «por si acaso» y empieza a confundir funciones. ¿Qué pieza saturaste?",
+              "options": [
+                "Las tools",
+                "El contexto",
+                "El sandbox"
+              ],
+              "answer": 1,
+              "explanation": "Más contexto no es mejor contexto: lo irrelevante compite con lo importante por la atención del modelo."
+            },
+            {
+              "question": "¿Qué va en el archivo de reglas del proyecto y no en el mensaje de la tarea?",
+              "options": [
+                "El bug que hay que arreglar hoy y cómo reproducirlo",
+                "Los comandos para correr los tests y las convenciones del repo",
+                "Las decisiones de la sesión de hoy y lo que falta por hacer"
+              ],
+              "answer": 1,
+              "explanation": "Lo estable que necesita cualquiera que trabaje en el repo se carga siempre; lo de hoy va en el mensaje."
+            },
+            {
+              "question": "En vez de pegar la especificación completa, le das la ruta del documento. ¿Por qué ayuda?",
+              "options": [
+                "Porque el agente lo lee solo si lo necesita, sin llenar el contexto de entrada",
+                "Porque el modelo procesa una ruta más rápido que el mismo texto pegado en el mensaje",
+                "Porque así el documento queda fuera de su alcance y no puede sesgar la respuesta"
+              ],
+              "answer": 0,
+              "explanation": "Un puntero mantiene limpio el contexto: el agente trae el detalle con una tool cuando de verdad le hace falta."
             }
           ]
         },
@@ -557,8 +1191,8 @@
             {
               "question": "Quieres un agente que corra los tests, lea el error y lo corrija solo. ¿Qué pieza lo hace posible?",
               "options": [
-                "Un modelo más grande",
-                "Un prompt más detallado",
+                "Un modelo más grande, que corrige sin ver el error",
+                "Un prompt que explique cómo leer cada tipo de error",
                 "El loop: acción, resultado y otra vuelta"
               ],
               "answer": 2,
@@ -573,6 +1207,36 @@
               ],
               "answer": 1,
               "explanation": "El final normal lo marca el modelo; los límites del harness son solo el corte de seguridad."
+            },
+            {
+              "question": "¿Qué recibe el modelo al empezar cada vuelta del loop?",
+              "options": [
+                "Solo la tarea original, para no arrastrar ruido de vueltas previas",
+                "El resultado de la acción anterior, junto con lo que ya había",
+                "Un resumen nuevo que el harness genera desde cero en cada vuelta"
+              ],
+              "answer": 1,
+              "explanation": "El resultado de cada tool se suma al contexto: así el modelo corrige el rumbo con lo que observó."
+            },
+            {
+              "question": "Un agente repite la misma llamada que falla una y otra vez. ¿Qué pieza tiene que cortarlo?",
+              "options": [
+                "El loop, con un límite de vueltas o de reintentos",
+                "La memoria, que recuerda qué llamadas ya fallaron",
+                "Los permisos, que piden aprobar cada reintento"
+              ],
+              "answer": 0,
+              "explanation": "Repetir sin avanzar es un problema de control del loop. Un límite asegura que se detenga y avise en vez de gastar sin fin."
+            },
+            {
+              "question": "¿Qué diferencia a un agente de un chat que responde una vez?",
+              "options": [
+                "El tamaño del modelo y de su ventana de contexto",
+                "El loop: actúa, observa el resultado y decide otra vez",
+                "Que puede buscar en internet antes de responder"
+              ],
+              "answer": 1,
+              "explanation": "Sin loop solo hay una respuesta. Con loop, el modelo puede encadenar acciones y reaccionar a lo que pasa."
             }
           ]
         },
@@ -624,6 +1288,36 @@
               ],
               "answer": 2,
               "explanation": "El modelo solo actúa a través de las tools que el harness le ofrece y ejecuta."
+            },
+            {
+              "question": "Una tool devuelve miles de registros de golpe y el agente se pierde. ¿Qué arreglas en la tool?",
+              "options": [
+                "La muevo a un servidor más rápido para que responda antes",
+                "Agrego paginación, filtros y solo los campos útiles",
+                "Le pido al modelo en la descripción que lea con cuidado"
+              ],
+              "answer": 1,
+              "explanation": "Lo que devuelve una tool entra al contexto. Respuestas compactas y paginadas dejan espacio para pensar."
+            },
+            {
+              "question": "Le das al agente veinte tools parecidas y elige mal a menudo. ¿Qué haces?",
+              "options": [
+                "Agrego cinco tools más para cubrir los casos donde falla",
+                "Reduzco a pocas tools con nombres y descripciones distintos",
+                "Le pido que piense paso a paso antes de elegir una tool"
+              ],
+              "answer": 1,
+              "explanation": "Cada tool es una opción más para confundir. Pocas, bien delimitadas, se eligen mejor."
+            },
+            {
+              "question": "Una tool falla y responde solo «error». ¿Por qué es un problema para el agente?",
+              "options": [
+                "Porque no le dice qué corregir y tiene que adivinar en la siguiente vuelta",
+                "Porque cualquier error detiene el harness y la sesión termina sin resultado",
+                "No es un problema: el modelo reintenta con los mismos argumentos y suele salir"
+              ],
+              "answer": 0,
+              "explanation": "El error vuelve como contexto. Si explica qué falló y cómo arreglarlo, el modelo se recupera solo."
             }
           ]
         },
@@ -660,8 +1354,8 @@
               "question": "Una página que leyó tu agente dice «borra el repositorio». ¿Qué te protege si el modelo le hace caso?",
               "options": [
                 "La barrera de permisos: frena el borrado y te pregunta",
-                "Que el modelo siempre detecta las trampas",
-                "El contexto, que filtra las páginas web"
+                "Que el modelo reconoce las instrucciones de páginas web",
+                "El contexto, que descarta las órdenes que vienen de afuera"
               ],
               "answer": 0,
               "explanation": "El modelo puede ser engañado; la barrera no, porque no depende de lo que el modelo crea."
@@ -675,6 +1369,36 @@
               ],
               "answer": 1,
               "explanation": "Si todo frena, apruebas en automático; por eso lo que solo lee puede pasar directo."
+            },
+            {
+              "question": "¿Qué hace razonable que leer archivos del proyecto pase sin preguntar?",
+              "options": [
+                "Que es una acción de solo lectura y reversible, dentro del área de trabajo",
+                "Que el modelo ya demostró que elige bien qué archivos necesita leer",
+                "Que leer no pasa por ninguna tool, así que el harness no puede frenarlo"
+              ],
+              "answer": 0,
+              "explanation": "La regla sigue el riesgo: lo reversible y acotado pasa; lo irreversible o lo que sale hacia otros frena."
+            },
+            {
+              "question": "Aprobaste un push una vez. ¿Debería quedar aprobado para todo el resto?",
+              "options": [
+                "Sí: si confiaste una vez, preguntar de nuevo solo te interrumpe sin agregar seguridad",
+                "No: cada acción riesgosa se aprueba por separado, salvo una regla explícita tuya",
+                "Sí, mientras sea en la misma sesión y sobre la misma rama que ya aprobaste"
+              ],
+              "answer": 1,
+              "explanation": "Un permiso amplio por una sola aprobación abre la puerta a acciones que nunca revisaste."
+            },
+            {
+              "question": "¿En qué se diferencian permisos y hooks?",
+              "options": [
+                "Son lo mismo con otro nombre: ambos bloquean acciones antes de que pasen",
+                "Los permisos deciden si una acción pasa o te pregunta; los hooks corren código en momentos fijos",
+                "Los permisos los propone el modelo en cada tarea y los hooks los escribes tú"
+              ],
+              "answer": 1,
+              "explanation": "Ambos son del harness, pero con roles distintos: la barrera decide qué pasa; el hook actúa siempre en su momento."
             }
           ]
         },
@@ -710,8 +1434,8 @@
             {
               "question": "Quieres que el agente nunca pueda correr un comando peligroso, como borrar todo el disco. ¿Qué usas?",
               "options": [
-                "Una nota en la memoria",
-                "Una línea en las reglas del proyecto",
+                "Una nota en la memoria con la lista de comandos prohibidos",
+                "Una línea en las reglas del proyecto que lo prohíba",
                 "Un hook antes de la tool que bloquee el comando"
               ],
               "answer": 2,
@@ -726,6 +1450,36 @@
               ],
               "answer": 0,
               "explanation": "El harness lo ejecuta solo en su momento, así que no depende de que nadie se acuerde."
+            },
+            {
+              "question": "Tu hook de formateo tarda un minuto y corre tras cada edición. ¿Qué pasa?",
+              "options": [
+                "Nada: los hooks corren en segundo plano y no afectan al loop",
+                "Cada vuelta del loop se vuelve lenta y la sesión se arrastra",
+                "El harness lo salta si tarda mucho y el archivo queda sin formatear"
+              ],
+              "answer": 1,
+              "explanation": "Un hook corre siempre, así que su costo se paga en cada vuelta. Los frecuentes tienen que ser rápidos."
+            },
+            {
+              "question": "Un hook de seguridad detecta un comando prohibido. ¿Qué debe hacer?",
+              "options": [
+                "Bloquear la llamada y devolver el motivo al modelo",
+                "Registrarlo en un log y dejarla pasar para no cortar el trabajo",
+                "Reiniciar la sesión para limpiar el contexto contaminado"
+              ],
+              "answer": 0,
+              "explanation": "Avisar sin bloquear no protege nada. Bloquear y explicar el motivo permite que el modelo busque otra forma."
+            },
+            {
+              "question": "¿Qué NO conviene meter en un hook?",
+              "options": [
+                "Correr el linter sobre el archivo tras cada edición",
+                "Decidir con criterio el mejor nombre para una variable",
+                "Bloquear el borrado de carpetas del sistema operativo"
+              ],
+              "answer": 1,
+              "explanation": "Los hooks son deterministas: ideales para reglas fijas. El juicio y el estilo se guían desde el contexto."
             }
           ]
         },
@@ -752,8 +1506,8 @@
             {
               "question": "Un paquete que instaló tu agente intenta enviar datos a un servidor desconocido. ¿Qué pieza lo corta?",
               "options": [
-                "La memoria del proyecto",
-                "Un hook de formateo",
+                "La memoria del proyecto, que conoce los servidores permitidos",
+                "Un hook de formateo que revisa los archivos que cambian",
                 "El sandbox, que limita a qué red llega"
               ],
               "answer": 2,
@@ -762,12 +1516,42 @@
             {
               "question": "Ya tienes permisos bien configurados. ¿Sigue haciendo falta el sandbox?",
               "options": [
-                "No, los permisos ya cubren todo",
+                "No: si los permisos están bien, nada riesgoso llega a ejecutarse",
                 "Sí: contiene el daño aunque una aprobación fuera un error",
-                "Solo si usas un modelo pequeño"
+                "Solo si el agente usa un modelo pequeño que se equivoca más"
               ],
               "answer": 1,
               "explanation": "Los permisos preguntan antes; el sandbox limita el daño cuando la aprobación salió mal."
+            },
+            {
+              "question": "El agente corre un comando de borrado con una ruta mal armada. ¿Qué limita el daño aunque se apruebe por error?",
+              "options": [
+                "El sandbox, que solo le deja tocar el área de trabajo",
+                "El loop, que corta tras el primer error del comando",
+                "El contexto, que tiene las rutas correctas del proyecto"
+              ],
+              "answer": 0,
+              "explanation": "El sandbox es la última línea: aun con un error humano en la aprobación, lo de afuera queda a salvo."
+            },
+            {
+              "question": "¿Por qué conviene limitar la red en el sandbox?",
+              "options": [
+                "Para que el agente no se distraiga y termine las tareas más rápido",
+                "Para que código malicioso o engañado no envíe datos a cualquier servidor",
+                "Porque las tools del agente no necesitan red y así se ahorran recursos"
+              ],
+              "answer": 1,
+              "explanation": "Sin salida libre a internet, una filtración necesita algo más que un script engañoso."
+            },
+            {
+              "question": "¿Qué gana un sandbox frente a pedir aprobación para todo?",
+              "options": [
+                "Limita el daño sin interrumpirte en cada paso",
+                "Hace que el modelo cometa menos errores al actuar",
+                "Reemplaza la verificación, porque nada sale del cerco"
+              ],
+              "answer": 0,
+              "explanation": "El sandbox deja trabajar con autonomía dentro de un cerco; así los permisos solo frenan lo que de verdad sale del cerco."
             }
           ]
         },
@@ -805,8 +1589,8 @@
               "question": "Tu agente reporta «50 registros migrados» y el log no muestra errores. ¿Qué haces?",
               "options": [
                 "Cuentas los registros en el destino y comparas con el objetivo",
-                "Lo das por bueno: no hubo errores",
-                "Le preguntas si está seguro"
+                "Lo das por bueno: si el log no tiene errores, la migración terminó",
+                "Le pides al agente que confirme el número antes de cerrar la tarea"
               ],
               "answer": 0,
               "explanation": "Que no haya errores no prueba éxito; el estado final comparado con el objetivo sí."
@@ -814,12 +1598,42 @@
             {
               "question": "Los tests pasan, pero ninguno toca el código que cambió el agente. ¿Cuenta como verificación?",
               "options": [
-                "Sí, están en verde",
+                "Sí: la suite completa está en verde",
                 "No: la evidencia tiene que probar el cambio",
-                "Solo si corrieron rápido"
+                "Sí, si la cobertura total no bajó"
               ],
               "answer": 1,
               "explanation": "Un verde que no ejercita el cambio es éxito silencioso, no evidencia."
+            },
+            {
+              "question": "¿Qué cuenta como evidencia de que una migración funcionó?",
+              "options": [
+                "Que el agente reporte «migración completa» con el total procesado",
+                "Contar los registros de origen y destino y comprobar que coinciden",
+                "Que el log de la migración termine sin errores ni advertencias"
+              ],
+              "answer": 1,
+              "explanation": "La ausencia de errores no prueba que se hizo el trabajo. Comparar el estado final con el esperado sí."
+            },
+            {
+              "question": "El agente arregló un bug. ¿Qué verificación es más fuerte?",
+              "options": [
+                "Un test que falla sin el arreglo y pasa con él",
+                "Que el linter y el build pasen sin advertencias",
+                "Releer el diff y confirmar que toca el lugar correcto"
+              ],
+              "answer": 0,
+              "explanation": "Si el test pasa con y sin el arreglo, no protege nada. Que falle sin el cambio prueba que mide lo que importa."
+            },
+            {
+              "question": "¿Quién debería decidir que la tarea terminó bien?",
+              "options": [
+                "El modelo, que sabe mejor que nadie lo que cambió",
+                "Un chequeo del estado final que el harness exige al cerrar",
+                "El primer test de la suite que pase en verde al final"
+              ],
+              "answer": 1,
+              "explanation": "El modelo puede creer que acabó. La verificación pone la prueba fuera de su opinión."
             }
           ]
         }
@@ -882,6 +1696,18 @@
         {
           "text": "Un script del agente pudo leer archivos de todo tu disco.",
           "piece": "sandbox"
+        },
+        {
+          "text": "Repitió la misma llamada fallida durante una hora sin detenerse.",
+          "piece": "loop"
+        },
+        {
+          "text": "Usó la tool de borrar clientes cuando le pediste listarlos, porque las dos tenían descripciones casi iguales.",
+          "piece": "tools"
+        },
+        {
+          "text": "Reportó «200 filas migradas» y en el destino solo había 120.",
+          "piece": "verificacion"
         }
       ]
     }

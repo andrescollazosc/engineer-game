@@ -116,6 +116,13 @@ export function Scene({ world: x, portrait, state, found, next, onPiece }: Props
                 <path d={`M${cx + 122} ${cy}l-12 -16h24z`} fill={p.color} />
                 <path d={`M${cx - 122} ${cy}l12 16h-24z`} fill={p.color} />
                 <circle cx={cx} cy={cy - 122} r="9" fill="#f6efe2" />
+                {x.id === 'evals' && (
+                  <>
+                    <circle cx={cx} cy={cy + 122} r="9" fill="#f6efe2" />
+                    <circle cx={cx + 86} cy={cy - 86} r="7" fill="#f6efe2" />
+                    <circle cx={cx - 86} cy={cy + 86} r="7" fill="#f6efe2" />
+                  </>
+                )}
               </g>
             </g>
             <text className="lab" x={cx} y={cy + 162}>{p.name}</text>

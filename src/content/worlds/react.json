@@ -8,20 +8,16 @@
     "React",
     "Next.js"
   ],
-  "upcoming": [
-    "Componentes y props (vs. inputs de Angular)",
-    "useState y useEffect (vs. signals)",
-    "Server Components en Next.js"
-  ],
+  "upcoming": [],
   "placement": [
     {
       "type": "mc",
       "question": "En React, ¿por qué usar useState y no una variable normal?",
       "options": [
-        "Por estilo",
+        "Porque las variables normales se borran al salir de la función y useState las guarda en el DOM",
         "Porque al cambiar el estado el componente se vuelve a renderizar",
-        "Porque es más rápido",
-        "Porque las variables no existen en JSX"
+        "Porque React optimiza useState y lee su valor más rápido que una variable local",
+        "Porque JSX solo puede leer valores que vengan de un hook, no variables locales"
       ],
       "answer": 1,
       "explanation": "Es parecido a un signal en Angular: cambiarlo avisa a la vista que tiene que actualizarse."
@@ -30,10 +26,10 @@
       "type": "mc",
       "question": "¿Cuándo corre un useEffect con arreglo de dependencias vacío ([])?",
       "options": [
-        "En cada render",
+        "En cada render, porque un arreglo vacío equivale a no pasar dependencias",
         "Una vez, al montar el componente",
-        "Nunca",
-        "Cada segundo"
+        "Nunca, porque sin dependencias no hay nada que lo dispare",
+        "Al desmontar el componente, como el ngOnDestroy de Angular"
       ],
       "answer": 1,
       "explanation": "Sin dependencias que cambien, corre al montar (en modo desarrollo estricto puede correr dos veces)."
@@ -42,16 +38,1744 @@
       "type": "mc",
       "question": "En Next.js, ¿qué es un Server Component?",
       "options": [
-        "Un componente que corre en el navegador",
-        "Un componente que se renderiza en el servidor, puede leer datos directo y no usa useState",
-        "Un endpoint REST",
-        "Un web worker"
+        "Uno que se prerenderiza en el servidor y luego se hidrata con todo su código en el navegador",
+        "Uno que se renderiza en el servidor, lee datos directo y no usa useState",
+        "Un archivo de rutas que expone un endpoint REST con GET y POST para el cliente",
+        "Un componente que corre en un web worker para no bloquear el hilo principal"
       ],
       "answer": 1,
       "explanation": "Se ejecuta en el servidor, así que no tiene estado del navegador; para interacción usas un Client Component."
+    },
+    {
+      "type": "mc",
+      "question": "¿Qué devuelve un componente de función en React?",
+      "options": [
+        "Un objeto de configuración con selector y template",
+        "La descripción de lo que se debe ver, escrita en JSX",
+        "Una clase que React instancia una sola vez",
+        "Un string de HTML que se inserta tal cual"
+      ],
+      "answer": 1,
+      "explanation": "Un componente es una función que recibe props y devuelve JSX. No hay decorador ni template aparte como en Angular."
+    },
+    {
+      "type": "mc",
+      "question": "Un componente hijo necesita mostrar el nombre del cliente que tiene el padre. ¿Cómo le llega?",
+      "options": [
+        "Lo lee de una variable global que el padre actualiza antes de dibujarlo",
+        "El hijo se lo pide al padre con un useEffect y lo guarda en su propio estado",
+        "El padre se lo pasa como prop: `<Saludo nombre={cliente.nombre} />`",
+        "Con un servicio inyectado en el constructor, como en Angular"
+      ],
+      "answer": 2,
+      "explanation": "Los datos bajan de padre a hijo por props, como un input() en Angular. Es el camino más simple y explícito."
+    },
+    {
+      "type": "mc",
+      "question": "En un clic haces `setCantidad(cantidad + 1)` dos veces seguidas y `cantidad` valía 3. ¿Con cuánto queda?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "Depende del navegador"
+      ],
+      "answer": 0,
+      "explanation": "Dentro de ese render `cantidad` vale 3 en ambas líneas, así que las dos piden 4. Para encadenar, usa `setCantidad(c => c + 1)`."
+    },
+    {
+      "type": "mc",
+      "question": "Filtras una lista de productos según el texto del buscador. ¿Dónde vive la lista filtrada?",
+      "options": [
+        "En otro useState que actualizas en un useEffect",
+        "Se calcula al dibujar a partir de la lista y el texto",
+        "En un useRef para que no redibuje",
+        "En el localStorage"
+      ],
+      "answer": 1,
+      "explanation": "Es un dato derivado, como un computed() en Angular. Guardarlo aparte con un efecto agrega un dibujo extra y puede desincronizarse."
+    },
+    {
+      "type": "mc",
+      "question": "Dos componentes hermanos, Filtros y Resultados, necesitan el mismo criterio de búsqueda. ¿Dónde pones ese estado?",
+      "options": [
+        "En Filtros, y Resultados lo lee del DOM",
+        "Duplicado en los dos, sincronizado con efectos",
+        "En el padre común, que lo pasa por props a ambos",
+        "En una variable fuera de los componentes"
+      ],
+      "answer": 2,
+      "explanation": "Se llama levantar el estado: el ancestro común es dueño del dato y lo reparte. Una sola fuente de verdad."
+    },
+    {
+      "type": "mc",
+      "question": "Tu efecto abre una conexión de chat con `sala` como dependencia. Cambias de sala. ¿Qué hace React?",
+      "options": [
+        "Corre la limpieza del efecto anterior y luego el efecto con la sala nueva",
+        "Abre la nueva conexión y deja la anterior abierta hasta que se desmonte",
+        "Ignora el cambio hasta que el componente se desmonte y se vuelva a montar",
+        "Reutiliza la conexión abierta y solo actualiza la sala dentro del efecto"
+      ],
+      "answer": 0,
+      "explanation": "Antes de volver a correr un efecto, React ejecuta la limpieza del anterior. Por eso la limpieza debe deshacer exactamente lo que hizo el efecto."
+    },
+    {
+      "type": "mc",
+      "question": "Necesitas guardar el id de un temporizador para cancelarlo después, sin que cambiarlo redibuje. ¿Qué usas?",
+      "options": [
+        "useState",
+        "useRef",
+        "useMemo",
+        "Una prop"
+      ],
+      "answer": 1,
+      "explanation": "useRef guarda un valor que persiste entre dibujos pero no dispara un render al cambiar. Ideal para ids, timers o nodos del DOM."
+    },
+    {
+      "type": "mc",
+      "question": "En Next.js, un Server Component quiere pasarle a un Client Component la función `onElegir` definida en el servidor. ¿Qué pasa?",
+      "options": [
+        "Funciona igual que entre componentes de cliente, porque Next.js empaqueta la función con el resto",
+        "Falla: las props que cruzan al cliente deben ser serializables, y una función normal no lo es",
+        "Next.js la convierte en un manejador de eventos del DOM y la adjunta al botón al hidratar",
+        "Se queda en el servidor y Next.js la ejecuta allí en cada clic, sin que tengas que marcarla"
+      ],
+      "answer": 1,
+      "explanation": "Lo que cruza la frontera viaja por la red. Datos sí; funciones no, salvo que sean Server Functions marcadas con \"use server\"."
+    },
+    {
+      "type": "mc",
+      "question": "Una página muestra un listado que tarda en cargar y quieres ver un esqueleto mientras tanto, sin bloquear el resto. ¿Qué usas?",
+      "options": [
+        "Un `if (cargando)` en el componente raíz de la app",
+        "Un `<Suspense fallback={<Esqueleto />}>` alrededor del listado",
+        "Un useEffect que oculta toda la página",
+        "Un setTimeout que muestra el listado después"
+      ],
+      "answer": 1,
+      "explanation": "Suspense muestra el fallback solo en esa parte mientras sus datos llegan; el resto de la página ya se ve. Es parecido a @defer con su bloque @loading en Angular."
     }
   ],
-  "lessons": [],
-  "mission": null,
-  "explorable": []
+  "lessons": [
+    {
+      "id": "r1",
+      "title": "Componentes, JSX y props",
+      "cards": [
+        "Un componente es una **función** que recibe props y devuelve JSX. Sin decoradores, sin módulos, sin template aparte: el nombre empieza con mayúscula y listo.",
+        "**JSX** es JavaScript con forma de HTML. Donde Angular usa @if y @for, tú usas expresiones: el operador lógico, el ternario y `lista.map(...)`. Cada elemento de una lista lleva una **key** estable, como el `track` de @for.",
+        "Las **props** bajan del padre al hijo y son de solo lectura, como un input(). Para avisar hacia arriba, el padre pasa una **función** como prop, que hace el papel de un output().",
+        "**children** es la prop con lo que pones entre las etiquetas, como la proyección de contenido con ng-content. Sirve para armar contenedores reutilizables: un Modal, una Tarjeta."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿A qué se parece cada pieza de Angular en React?",
+          "categories": [
+            "Prop",
+            "Función pasada como prop",
+            "children"
+          ],
+          "items": [
+            [
+              "Un input() con el precio del producto",
+              0
+            ],
+            [
+              "Un output() que avisa que se guardó",
+              1
+            ],
+            [
+              "Lo que va dentro de ng-content",
+              2
+            ],
+            [
+              "Un input() con la lista de opciones",
+              0
+            ],
+            [
+              "Un output() que emite el ítem elegido",
+              1
+            ]
+          ],
+          "explanation": "Datos que bajan: props. Avisos que suben: funciones que el padre entrega. Contenido proyectado: children."
+        },
+        {
+          "type": "bug",
+          "question": "Este componente de una tienda en línea no muestra nada. Toca la línea con el error.",
+          "options": [
+            "function ListaProductos({ productos }) {",
+            "  return (",
+            "    <ul>",
+            "      {productos.map(p => { <li key={p.id}>{p.nombre}</li> })}",
+            "    </ul>",
+            "  );",
+            "}"
+          ],
+          "answer": 3,
+          "explanation": "Con llaves en la flecha, el cuerpo es un bloque y no devuelve nada. Usa paréntesis `p => (<li ...>)` o escribe `return`."
+        },
+        {
+          "type": "mc",
+          "question": "Muestras `{cantidad && <Badge />}` y cuando `cantidad` es 0 aparece un «0» suelto en pantalla. ¿Por qué?",
+          "options": [
+            "React convierte el false en 0",
+            "`0 && ...` da 0, y React dibuja los números",
+            "Badge devuelve 0 cuando no hay datos",
+            "Es un error del navegador"
+          ],
+          "answer": 1,
+          "explanation": "&& devuelve el primer valor falso, y 0 es un número que React sí dibuja. Usa `cantidad > 0 && <Badge />` o un ternario."
+        },
+        {
+          "type": "mc",
+          "question": "En una app de clínica, `<Tarjeta>` debe envolver contenido distinto en cada pantalla (datos del paciente, una cita, un aviso). ¿Cómo la diseñas?",
+          "options": [
+            "Una prop `tipo` y un switch con todos los casos dentro de Tarjeta",
+            "Tres componentes Tarjeta casi iguales",
+            "Que reciba `children` y solo dibuje el marco",
+            "Que lea la URL para saber qué mostrar"
+          ],
+          "answer": 2,
+          "explanation": "Con children, Tarjeta no necesita conocer lo que envuelve: es la composición que en Angular harías con ng-content."
+        },
+        {
+          "type": "multi",
+          "question": "¿Cuáles son keys correctas para una lista de pedidos? Elige todas las que apliquen.",
+          "options": [
+            "`key={pedido.id}`",
+            "`key={Math.random()}`",
+            "`key={pedido.numero}` si el número es único",
+            "`key={indice}` en una lista que se reordena",
+            "`key={`${pedido.clienteId}-${pedido.id}`}`"
+          ],
+          "answers": [
+            0,
+            2,
+            4
+          ],
+          "explanation": "La key debe ser única entre hermanos y estable entre dibujos. Un aleatorio cambia en cada render y obliga a recrear todo; el índice se mueve al reordenar."
+        },
+        {
+          "type": "bug",
+          "question": "El hijo debería avisar al padre que se eligió una dirección de entrega. Toca la línea con el error.",
+          "options": [
+            "function Direccion({ direccion, onElegir }) {",
+            "  return (",
+            "    <button onClick={onElegir(direccion.id)}>",
+            "      {direccion.calle}",
+            "    </button>",
+            "  );",
+            "}"
+          ],
+          "answer": 2,
+          "explanation": "`onClick={onElegir(...)}` llama a la función al dibujar y pasa su resultado. Hay que pasar una función: `onClick={() => onElegir(direccion.id)}`."
+        },
+        {
+          "type": "order",
+          "question": "Vas a migrar a React un componente de Angular que muestra el resumen de un pedido. Ordena los pasos.",
+          "options": [
+            "Identificar sus input() y output()",
+            "Escribir la función con esas entradas como props",
+            "Pasar los output() a props de tipo función, como onConfirmar",
+            "Traducir el template: @if a condiciones y @for a map con key",
+            "Usarlo desde el padre pasándole datos y funciones"
+          ],
+          "explanation": "Primero entiendes el contrato del componente; después lo traduces. El template se traduce al final porque depende de qué props tienes."
+        },
+        {
+          "type": "mc",
+          "question": "Escribes `<label class=\"titulo\" for=\"email\">` en JSX y la consola se queja. ¿Qué corriges?",
+          "options": [
+            "Nada: React acepta `class` y `for`, solo avisa y el HTML sale igual",
+            "Usar `className` y `htmlFor`: `class` y `for` son palabras reservadas en JavaScript",
+            "Escribirlos con mayúscula, `Class` y `For`, que es como JSX nombra los atributos",
+            "Pasarlos en un objeto: `attrs={{ class: 'titulo', for: 'email' }}`"
+          ],
+          "answer": 1,
+          "explanation": "JSX se convierte en JavaScript, así que usa los nombres de las propiedades del DOM: className y htmlFor."
+        },
+        {
+          "type": "mc",
+          "question": "Un componente recibe `{ usuario }` y a veces el padre todavía no tiene el usuario. ¿Qué es lo más claro?",
+          "options": [
+            "Que el hijo lance un error si falta, para que un Error Boundary muestre el aviso",
+            "Que el padre no lo dibuje hasta tenerlo, o que el hijo muestre un estado vacío explícito",
+            "Pasarle un usuario por defecto con campos vacíos para que nunca llegue undefined",
+            "Que el hijo lo lea de localStorage mientras el padre termina de cargarlo"
+          ],
+          "answer": 1,
+          "explanation": "Las props describen lo que el componente necesita. Decidir qué mostrar mientras falta el dato es parte del diseño, no algo que se esconde."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Estado y el ciclo de render",
+      "cards": [
+        "**useState** guarda un dato que el componente recuerda. Llamar a su set programa un nuevo dibujo, como escribir en un signal. Una variable normal se reinicia en cada render y no avisa a nadie.",
+        "Cada render ve una **foto** del estado. Después de `setX(nuevo)`, `x` sigue valiendo lo de antes hasta el próximo dibujo. Si el nuevo valor depende del anterior, pásale a set una **función** que recibe el valor previo.",
+        "React compara el estado por **referencia**. Para cambiar un objeto o arreglo creas uno nuevo (`[...lista, x]`, `{...form, nombre}`); si lo mutas, para React no cambió nada.",
+        "Guarda lo **mínimo**. Lo que se puede calcular con props o estado se calcula al dibujar, como un computed(). Y dibujar debe ser **puro**: sin pedir datos ni cambiar cosas de afuera."
+      ],
+      "challenges": [
+        {
+          "type": "bug",
+          "question": "Este botón de «agregar al carrito» debería sumar 3 unidades, pero solo suma 1. Toca la línea con el error.",
+          "options": [
+            "const [unidades, setUnidades] = useState(0);",
+            "function agregarTres() {",
+            "  for (let i = 0; i < 3; i++) {",
+            "    setUnidades(unidades + 1);",
+            "  }",
+            "}"
+          ],
+          "answer": 3,
+          "explanation": "En las tres vueltas `unidades` es la misma foto del render, así que las tres piden el mismo valor. Con `setUnidades(u => u + 1)` cada actualización parte de la anterior."
+        },
+        {
+          "type": "mc",
+          "question": "Haces `setNombre('Ana')` y en la línea siguiente `console.log(nombre)`. ¿Qué ves?",
+          "options": [
+            "'Ana', porque el set actualiza la variable de forma síncrona",
+            "El valor que tenía antes del set",
+            "undefined, porque el estado se vacía mientras se agenda el render",
+            "Un error, porque no se puede leer el estado justo después de un set"
+          ],
+          "answer": 1,
+          "explanation": "El set no cambia la variable de este render; programa uno nuevo. Esa variable es una foto de cuando se dibujó el componente."
+        },
+        {
+          "type": "match",
+          "question": "¿Estado o valor calculado al dibujar?",
+          "categories": [
+            "Estado (useState)",
+            "Calculado al dibujar"
+          ],
+          "items": [
+            [
+              "El texto que el usuario escribe en el buscador",
+              0
+            ],
+            [
+              "Cuántos productos coinciden con la búsqueda",
+              1
+            ],
+            [
+              "Si el menú lateral está abierto",
+              0
+            ],
+            [
+              "El total del carrito",
+              1
+            ],
+            [
+              "El nombre completo a partir de nombre y apellido",
+              1
+            ]
+          ],
+          "explanation": "Lo que cambia por una acción del usuario es estado. Lo que sale de otros datos se calcula, así nunca se desincroniza."
+        },
+        {
+          "type": "bug",
+          "question": "Al marcar una tarea como hecha, la lista no se actualiza. Toca la línea con el error.",
+          "options": [
+            "function marcar(id) {",
+            "  const tarea = tareas.find(t => t.id === id);",
+            "  tarea.hecha = true;",
+            "  setTareas(tareas);",
+            "}"
+          ],
+          "answer": 2,
+          "explanation": "Mutar el objeto y pasar el mismo arreglo hace que React vea la misma referencia y no redibuje. Crea uno nuevo: `setTareas(tareas.map(t => t.id === id ? { ...t, hecha: true } : t))`."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué hace que un componente vuelva a dibujarse? Elige todas las que apliquen.",
+          "options": [
+            "Su estado cambia con la función set",
+            "Su padre se vuelve a dibujar",
+            "Cambia una variable `let` dentro del componente",
+            "Cambia un contexto que el componente lee",
+            "Cambia el `.current` de un useRef"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Estado propio, render del padre y contexto disparan un dibujo. Variables locales y refs cambian sin avisar a React."
+        },
+        {
+          "type": "order",
+          "question": "Un usuario hace clic en «quitar» en el carrito. Ordena lo que pasa.",
+          "options": [
+            "El manejador del clic llama a setProductos con una lista nueva",
+            "React programa un nuevo render",
+            "React vuelve a llamar a la función Carrito con el estado nuevo",
+            "React compara el resultado con el anterior",
+            "React aplica al DOM solo lo que cambió"
+          ],
+          "explanation": "Disparar, dibujar y confirmar. React no toca el DOM hasta comparar; así solo cambia lo necesario."
+        },
+        {
+          "type": "mc",
+          "question": "Un formulario de registro de pacientes tiene 12 campos y cada uno es un useState. Al enviar, debes reiniciarlos todos. ¿Qué mejora tiene más sentido?",
+          "options": [
+            "Agregar un useEffect por campo que lo limpie cuando cambie un flag `enviado`",
+            "Agrupar en un objeto de estado o en un useReducer con una acción `reiniciar`",
+            "Recargar la página al enviar para que todos los useState vuelvan a su inicial",
+            "Guardar los campos en refs para no redibujar y limpiarlos a mano al enviar"
+          ],
+          "answer": 1,
+          "explanation": "Cuando varios datos cambian juntos, agruparlos simplifica las transiciones. useReducer centraliza cómo cambia el estado, parecido a un store chico."
+        },
+        {
+          "type": "mc",
+          "question": "Un componente `<Perfil usuarioId={id} />` guarda en estado lo que el usuario escribe. Al cambiar de usuario, el texto viejo queda. ¿Qué es lo más simple?",
+          "options": [
+            "Un useEffect que limpie el estado cuando cambie usuarioId",
+            "Dibujarlo con `key={id}` para que React lo trate como otro componente",
+            "Guardar el texto en una variable global",
+            "Recargar la página"
+          ],
+          "answer": 1,
+          "explanation": "Cambiar la key desmonta el componente y monta uno nuevo con estado limpio. Sin efecto y sin un dibujo intermedio con datos viejos."
+        },
+        {
+          "type": "bug",
+          "question": "El componente entra en un ciclo de dibujos sin fin. Toca la línea con el error.",
+          "options": [
+            "function Precio({ base }) {",
+            "  const [conIva, setConIva] = useState(0);",
+            "  setConIva(base * 1.19);",
+            "  return <p>{conIva}</p>;",
+            "}"
+          ],
+          "answer": 2,
+          "explanation": "Llamar a set mientras dibujas programa otro dibujo, que vuelve a llamar a set. Además es un dato derivado: `const conIva = base * 1.19`."
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Efectos y cuándo no necesitas uno",
+      "cards": [
+        "**useEffect** sincroniza tu componente con algo de **afuera** de React: una conexión, una suscripción, una API del navegador. Corre después de que la pantalla se actualizó.",
+        "Las **dependencias** son todos los valores reactivos que el efecto usa. Si cambian, React corre la **limpieza** del efecto anterior y vuelve a correrlo. En desarrollo, Strict Mode lo monta dos veces a propósito para que notes si te falta limpieza.",
+        "Muchas veces **no necesitas un efecto**: lo derivable se calcula al dibujar, y lo que responde a una acción va en el **manejador del evento**. Un efecto que solo copia un estado a otro es una señal de alerta.",
+        "Si vienes de Angular: useEffect cubre lo que hacías en ngOnInit con suscripciones y su ngOnDestroy, pero piénsalo como **sincronizar**, no como un momento del ciclo de vida."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Dónde va cada cosa?",
+          "categories": [
+            "En un useEffect",
+            "En un manejador de evento",
+            "Calculado al dibujar"
+          ],
+          "items": [
+            [
+              "Conectarse al chat de la sala que se está viendo",
+              0
+            ],
+            [
+              "Enviar el pedido cuando el usuario toca «pagar»",
+              1
+            ],
+            [
+              "Mostrar el total con descuento",
+              2
+            ],
+            [
+              "Escuchar el tamaño de la ventana",
+              0
+            ],
+            [
+              "Mostrar un aviso después de guardar",
+              1
+            ],
+            [
+              "Filtrar la lista por categoría",
+              2
+            ]
+          ],
+          "explanation": "Efecto si algo debe estar sincronizado mientras el componente se ve. Evento si pasa porque el usuario hizo algo. Cálculo si sale de datos que ya tienes."
+        },
+        {
+          "type": "bug",
+          "question": "Este efecto deja temporizadores vivos al salir de la pantalla. Toca la línea con el problema.",
+          "options": [
+            "useEffect(() => {",
+            "  const id = setInterval(actualizarHora, 1000);",
+            "  return () => clearInterval;",
+            "}, []);"
+          ],
+          "answer": 2,
+          "explanation": "La limpieza devuelve la función clearInterval sin llamarla, así que no cancela nada. Debe ser `return () => clearInterval(id);`."
+        },
+        {
+          "type": "mc",
+          "question": "En desarrollo ves que tu efecto se conecta, se desconecta y se vuelve a conectar al montar. ¿Qué significa?",
+          "options": [
+            "Es un bug de React 19 que aparece cuando el efecto no tiene dependencias",
+            "Strict Mode lo monta dos veces para comprobar que tu limpieza funciona",
+            "El componente se monta en dos lugares del árbol y cada uno abre su conexión",
+            "Las dependencias están mal escritas y el efecto se dispara por un cambio falso"
+          ],
+          "answer": 1,
+          "explanation": "Solo pasa en desarrollo. Si con eso tu app se rompe, al usuario le pasaría lo mismo al navegar; la solución es una limpieza correcta, no apagar Strict Mode."
+        },
+        {
+          "type": "bug",
+          "question": "Este buscador de recetas a veces muestra resultados de una búsqueda anterior. Toca la línea que lo permite.",
+          "options": [
+            "useEffect(() => {",
+            "  let vigente = true;",
+            "  buscar(texto).then(r => {",
+            "    setResultados(r);",
+            "  });",
+            "  return () => { vigente = false; };",
+            "}, [texto]);"
+          ],
+          "answer": 3,
+          "explanation": "La bandera existe pero no se revisa: una respuesta lenta de una búsqueda vieja pisa la nueva. Debe ser `if (vigente) setResultados(r);`."
+        },
+        {
+          "type": "multi",
+          "question": "Revisas efectos en una app de entregas. ¿Cuáles sobran? Elige todas las que apliquen.",
+          "options": [
+            "Un efecto que copia `props.pedido` a un estado local para mostrarlo",
+            "Un efecto que calcula `tiempoEstimado` a partir de la distancia",
+            "Un efecto que se suscribe a la ubicación del repartidor en tiempo real",
+            "Un efecto que envía la calificación cuando cambia un estado `enviar`",
+            "Un efecto que pone el título de la pestaña según el pedido"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Copiar props y calcular derivados se hace al dibujar. Enviar algo por una acción del usuario va en el manejador. La suscripción y el título del documento sí sincronizan con algo externo."
+        },
+        {
+          "type": "mc",
+          "question": "Tu efecto usa `filtros`, un objeto que el padre crea en cada render, y lo tiene en sus dependencias. El efecto corre en cada dibujo. ¿Cuál es la mejor salida?",
+          "options": [
+            "Quitar `filtros` de las dependencias y silenciar la regla del linter, porque solo se lee al montar",
+            "Depender de los primitivos que usa, como `filtros.categoria`, o crear el objeto dentro del efecto",
+            "Envolver la lógica del efecto en un setTimeout para que los renders seguidos se agrupen",
+            "Dejar la lista vacía y leer `filtros` desde un ref que se actualiza en cada render"
+          ],
+          "answer": 1,
+          "explanation": "Un objeto nuevo es otra referencia aunque tenga lo mismo. Depender de los primitivos hace que el efecto corra solo cuando cambia algo real. Mentir en las dependencias crea bugs de datos viejos."
+        },
+        {
+          "type": "order",
+          "question": "Un efecto se conecta a la sala de chat `sala`. El usuario pasa de la sala A a la B y luego cierra la pantalla. Ordena lo que corre.",
+          "options": [
+            "Efecto: conectar a A",
+            "Limpieza: desconectar de A",
+            "Efecto: conectar a B",
+            "Limpieza: desconectar de B"
+          ],
+          "explanation": "Cada cambio de dependencia limpia lo anterior antes de sincronizar de nuevo, y al desmontar corre la última limpieza."
+        },
+        {
+          "type": "mc",
+          "question": "En Angular usarías effect() para registrar en analítica cada cambio de un signal. En React quieres registrar cuando el usuario abre una ficha de producto. ¿Qué haces?",
+          "options": [
+            "Un useEffect con `[productoId]` que envía el evento de vista",
+            "Enviarlo directo en el cuerpo del componente, antes del return",
+            "Un useMemo con `[productoId]` que envía el evento al calcular",
+            "Guardarlo en un estado y enviarlo en el siguiente clic del usuario"
+          ],
+          "answer": 0,
+          "explanation": "Mostrar la ficha es la causa, no un clic puntual, así que un efecto que sincroniza con la analítica es razonable. En el cuerpo del componente rompería la pureza del render."
+        },
+        {
+          "type": "bug",
+          "question": "Cada vez que cambia `ciudad`, el clima no se actualiza. Toca la línea con el error.",
+          "options": [
+            "function Clima({ ciudad }) {",
+            "  const [datos, setDatos] = useState(null);",
+            "  useEffect(() => {",
+            "    obtenerClima(ciudad).then(setDatos);",
+            "  }, []);",
+            "  return <Tarjeta datos={datos} />;",
+            "}"
+          ],
+          "answer": 4,
+          "explanation": "El efecto usa `ciudad` pero no la declara: corre solo al montar. La lista debe ser `[ciudad]`; el linter de hooks lo avisa."
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "title": "Compartir estado: levantar, contexto y refs",
+      "cards": [
+        "Si dos componentes necesitan el mismo dato, **levanta el estado** al ancestro común y repártelo por props. Una sola fuente de verdad evita copias que se contradicen.",
+        "Cuando un dato atraviesa muchos niveles que no lo usan, el **contexto** lo pone a disposición de todo un subárbol. Se parece a un servicio inyectado en Angular, pero cada componente que lo lee se redibuja cuando cambia.",
+        "**useRef** guarda un valor que sobrevive entre dibujos sin provocarlos: un id de temporizador o un nodo del DOM para darle foco. En React 19 un componente de función recibe **ref** como una prop más.",
+        "Un **hook propio** (useAlgo) agrupa estado y efectos reutilizables. Comparte la lógica, no el estado: cada componente que lo llama tiene su propia copia."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "En una app de entregas, `<Mapa>` y `<ListaPedidos>` deben resaltar el mismo pedido seleccionado. ¿Dónde vive `pedidoSeleccionado`?",
+          "options": [
+            "En Mapa, que es quien origina la selección, y ListaPedidos lo consulta con un ref",
+            "En el padre que contiene a ambos, pasado por props con su función para cambiarlo",
+            "Duplicado en los dos, con un useEffect en cada uno que copia el valor del otro",
+            "En un contexto en la raíz de la app, para que cualquier componente pueda leerlo"
+          ],
+          "answer": 1,
+          "explanation": "El ancestro común más cercano es el dueño natural. El contexto global sería excesivo para dos hermanos."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué herramienta usas?",
+          "categories": [
+            "useState",
+            "useRef",
+            "Contexto"
+          ],
+          "items": [
+            [
+              "El tema claro u oscuro que leen decenas de componentes",
+              2
+            ],
+            [
+              "El nodo del input para darle foco al abrir el formulario",
+              1
+            ],
+            [
+              "Si el acordeón está abierto",
+              0
+            ],
+            [
+              "El id del temporizador del autoguardado",
+              1
+            ],
+            [
+              "El usuario con sesión iniciada en toda la app",
+              2
+            ]
+          ],
+          "explanation": "Estado si cambiarlo debe redibujar este componente. Ref si solo necesitas recordarlo. Contexto si muchos componentes lejanos lo leen."
+        },
+        {
+          "type": "multi",
+          "question": "Creas un hook `useCarrito()` con useState dentro y lo llamas en `<Encabezado>` y en `<Checkout>`. ¿Qué es cierto? Elige todas las que apliquen.",
+          "options": [
+            "Cada componente tiene su propio carrito independiente",
+            "Agregar en Checkout actualiza el contador del Encabezado",
+            "Para compartir el carrito, el estado debe vivir en un ancestro o en un contexto",
+            "Los hooks propios comparten la lógica, no el estado",
+            "Un hook propio solo funciona dentro de un componente de clase"
+          ],
+          "answers": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Cada llamada a un hook crea su propio estado. Para compartirlo, el estado va arriba y el hook puede leerlo del contexto."
+        },
+        {
+          "type": "bug",
+          "question": "El contexto del tema no llega a los componentes. Toca la línea con el error.",
+          "options": [
+            "const TemaContext = createContext('claro');",
+            "function App() {",
+            "  const [tema, setTema] = useState('oscuro');",
+            "  return (",
+            "    <Pagina />",
+            "  );",
+            "}"
+          ],
+          "answer": 4,
+          "explanation": "Nadie provee el valor, así que todos leen el default 'claro'. Hay que envolver: `<TemaContext value={tema}><Pagina /></TemaContext>`."
+        },
+        {
+          "type": "mc",
+          "question": "Un contexto expone `{ usuario, carrito, notificaciones }` y cada cambio de notificaciones redibuja toda la app. ¿Qué haces?",
+          "options": [
+            "Mover todo a variables globales del módulo para que no disparen renders",
+            "Separarlo en contextos más pequeños según qué cambia junto",
+            "Envolver cada consumidor en un useEffect que filtre los cambios que no usa",
+            "Leer el contexto con un ref para que el consumidor no se suscriba a cambios"
+          ],
+          "answer": 1,
+          "explanation": "Todo el que lee un contexto se redibuja cuando cambia su valor. Separar por frecuencia de cambio limita a quién afecta."
+        },
+        {
+          "type": "bug",
+          "question": "Al abrir el formulario de citas, el campo de fecha debería recibir el foco. Toca la línea con el error.",
+          "options": [
+            "function FormCita() {",
+            "  const fechaRef = useRef(null);",
+            "  useEffect(() => {",
+            "    fechaRef.current.focus();",
+            "  }, []);",
+            "  return <input type=\"date\" ref={fechaRef.current} />;",
+            "}"
+          ],
+          "answer": 5,
+          "explanation": "Se pasa `fechaRef.current`, que es null al dibujar. Hay que pasar el ref completo: `ref={fechaRef}`, para que React le asigne el nodo."
+        },
+        {
+          "type": "mc",
+          "question": "Un dato `idioma` pasa por cinco componentes que no lo usan hasta llegar a un botón. Antes de crear un contexto, ¿qué conviene revisar?",
+          "options": [
+            "Si puedes pasar el componente ya armado como children, para que los intermedios no reciban el dato",
+            "Si puedes guardarlo en localStorage y que el botón lo lea directo cada vez que se dibuja",
+            "Si conviene copiarlo en un estado local en cada nivel para que no se pierda en el camino",
+            "Nada: el contexto siempre es la primera opción cuando un dato baja más de dos niveles"
+          ],
+          "answer": 0,
+          "explanation": "La composición suele resolver el prop drilling sin contexto: el padre arma `<Boton idioma={idioma} />` y lo entrega como children."
+        },
+        {
+          "type": "order",
+          "question": "Vas a extraer la lógica de «guardar borrador cada 5 segundos» en un hook propio. Ordena los pasos.",
+          "options": [
+            "Identificar qué estado y efectos del componente son de esa lógica",
+            "Moverlos a una función que empiece con `use`",
+            "Decidir qué recibe como parámetros y qué devuelve",
+            "Reemplazar el código del componente por la llamada al hook",
+            "Reutilizarlo en el segundo formulario que lo necesita"
+          ],
+          "explanation": "Primero aislas la lógica, después defines su contrato y recién entonces la reutilizas. El prefijo use le dice a React y al linter que aplica las reglas de hooks."
+        },
+        {
+          "type": "bug",
+          "question": "Este componente rompe las reglas de los hooks. Toca la línea con el error.",
+          "options": [
+            "function Ficha({ paciente }) {",
+            "  if (!paciente) return <Vacio />;",
+            "  const [abierto, setAbierto] = useState(false);",
+            "  return <Detalle abierto={abierto} />;",
+            "}"
+          ],
+          "answer": 2,
+          "explanation": "Los hooks deben llamarse siempre, en el mismo orden. Con el return previo, a veces useState no se llama. Muévelo arriba del if."
+        }
+      ]
+    },
+    {
+      "id": "r5",
+      "title": "Server y Client Components",
+      "cards": [
+        "En Next.js con App Router los componentes son de **servidor** por defecto. Pueden ser async, leer la base de datos directo y no mandan su código al navegador.",
+        "Un archivo con **\"use client\"** marca la frontera: ese componente y lo que importa corren también en el navegador. Ahí van useState, efectos y eventos. Pon la frontera lo más abajo posible, en las hojas interactivas.",
+        "Lo que cruza del servidor al cliente viaja por la red, así que las props deben ser **serializables**: datos sí, funciones no. Para que el cliente ejecute algo en el servidor usas una **Server Function** con \"use server\".",
+        "Un Client Component puede recibir Server Components como **children**. Así un contenedor interactivo, como un acordeón, envuelve contenido que se sigue armando en el servidor."
+      ],
+      "challenges": [
+        {
+          "type": "match",
+          "question": "¿Dónde corre cada parte de la ficha de un producto?",
+          "categories": [
+            "Server Component",
+            "Client Component"
+          ],
+          "items": [
+            [
+              "Leer el producto de la base de datos",
+              0
+            ],
+            [
+              "El selector de talla con useState",
+              1
+            ],
+            [
+              "La descripción larga en texto",
+              0
+            ],
+            [
+              "El botón de favorito que cambia al tocarlo",
+              1
+            ],
+            [
+              "Las reseñas que no cambian sin recargar",
+              0
+            ]
+          ],
+          "explanation": "Lo que solo muestra datos se queda en el servidor. Lo que reacciona al usuario necesita el navegador."
+        },
+        {
+          "type": "bug",
+          "question": "Esta página de Next.js no compila. Toca la línea que lo causa.",
+          "options": [
+            "export default async function Pedidos() {",
+            "  const pedidos = await db.pedidos.listar();",
+            "  const [abierto, setAbierto] = useState(false);",
+            "  return <Lista pedidos={pedidos} />;",
+            "}"
+          ],
+          "answer": 2,
+          "explanation": "Es un Server Component: puede ser async y leer la base, pero no usar estado. El menú abierto va en un componente de cliente aparte."
+        },
+        {
+          "type": "mc",
+          "question": "Pones \"use client\" en `layout.tsx` porque el encabezado tiene un menú desplegable. ¿Qué consecuencia tiene?",
+          "options": [
+            "Ninguna, solo afecta al menú",
+            "Todo lo que ese archivo importa pasa a ser de cliente y se manda más JavaScript al navegador",
+            "El layout deja de renderizarse en el servidor y la página queda en blanco",
+            "Next.js ignora la directiva en layouts"
+          ],
+          "answer": 1,
+          "explanation": "La directiva marca una frontera para todo lo importado debajo. Mejor extraer `<MenuDesplegable>` como cliente y dejar el layout en el servidor."
+        },
+        {
+          "type": "multi",
+          "question": "¿Qué props puede pasarle un Server Component a un Client Component? Elige todas las que apliquen.",
+          "options": [
+            "Un objeto con el nombre y el precio",
+            "Una función `onComprar` definida en el servidor",
+            "Una Server Function marcada con \"use server\"",
+            "Un arreglo de ids",
+            "Una instancia de la conexión a la base de datos"
+          ],
+          "answers": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Solo cruza lo serializable. Las funciones normales y los objetos con recursos del servidor no pueden viajar; una Server Function sí, porque el cliente recibe una referencia para invocarla."
+        },
+        {
+          "type": "bug",
+          "question": "Este componente de cliente expone algo que no debería. Toca la línea con el problema.",
+          "options": [
+            "\"use client\";",
+            "import { useState } from 'react';",
+            "const CLAVE = process.env.NEXT_PUBLIC_CLAVE_PAGOS;",
+            "export function Pagar({ monto }) {",
+            "  const [cargando, setCargando] = useState(false);",
+            "  return <button disabled={cargando}>Pagar {monto}</button>;",
+            "}"
+          ],
+          "answer": 2,
+          "explanation": "Las variables con prefijo NEXT_PUBLIC_ se copian dentro del JavaScript del navegador. Un secreto se lee solo en código de servidor, como un Server Component o una Server Function, y sin ese prefijo."
+        },
+        {
+          "type": "order",
+          "question": "Un usuario abre la página de un menú de restaurante hecha con Server y Client Components. Ordena lo que pasa.",
+          "options": [
+            "El servidor ejecuta los Server Components y lee el menú",
+            "El servidor manda el resultado y el HTML inicial al navegador",
+            "El usuario ya ve el menú",
+            "El navegador termina de cargar el JavaScript de los Client Components",
+            "Los botones interactivos se hidratan y responden a clics"
+          ],
+          "explanation": "El contenido llega antes que el JavaScript. Por eso conviene que la parte interactiva sea chica: cuanto menos código de cliente, antes responde."
+        },
+        {
+          "type": "mc",
+          "question": "Un `<Acordeon>` de cliente debe envolver las preguntas frecuentes que se leen de la base. ¿Cómo lo armas?",
+          "options": [
+            "Importar Preguntas dentro del archivo de Acordeon y dibujarla allí, ya que Acordeon la contiene",
+            "Desde la página de servidor: `<Acordeon><Preguntas /></Acordeon>`, y Acordeon dibuja `children`",
+            "Convertir Preguntas en Client Component y que pida los datos con useEffect al abrirse",
+            "Pasar la consulta SQL como prop a Acordeon para que la ejecute cuando el usuario lo abre"
+          ],
+          "answer": 1,
+          "explanation": "Lo que llega como children ya se armó en el servidor; el acordeón solo controla si se muestra. Si Acordeon lo importara, Preguntas pasaría a ser de cliente."
+        },
+        {
+          "type": "mc",
+          "question": "En Angular harías la llamada HTTP en un servicio desde el navegador. En un Server Component de Next.js, ¿cómo cargas la lista de turnos de una clínica?",
+          "options": [
+            "Con useEffect y fetch al montar, guardando la respuesta en un useState",
+            "Haciendo el componente async y esperando los datos directo en él",
+            "Con un servicio inyectado por constructor, como un HttpClient de Angular",
+            "Con useState inicializado con la promesa del fetch y un loader mientras tanto"
+          ],
+          "answer": 1,
+          "explanation": "Corre en el servidor, así que puede esperar los datos antes de responder. Sin estado de carga en el cliente y sin exponer la fuente de datos."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué directiva usa cada archivo?",
+          "categories": [
+            "\"use client\"",
+            "\"use server\"",
+            "Ninguna (servidor por defecto)"
+          ],
+          "items": [
+            [
+              "Un formulario con validación mientras escribes",
+              0
+            ],
+            [
+              "La función que guarda la reserva en la base desde un formulario",
+              1
+            ],
+            [
+              "La página que lista reservas leyendo la base",
+              2
+            ],
+            [
+              "Un carrusel con flechas",
+              0
+            ],
+            [
+              "El pie de página con enlaces fijos",
+              2
+            ]
+          ],
+          "explanation": "\"use client\" marca componentes que corren en el navegador. \"use server\" marca funciones que el cliente puede invocar en el servidor. Sin nada, es Server Component."
+        }
+      ]
+    },
+    {
+      "id": "r6",
+      "title": "React en la práctica: datos, formularios y rendimiento",
+      "cards": [
+        "**Suspense** muestra un fallback solo en la parte que espera datos, mientras el resto de la página ya se ve. Con **use(promesa)** un componente lee el resultado de una promesa y se suspende hasta que llega.",
+        "En React 19 un form puede recibir una función en **action**. **useActionState** te da el resultado y si está pendiente, y **useOptimistic** muestra el cambio antes de que el servidor confirme.",
+        "Optimiza **después de medir**. Muchos renders son baratos; el problema suele ser estado demasiado arriba o un contexto que cambia seguido. memo, useMemo y useCallback ayudan en casos concretos, y el **React Compiler** puede aplicar esa memoización por ti.",
+        "Ante una pantalla lenta o con datos viejos, revisa en orden: dónde vive el estado, qué dispara cada render y qué efectos sobran. Casi siempre la causa está en el diseño, no en React."
+      ],
+      "challenges": [
+        {
+          "type": "mc",
+          "question": "Una página de un panel tiene ventas, inventario y reseñas, y las reseñas tardan 3 segundos. ¿Qué haces?",
+          "options": [
+            "Mostrar un spinner de página completa hasta que todo cargue",
+            "Envolver solo las reseñas en `<Suspense fallback={<Esqueleto />}>`",
+            "Pedir las reseñas con un setTimeout",
+            "Quitar las reseñas de la página"
+          ],
+          "answer": 1,
+          "explanation": "Así lo rápido se ve de inmediato y solo la parte lenta espera. Es el mismo espíritu que @defer en Angular."
+        },
+        {
+          "type": "bug",
+          "question": "Este formulario de reservas con useActionState no muestra el error. Toca la línea con el error.",
+          "options": [
+            "const [estado, accion, pendiente] = useActionState(reservar, null);",
+            "return (",
+            "  <form onSubmit={accion}>",
+            "    <input name=\"fecha\" type=\"date\" />",
+            "    <button disabled={pendiente}>Reservar</button>",
+            "    {estado?.error && <p>{estado.error}</p>}",
+            "  </form>",
+            ");"
+          ],
+          "answer": 2,
+          "explanation": "La acción va en la prop `action` del form, que React maneja con su estado pendiente y resultado. Con onSubmit recibe un evento, no un FormData, y el flujo no se integra."
+        },
+        {
+          "type": "mc",
+          "question": "Al dar «me gusta» a una receta, quieres que el corazón cambie al instante aunque el servidor tarde. ¿Qué usas?",
+          "options": [
+            "useOptimistic: muestras el valor esperado y React vuelve al real cuando termina la acción",
+            "Un useEffect que cambia el corazón cuando llega la respuesta y lo revierte si hubo error",
+            "Un setTimeout de un segundo que pinta el corazón mientras se espera al servidor",
+            "Un ref con el valor nuevo para cambiar el corazón sin esperar a que React redibuje"
+          ],
+          "answer": 0,
+          "explanation": "useOptimistic muestra un estado provisional mientras la acción está en curso. Si falla, la pantalla vuelve al valor confirmado."
+        },
+        {
+          "type": "multi",
+          "question": "Una lista de 2.000 productos se siente lenta al escribir en el buscador. ¿Qué tiene sentido revisar primero? Elige todas las que apliquen.",
+          "options": [
+            "Medir con el Profiler qué componentes se dibujan y cuánto tardan",
+            "Si el estado del buscador está tan arriba que redibuja toda la página",
+            "Envolver todos los componentes de la app en memo",
+            "Si conviene mostrar menos elementos a la vez, con paginación o virtualización",
+            "Mover el texto del buscador a un ref"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Primero se mide y se ajusta el diseño: dónde vive el estado y cuánto se dibuja. memo en todo agrega costo y no ataca la causa; un ref haría que la lista no se actualice."
+        },
+        {
+          "type": "bug",
+          "question": "`<FilaProducto>` está envuelta en memo, pero se vuelve a dibujar en cada tecla del buscador. Toca la línea que lo causa.",
+          "options": [
+            "function Catalogo({ productos }) {",
+            "  const [texto, setTexto] = useState('');",
+            "  return productos.map(p => (",
+            "    <FilaProducto key={p.id} producto={p} onAgregar={() => agregar(p.id)} />",
+            "  ));",
+            "}"
+          ],
+          "answer": 3,
+          "explanation": "Cada render crea una función nueva para onAgregar, así que memo ve props distintas. Hay que estabilizarla con useCallback o dejar que el React Compiler lo haga."
+        },
+        {
+          "type": "order",
+          "question": "Un usuario reporta que la pantalla de pedidos tarda en responder. Ordena cómo lo investigas.",
+          "options": [
+            "Reproducir el caso con datos parecidos a los reales",
+            "Medir con el Profiler qué se dibuja y cuánto tarda",
+            "Encontrar la causa: estado muy arriba, contexto muy amplio o cálculo pesado",
+            "Aplicar el cambio mínimo que la ataca",
+            "Medir de nuevo y comparar"
+          ],
+          "explanation": "Sin medir, optimizas a ciegas. Medir antes y después confirma que el cambio resolvió el problema y no solo movió el costo."
+        },
+        {
+          "type": "match",
+          "question": "¿Qué herramienta resuelve cada caso?",
+          "categories": [
+            "useActionState",
+            "useOptimistic",
+            "Suspense"
+          ],
+          "items": [
+            [
+              "Mostrar «Guardando…» y el error que devolvió el servidor al enviar un formulario",
+              0
+            ],
+            [
+              "Que el comentario aparezca al instante mientras se envía",
+              1
+            ],
+            [
+              "Mostrar un esqueleto mientras carga el historial del paciente",
+              2
+            ],
+            [
+              "Marcar una tarea como hecha antes de la confirmación",
+              1
+            ],
+            [
+              "Saber si la acción del formulario sigue pendiente",
+              0
+            ]
+          ],
+          "explanation": "useActionState maneja resultado y estado pendiente de una acción; useOptimistic, lo que se ve mientras tanto; Suspense, la espera de datos al dibujar."
+        },
+        {
+          "type": "mc",
+          "question": "Un `useMemo` envuelve `precio * cantidad`. ¿Qué opinas en una revisión?",
+          "options": [
+            "Está bien: memoizar siempre evita renders de más en los hijos del componente",
+            "Sobra: el cálculo es trivial y la memoización cuesta más que repetirlo",
+            "Debería ser un useEffect que guarde el total en un estado cuando cambie el precio",
+            "Debería ser un estado aparte que se actualice junto con precio y cantidad"
+          ],
+          "answer": 1,
+          "explanation": "useMemo tiene sentido para cálculos caros o para mantener la misma referencia de un objeto. Una multiplicación no lo necesita."
+        },
+        {
+          "type": "mc",
+          "question": "Una app de una tienda en línea guarda el carrito en un contexto en la raíz, y cada cambio redibuja también el catálogo entero. ¿Cuál es el arreglo más sano?",
+          "options": [
+            "Pasar el carrito a variables globales del módulo para que sus cambios no disparen renders",
+            "Que solo lean el carrito quienes lo usan, y separar las acciones del valor si hace falta",
+            "Envolver toda la app en memo para que el catálogo ignore los cambios del contexto",
+            "Guardar el carrito en un ref dentro del contexto y forzar renders solo donde se muestra"
+          ],
+          "answer": 1,
+          "explanation": "Se redibuja quien lee el contexto. Si el catálogo solo necesita «agregar», puede leer un contexto de acciones estables y no el carrito que cambia."
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "title": "Diseña la pantalla de reserva de turnos",
+    "prompt": "Una clínica quiere una pantalla en Next.js para reservar turnos: el paciente elige especialidad, ve los médicos disponibles, elige un horario y confirma. Arriba se ve un resumen de la reserva en curso. Explica (de 5 a 15 líneas) qué componentes armas, cuáles son de servidor y cuáles de cliente, qué estado existe y dónde vive, qué se calcula al dibujar, si necesitas algún efecto y cómo manejas la carga, el error y la confirmación.",
+    "placeholder": "Por ejemplo: la página es un Server Component que lee las especialidades y…",
+    "criteria": [
+      "Un árbol de componentes con responsabilidades claras, no un componente gigante",
+      "Servidor por defecto: los datos se leen en Server Components y \"use client\" solo en las piezas interactivas",
+      "Estado mínimo en el ancestro común que lo necesita (especialidad, médico, horario), con datos que bajan por props y avisos que suben con funciones",
+      "Lo derivable, como el resumen, se calcula al dibujar en vez de guardarse en otro estado",
+      "Efectos solo para sincronizar con algo externo, con dependencias y limpieza correctas; las acciones del usuario van en manejadores o en una acción del formulario",
+      "Estados de carga, error y confirmación pensados, por ejemplo con Suspense y useActionState"
+    ]
+  },
+  "explorable": [
+    {
+      "id": "react",
+      "title": "Taller de interfaces",
+      "bg": "#1c2333",
+      "card": "Arma una pantalla con piezas de React y mira cómo se redibuja sola.",
+      "view": {
+        "land": [
+          1000,
+          600
+        ],
+        "port": [
+          600,
+          860
+        ]
+      },
+      "center": {
+        "land": [
+          500,
+          290
+        ],
+        "port": [
+          300,
+          400
+        ]
+      },
+      "centerName": "Tu pantalla",
+      "words": {
+        "unit": "piezas",
+        "the": "Las",
+        "on": "encendidas",
+        "one": "la pieza",
+        "mode": "Modo depuración",
+        "faults": "fallas"
+      },
+      "intro": [
+        "Bienvenido al Taller de interfaces.",
+        "En el centro está tu pantalla. En React no la dibujas paso a paso: describes cómo debe verse según los datos, y React se encarga de actualizarla.",
+        "Hay siete piezas en el taller. Si vienes de Angular, te voy a decir a qué se parece cada una. Vamos a encenderlas una por una."
+      ],
+      "finale": [
+        "¡Encendiste las siete piezas del taller!",
+        "Ahora mira una pantalla funcionando, o ponte a prueba en el modo depuración."
+      ],
+      "simEnd": "Eso es React: la pantalla es una función de los datos. Cambias el estado y React vuelve a dibujar solo lo necesario.",
+      "diagIntro": [
+        "Ahora depuras la app de otro equipo. Te cuento qué falla y tú tocas la pieza donde está el problema.",
+        "Son cuatro casos. Mira bien el taller."
+      ],
+      "order": [
+        "componentes",
+        "jsx",
+        "props",
+        "estado",
+        "efectos",
+        "servidor",
+        "render"
+      ],
+      "pieces": {
+        "componentes": {
+          "name": "Componentes",
+          "kind": "frame",
+          "color": "#61dafb",
+          "lines": [
+            "Este marco son los componentes: en React, toda la pantalla está hecha de ellos.",
+            "Un componente es una función que devuelve lo que se debe ver. Un botón, una tarjeta o una página entera: todo es un componente, y unos se arman dentro de otros como un árbol.",
+            "Se parecen a los componentes de Angular, pero sin decoradores ni módulos: solo una función con nombre en mayúscula."
+          ],
+          "questions": [
+            {
+              "question": "¿Qué es un componente de React?",
+              "options": [
+                "Una función que devuelve lo que se debe ver",
+                "Un archivo de estilos",
+                "Una clase obligatoria con decoradores"
+              ],
+              "answer": 0,
+              "explanation": "Hoy se escriben como funciones. Reciben datos y devuelven la interfaz."
+            },
+            {
+              "question": "Escribes `function tarjeta() {...}` y lo usas como `<tarjeta />`, pero no aparece. ¿Por qué?",
+              "options": [
+                "Falta un decorador que lo declare como componente",
+                "Falta registrarlo en un módulo",
+                "El nombre debe empezar con mayúscula: `Tarjeta`"
+              ],
+              "answer": 2,
+              "explanation": "JSX trata las etiquetas en minúscula como HTML; solo las que empiezan con mayúscula son componentes."
+            },
+            {
+              "question": "Tu página tiene un encabezado, una lista y un pie. ¿Cómo la armas en React?",
+              "options": [
+                "Con componentes chicos anidados dentro de uno de página",
+                "Con un solo componente de página que dibuje las tres secciones",
+                "Con un archivo HTML por sección que React une al compilar"
+              ],
+              "answer": 0,
+              "explanation": "La pantalla es un árbol de componentes: piezas chicas que se arman unas dentro de otras."
+            },
+            {
+              "question": "Un componente `<Pedido>` ya tiene 400 líneas: muestra datos, valida el formulario y calcula envíos. ¿Qué señal te da para partirlo?",
+              "options": [
+                "Que usa JSX en vez de una plantilla aparte",
+                "Que tiene más de una razón para cambiar",
+                "Que recibe más props de las que dibuja"
+              ],
+              "answer": 1,
+              "explanation": "Si mezcla responsabilidades, cada cambio toca todo. Partirlo en piezas con una tarea cada una facilita probar y reutilizar."
+            },
+            {
+              "question": "Defines `function Fila()` dentro del cuerpo de `function Tabla()`. ¿Qué problema trae?",
+              "options": [
+                "Ninguno: así Fila puede leer las variables de Tabla sin recibirlas por props",
+                "React no deja usar hooks dentro de Fila porque está anidada en otro componente",
+                "En cada render es un componente nuevo, así que React desmonta las filas y pierden su estado"
+              ],
+              "answer": 2,
+              "explanation": "Para React, una función distinta es otro tipo de componente. Declara los componentes fuera de otros componentes."
+            },
+            {
+              "question": "En una tienda, el mismo `<Precio>` aparece en el catálogo, en el carrito y en el resumen. ¿Qué ganas con que sea un componente?",
+              "options": [
+                "Que el formato del precio se cambia en un solo lugar",
+                "Que se dibuja más rápido que el texto plano",
+                "Que no necesita props"
+              ],
+              "answer": 0,
+              "explanation": "Un componente es la unidad de reutilización: un cambio de formato o de moneda se hace una vez y se ve en todas partes."
+            }
+          ]
+        },
+        "jsx": {
+          "name": "JSX",
+          "kind": "node",
+          "color": "#ffb347",
+          "art": "tags",
+          "land": [
+            175,
+            170
+          ],
+          "port": [
+            140,
+            170
+          ],
+          "lines": [
+            "Estas etiquetas son JSX: la forma de escribir la interfaz dentro del código.",
+            "Parece HTML, pero es JavaScript. Entre llaves pones cualquier expresión: {nombre}, {total * 2} o una condición.",
+            "No hay @if ni @for como en las plantillas de Angular: usas JavaScript normal, como condicion && <Aviso/> o lista.map(...). Al listar, cada elemento necesita una key única y estable."
+          ],
+          "questions": [
+            {
+              "question": "Muestras una lista con lista.map(...). ¿Qué necesita cada elemento?",
+              "options": [
+                "Un id de HTML único para que React encuentre el nodo",
+                "Una key única y estable, como el id del dato",
+                "Nada más: React los identifica por su posición"
+              ],
+              "answer": 1,
+              "explanation": "La key le dice a React qué elemento es cuál entre un dibujo y el siguiente. El índice falla cuando la lista cambia de orden."
+            },
+            {
+              "question": "¿Cómo muestras `<Aviso />` solo cuando `hayError` es verdadero?",
+              "options": [
+                "`{hayError && <Aviso />}`",
+                "`@if (hayError) { <Aviso /> }`",
+                "`<Aviso *ngIf=\"hayError\" />`"
+              ],
+              "answer": 0,
+              "explanation": "En JSX las condiciones son JavaScript normal; `@if` y `*ngIf` son sintaxis de plantillas de Angular."
+            },
+            {
+              "question": "Usas el índice como key en una lista que el usuario puede reordenar. ¿Qué riesgo hay?",
+              "options": [
+                "Ninguno: el índice siempre es único dentro de la misma lista",
+                "React puede confundir qué elemento es cuál y mezclar su estado",
+                "Que React no deje reordenar y avise de una key duplicada"
+              ],
+              "answer": 1,
+              "explanation": "Al reordenar, el mismo índice apunta a otro dato, y React asocia estado y DOM al elemento equivocado."
+            },
+            {
+              "question": "Tienes tres estados posibles: cargando, error y datos. ¿Cuál es la forma más clara de dibujarlos?",
+              "options": [
+                "Ternarios anidados dentro del JSX, uno por estado",
+                "Retornos tempranos con if antes del JSX principal",
+                "Tres useEffect, uno por estado, que eligen qué mostrar"
+              ],
+              "answer": 1,
+              "explanation": "Los if con return temprano dejan cada caso explícito. Un ternario anidado en JSX se vuelve difícil de leer."
+            },
+            {
+              "question": "Necesitas devolver un título y un párrafo sin agregar un div extra al DOM. ¿Qué usas?",
+              "options": [
+                "Un arreglo sin keys",
+                "Un span invisible",
+                "Un Fragment: `<>...</>`"
+              ],
+              "answer": 2,
+              "explanation": "Un componente devuelve un solo elemento raíz; el Fragment agrupa sin dejar nodo en el DOM, como ng-container en Angular."
+            },
+            {
+              "question": "Muestras `{producto.nombre}` y el nombre viene con texto que parece HTML, como una etiqueta script. ¿Qué hace React?",
+              "options": [
+                "Lo escapa y lo muestra como texto",
+                "Lo inserta como HTML y el script se ejecuta",
+                "Lanza un error de contenido no seguro"
+              ],
+              "answer": 0,
+              "explanation": "JSX escapa las expresiones por defecto, lo que previene inyección. Solo dangerouslySetInnerHTML inserta HTML crudo, y por eso se llama así."
+            }
+          ]
+        },
+        "props": {
+          "name": "Props",
+          "kind": "node",
+          "color": "#c3a3ff",
+          "art": "envelope",
+          "land": [
+            825,
+            170
+          ],
+          "port": [
+            460,
+            170
+          ],
+          "lines": [
+            "Este sobre son las props: los datos que un componente padre le pasa a un hijo.",
+            "Bajan en una sola dirección, de padre a hijo, y el hijo no las modifica. Son como los inputs de Angular.",
+            "Si el hijo necesita avisar algo hacia arriba, el padre le pasa una función por props, por ejemplo onGuardar. Es el equivalente a un output."
+          ],
+          "questions": [
+            {
+              "question": "Un hijo necesita avisarle al padre que el usuario guardó. ¿Cómo?",
+              "options": [
+                "El hijo cambia la prop directamente y el padre ve el cambio",
+                "El padre le pasa una función como prop y el hijo la llama",
+                "El hijo emite un evento con un EventEmitter, como un output()"
+              ],
+              "answer": 1,
+              "explanation": "Los datos bajan por props; los avisos suben llamando funciones que el padre entregó."
+            },
+            {
+              "question": "Dentro de `<Tarjeta titulo=\"Hola\" />`, el hijo hace `props.titulo = \"Otro\"`. ¿Qué está mal?",
+              "options": [
+                "Nada, así se actualiza una prop y React redibuja la tarjeta",
+                "Que debería cambiarlo dentro de un useEffect para no romper el render",
+                "Las props son de solo lectura; el cambio debe venir del padre"
+              ],
+              "answer": 2,
+              "explanation": "Los datos bajan de padre a hijo y el hijo no los modifica; si deben cambiar, los cambia el padre."
+            },
+            {
+              "question": "El padre cambia el valor que le pasa a un hijo por props. ¿Qué pasa con el hijo?",
+              "options": [
+                "Se vuelve a dibujar con el valor nuevo",
+                "Conserva el valor viejo hasta recargar la página",
+                "Necesita un evento extra para enterarse"
+              ],
+              "answer": 0,
+              "explanation": "Cuando el padre se redibuja con datos nuevos, el hijo recibe las props nuevas y se dibuja con ellas."
+            },
+            {
+              "question": "Un componente `<Boton>` recibe `{ texto, ...resto }` y hace `<button {...resto}>`. ¿Para qué sirve?",
+              "options": [
+                "Para copiar en el botón el estado del padre y mantenerlo sincronizado",
+                "Para pasarle al botón nativo cualquier atributo extra, como disabled o type",
+                "Para que el botón pueda modificar sus props sin avisarle al padre"
+              ],
+              "answer": 1,
+              "explanation": "Reenviar el resto de las props deja que el componente acepte atributos nativos sin declararlos uno por uno."
+            },
+            {
+              "question": "Un hijo recibe `inicial` por props y hace `useState(inicial)`. El padre cambia `inicial`. ¿Qué muestra el hijo?",
+              "options": [
+                "El valor nuevo, porque useState se vuelve a inicializar con la prop",
+                "Un error, porque la prop y el estado ya no coinciden",
+                "El valor viejo: el valor inicial de useState solo se usa al montar"
+              ],
+              "answer": 2,
+              "explanation": "useState toma el inicial una vez. Si el hijo debe reflejar la prop, úsala directo; si debe reiniciarse, cambia su key."
+            },
+            {
+              "question": "Un formulario tiene un `<input>` cuyo valor maneja el padre con `value` y `onChange`. ¿Cómo se llama ese patrón?",
+              "options": [
+                "Componente controlado: el valor vive en el estado del padre",
+                "Componente no controlado: el input guarda su propio valor",
+                "Two-way binding, como [(ngModel)] en Angular"
+              ],
+              "answer": 0,
+              "explanation": "React no tiene two-way binding como [(ngModel)]: el valor baja por props y el cambio sube por la función. Así el padre siempre tiene la verdad."
+            }
+          ]
+        },
+        "estado": {
+          "name": "Estado",
+          "kind": "node",
+          "color": "#5ee08f",
+          "art": "counter",
+          "land": [
+            825,
+            425
+          ],
+          "port": [
+            460,
+            640
+          ],
+          "lines": [
+            "Este contador es el estado: los datos que el componente recuerda y que pueden cambiar.",
+            "Se crea con useState. Cuando lo cambias con su función set, React vuelve a dibujar el componente. Una variable normal no avisa a nadie.",
+            "Se parece a un signal de Angular. Y si un valor se puede calcular con lo que ya tienes, calcúlalo al dibujar: no lo guardes como otro estado."
+          ],
+          "questions": [
+            {
+              "question": "Tienes el estado precio y el estado cantidad. ¿Cómo manejas el total?",
+              "options": [
+                "Otro useState para el total y lo sincronizo",
+                "Lo calculo al dibujar: precio * cantidad",
+                "Lo guardo en una variable global"
+              ],
+              "answer": 1,
+              "explanation": "Lo derivable se calcula. Dos estados que deben coincidir tarde o temprano dejan de coincidir."
+            },
+            {
+              "question": "Guardas un contador en `let clics = 0` y lo sumas en cada clic. ¿Por qué no cambia la pantalla?",
+              "options": [
+                "Falta un useEffect que vigile la variable",
+                "Una variable normal no avisa a React; usa useState",
+                "Los clics no funcionan en componentes de función"
+              ],
+              "answer": 1,
+              "explanation": "Solo la función set de useState le dice a React que vuelva a dibujar; una variable local además se reinicia."
+            },
+            {
+              "question": "Tienes `const [nombre, setNombre] = useState('')`. ¿Cómo lo cambias para que React redibuje?",
+              "options": [
+                "`nombre = 'Ana'`",
+                "Llamar `useState('Ana')` otra vez",
+                "`setNombre('Ana')`"
+              ],
+              "answer": 2,
+              "explanation": "La función set guarda el nuevo valor y programa un nuevo dibujo; asignar directo no avisa a nadie."
+            },
+            {
+              "question": "Guardas en estado el producto seleccionado como objeto completo, y al editar la lista ese objeto queda viejo. ¿Qué es más seguro?",
+              "options": [
+                "Sincronizar el objeto con un useEffect cada vez que cambie la lista",
+                "Guardar solo el id seleccionado y buscar el producto al dibujar",
+                "Guardarlo en un ref para que no dependa del render de la lista"
+              ],
+              "answer": 1,
+              "explanation": "Guardar el id evita duplicar datos: el producto se deriva de la lista actual y nunca queda desactualizado."
+            },
+            {
+              "question": "El valor inicial de un estado sale de leer el localStorage, y esa lectura se repite en cada render. ¿Cómo lo evitas?",
+              "options": [
+                "Moverla a un useEffect sin lista de dependencias que llame al set",
+                "Declarar el valor con useRef en vez de useState para leerlo una vez",
+                "Pasar una función a useState: `useState(() => leerCarrito())`"
+              ],
+              "answer": 2,
+              "explanation": "Con una función inicializadora, React la llama solo al montar. Con `useState(leerCarrito())` la llamada corre en cada dibujo aunque se ignore."
+            },
+            {
+              "question": "Un estado `{ cargando, error, datos }` permite combinaciones imposibles, como cargando y error a la vez. ¿Qué mejora?",
+              "options": [
+                "Un solo estado `estado: 'cargando' | 'error' | 'listo'` con sus datos",
+                "Separarlo en tres useState independientes, uno por campo",
+                "Un useEffect que corrija las combinaciones imposibles"
+              ],
+              "answer": 0,
+              "explanation": "Modelar los estados válidos evita contradicciones. Con TypeScript, una unión discriminada hace que lo imposible ni compile."
+            }
+          ]
+        },
+        "efectos": {
+          "name": "Efectos",
+          "kind": "node",
+          "color": "#ff8c69",
+          "art": "antenna",
+          "land": [
+            175,
+            425
+          ],
+          "port": [
+            140,
+            640
+          ],
+          "lines": [
+            "Esta antena son los efectos: lo que conecta tu componente con el mundo de afuera.",
+            "useEffect corre después de dibujar. Sirve para suscribirse a algo, abrir un socket o sincronizar con algo que no es React.",
+            "La lista de dependencias dice cuándo volver a correrlo, y la función de limpieza deshace lo que hizo. Si solo calculas algo a partir de props o estado, no necesitas un efecto."
+          ],
+          "questions": [
+            {
+              "question": "Te suscribes a un evento en un useEffect. ¿Qué falta para que no se acumulen suscripciones?",
+              "options": [
+                "Nada: React cancela la suscripción al desmontar el componente",
+                "Devolver una función de limpieza que cancele la suscripción",
+                "Poner la suscripción en la lista de dependencias del efecto"
+              ],
+              "answer": 1,
+              "explanation": "Sin limpieza, cada vez que el efecto vuelve a correr deja una suscripción vieja viva."
+            },
+            {
+              "question": "Necesitas `nombreCompleto` a partir de las props `nombre` y `apellido`. ¿Dónde lo calculas?",
+              "options": [
+                "En un useEffect que lo guarda en estado",
+                "En un useEffect con lista de dependencias vacía",
+                "Directo al dibujar, sin efecto"
+              ],
+              "answer": 2,
+              "explanation": "Lo que sale de props o estado se calcula al dibujar; un efecto solo agrega un dibujo extra y estado duplicado."
+            },
+            {
+              "question": "Tu efecto usa `usuarioId`, pero su lista de dependencias es `[]`. ¿Qué pasa si `usuarioId` cambia?",
+              "options": [
+                "El efecto no vuelve a correr y se queda con el valor viejo",
+                "El efecto vuelve a correr, porque React detecta el valor usado",
+                "React lanza un error de dependencias y no dibuja el componente"
+              ],
+              "answer": 0,
+              "explanation": "Con `[]` el efecto corre solo al montar; para reaccionar al cambio, `usuarioId` debe estar en la lista."
+            },
+            {
+              "question": "Un efecto pide datos y se vuelve a llamar porque `opciones` es un objeto nuevo en cada render. ¿Dónde está el problema?",
+              "options": [
+                "En la limpieza: falta cancelar la petición anterior antes de la nueva",
+                "En la dependencia: cambia la referencia aunque el contenido sea igual",
+                "En que la función del efecto es async y React la vuelve a llamar"
+              ],
+              "answer": 1,
+              "explanation": "React compara dependencias por referencia. Depende de los valores primitivos o crea el objeto dentro del efecto."
+            },
+            {
+              "question": "Quieres usar async/await dentro de un useEffect. ¿Cómo lo escribes?",
+              "options": [
+                "`useEffect(async () => {...})`, igual que con cualquier callback",
+                "No se puede: hay que usar .then porque await bloquea el render",
+                "Definir una función async dentro del efecto y llamarla"
+              ],
+              "answer": 2,
+              "explanation": "El efecto debe devolver una limpieza o nada; una función async devuelve una promesa. Por eso la async va adentro."
+            },
+            {
+              "question": "Un efecto escucha `resize` de la ventana con `addEventListener`. ¿Qué devuelve su limpieza?",
+              "options": [
+                "`() => window.removeEventListener('resize', manejar)` con la misma función",
+                "Nada: el navegador quita el oyente cuando el componente se desmonta",
+                "`() => window.removeEventListener('resize', () => manejar())`"
+              ],
+              "answer": 0,
+              "explanation": "La limpieza deshace exactamente lo que hizo el efecto, con la misma referencia de función; si no, el oyente viejo sigue vivo."
+            }
+          ]
+        },
+        "servidor": {
+          "name": "Servidor o cliente",
+          "kind": "node",
+          "color": "#7ee0ff",
+          "art": "server",
+          "land": [
+            500,
+            525
+          ],
+          "port": [
+            300,
+            730
+          ],
+          "labelY": 72,
+          "lines": [
+            "Este servidor es la decisión de dónde corre cada componente, como en Next.js.",
+            "Los Server Components corren en el servidor: pueden leer datos directo y no mandan su código al navegador. Son buenos para mostrar.",
+            "Los que necesitan estado, efectos o clics llevan \"use client\" y corren en el navegador. La regla: servidor por defecto, cliente solo donde hay interacción."
+          ],
+          "questions": [
+            {
+              "question": "Una página muestra una lista de productos y tiene un botón «agregar al carrito». ¿Cómo la partes?",
+              "options": [
+                "Toda la página en el cliente, porque tiene un botón interactivo",
+                "La lista en el servidor y solo el botón como componente de cliente",
+                "Toda en el servidor, con el onClick del botón también en el servidor"
+              ],
+              "answer": 1,
+              "explanation": "Mandas menos código al navegador y la interacción vive solo donde hace falta."
+            },
+            {
+              "question": "En Next.js App Router, tu componente usa useState para abrir un menú. ¿Qué necesita?",
+              "options": [
+                "Nada, todo corre en el navegador por defecto",
+                "La directiva \"use client\" al inicio del archivo",
+                "Moverlo a una ruta de API"
+              ],
+              "answer": 1,
+              "explanation": "Por defecto los componentes son de servidor; el estado y los eventos exigen marcarlo como componente de cliente."
+            },
+            {
+              "question": "¿Por qué conviene que un componente que solo muestra datos sea de servidor?",
+              "options": [
+                "Porque así puede usar useEffect sin esperar a la hidratación",
+                "Porque así responde a los clics más rápido que uno de cliente",
+                "Porque lee datos directo y no manda su código al navegador"
+              ],
+              "answer": 2,
+              "explanation": "Corre en el servidor, accede a los datos sin una llamada extra y el navegador descarga menos JavaScript."
+            },
+            {
+              "question": "Un Server Component necesita la sesión del usuario y los datos de su cuenta. ¿Dónde los obtiene?",
+              "options": [
+                "Con un useEffect al montar que llame a la API de la cuenta",
+                "Directamente en el servidor, sin exponer la consulta al navegador",
+                "Desde el localStorage, donde el login dejó la sesión guardada"
+              ],
+              "answer": 1,
+              "explanation": "En el servidor puedes leer cookies y datos de forma segura; el navegador solo recibe el resultado."
+            },
+            {
+              "question": "Un componente de cliente importa una librería pesada de gráficos solo para mostrar un gráfico estático. ¿Qué mejora tiene más sentido?",
+              "options": [
+                "Agregar \"use client\" a más archivos para repartir el peso de la librería",
+                "Importar la librería dentro de un useEffect global para que cargue después",
+                "Generar el gráfico en el servidor o cargar la librería solo cuando se necesite"
+              ],
+              "answer": 2,
+              "explanation": "Lo que no es interactivo puede producirse en el servidor; así la librería no viaja al navegador."
+            },
+            {
+              "question": "Un formulario de contacto en una página de servidor debe guardar en la base sin crear una API aparte. ¿Qué usas?",
+              "options": [
+                "Una Server Function con \"use server\" pasada al action del form",
+                "Un useEffect que escriba en la base cuando cambie el formulario",
+                "Un Client Component que abra la conexión a la base al enviar"
+              ],
+              "answer": 0,
+              "explanation": "La Server Function corre en el servidor y el formulario la invoca; funciona incluso antes de que cargue el JavaScript."
+            }
+          ]
+        },
+        "render": {
+          "name": "UI = f(estado)",
+          "kind": "ring",
+          "color": "#4cc9b0",
+          "lines": [
+            "Este anillo es el ciclo de render: cambia el estado, React vuelve a llamar a tu componente y actualiza solo lo que cambió.",
+            "Por eso dibujar debe ser puro: mismos datos, misma pantalla. Nada de pedir datos ni cambiar cosas mientras dibujas.",
+            "Cuando una pantalla muestra algo viejo o se redibuja sin parar, casi siempre el problema está en este ciclo: un estado que no se actualizó por set, o un efecto que cambia el estado del que depende."
+          ],
+          "questions": [
+            {
+              "question": "Cambias un arreglo del estado con lista.push(x) y la pantalla no se actualiza. ¿Por qué?",
+              "options": [
+                "Falta llamar a setLista(lista) después del push para avisar del cambio",
+                "Mutaste el arreglo: hay que crear uno nuevo con setLista([...lista, x])",
+                "Falta un useEffect con `[lista]` que fuerce el nuevo dibujo"
+              ],
+              "answer": 1,
+              "explanation": "React compara si el estado es otro objeto. Si lo mutas, para React no cambió nada."
+            },
+            {
+              "question": "En el cuerpo de tu componente haces `fetch(...)` y al responder llamas `setDatos(...)`. ¿Qué pasa?",
+              "options": [
+                "Puede entrar en un ciclo de dibujos sin fin",
+                "Funciona bien, es la forma recomendada",
+                "React ignora el fetch mientras dibuja"
+              ],
+              "answer": 0,
+              "explanation": "Dibujar debe ser puro: cada set provoca otro dibujo, que vuelve a pedir datos, y así sin parar."
+            },
+            {
+              "question": "Un efecto con dependencias `[contador]` hace `setContador(contador + 1)`. ¿Qué ocurre?",
+              "options": [
+                "Corre una sola vez, porque React agrupa los set dentro de efectos",
+                "Se redibuja sin parar: el efecto cambia lo mismo que lo dispara",
+                "React lo detecta como ciclo y lo bloquea antes del segundo render"
+              ],
+              "answer": 1,
+              "explanation": "Cada cambio de contador vuelve a disparar el efecto, que vuelve a cambiar contador: un ciclo sin fin."
+            },
+            {
+              "question": "El padre se redibuja y un hijo caro también, aunque sus props no cambiaron. ¿Qué herramienta evita ese dibujo?",
+              "options": [
+                "useEffect, para dibujar el hijo solo cuando cambian sus props",
+                "memo, para saltar el render si las props son iguales",
+                "useRef, para guardar el último resultado del hijo y reutilizarlo"
+              ],
+              "answer": 1,
+              "explanation": "memo compara las props; si son iguales, reutiliza el resultado. Solo funciona si las props son estables entre renders."
+            },
+            {
+              "question": "En Angular con signals, solo se actualiza lo que lee el signal que cambió. En React, ¿qué se vuelve a ejecutar al cambiar un estado?",
+              "options": [
+                "Solo el nodo de texto que muestra el valor, igual que con signals",
+                "Toda la aplicación desde la raíz, y luego React compara el DOM",
+                "La función del componente dueño del estado y, por defecto, la de sus hijos"
+              ],
+              "answer": 2,
+              "explanation": "React vuelve a llamar al componente y sus descendientes, y luego compara para tocar el DOM mínimo. Por eso importa dónde vive el estado."
+            },
+            {
+              "question": "Un componente calcula la fecha con `new Date()` al dibujar y en el servidor da una hora y en el navegador otra. ¿Qué error verás?",
+              "options": [
+                "Un desajuste de hidratación: el HTML del servidor no coincide con el del cliente",
+                "Un ciclo infinito de renders mientras las dos horas intentan igualarse",
+                "Ninguno: el cliente reemplaza el HTML del servidor sin avisar"
+              ],
+              "answer": 0,
+              "explanation": "Dibujar debe dar el mismo resultado con los mismos datos. Los valores que cambian entre servidor y cliente se calculan después de montar o se pasan como dato."
+            }
+          ]
+        }
+      },
+      "sim": [
+        {
+          "piece": "componentes",
+          "text": "Se arma una pantalla de carrito con tres componentes: Carrito, Producto y Total."
+        },
+        {
+          "piece": "jsx",
+          "text": "Carrito dibuja la lista con productos.map, cada uno con su id como key."
+        },
+        {
+          "piece": "props",
+          "text": "Cada Producto recibe su nombre y precio por props, y una función onQuitar."
+        },
+        {
+          "piece": "estado",
+          "text": "Carrito guarda la lista en useState. El total se calcula al dibujar, no se guarda."
+        },
+        {
+          "piece": "efectos",
+          "text": "Un efecto guarda el carrito en el navegador cada vez que cambia."
+        },
+        {
+          "piece": "servidor",
+          "text": "La lista de productos se lee en el servidor; solo el carrito corre en el cliente."
+        },
+        {
+          "piece": "render",
+          "text": "Tocas «quitar»: cambia el estado, React redibuja y el total se actualiza solo."
+        }
+      ],
+      "faults": [
+        {
+          "text": "Toda la página es un solo archivo de 2.000 líneas que nadie se anima a tocar.",
+          "piece": "componentes"
+        },
+        {
+          "text": "Al reordenar la lista, los campos de texto muestran el valor de otra fila.",
+          "piece": "jsx"
+        },
+        {
+          "text": "Un hijo modifica directamente los datos que le pasó el padre y todo se desincroniza.",
+          "piece": "props"
+        },
+        {
+          "text": "El total guardado aparte a veces no coincide con los productos.",
+          "piece": "estado"
+        },
+        {
+          "text": "Cada vez que entras a la página se suma otra suscripción y la app se pone lenta.",
+          "piece": "efectos"
+        },
+        {
+          "text": "La página manda al navegador un montón de código solo para mostrar una lista fija.",
+          "piece": "servidor"
+        },
+        {
+          "text": "Agregan un elemento con push y la pantalla no cambia.",
+          "piece": "render"
+        },
+        {
+          "text": "El mismo botón está copiado y pegado en doce pantallas, cada una con un estilo un poco distinto.",
+          "piece": "componentes"
+        },
+        {
+          "text": "Al pasar de un chat a otro siguen llegando los mensajes del chat anterior.",
+          "piece": "efectos"
+        },
+        {
+          "text": "La clave secreta de pagos aparece en el JavaScript que descarga el navegador.",
+          "piece": "servidor"
+        }
+      ]
+    }
+  ]
 }
