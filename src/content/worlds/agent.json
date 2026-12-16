@@ -171,7 +171,9 @@
       "cards": [
         "La ventana de contexto es un **presupuesto**, no un depósito. Todo lo que entra compite por la atención del modelo: más contexto no es mejor contexto.",
         "Cada cosa tiene su lugar. **CLAUDE.md**: reglas estables del proyecto (stack, comandos, standards). **Memoria**: hechos sobre ti y tu forma de trabajar que duran entre sesiones. **El mensaje**: la tarea de hoy.",
-        "En sesiones largas el contexto se ensucia: mezcla tareas, arrastra intentos fallidos y olvida lo del principio. La salida es **compactar o empezar limpio** con un resumen, y darle **punteros** (rutas, tickets) en vez de pegarle todo."
+        "En sesiones largas el contexto se ensucia: mezcla tareas, arrastra intentos fallidos y olvida lo del principio. La salida es **compactar o empezar limpio** con un resumen, y darle **punteros** (rutas, tickets) en vez de pegarle todo.",
+        "**Pegar o apuntar**: lo corto y decisivo (el error exacto, los pasos para reproducir) va directo en el mensaje. Lo largo (archivos enormes, specs, historiales) va como ruta o enlace: el agente lo abre solo si le hace falta.",
+        "Un buen arranque va de la base a lo concreto: reglas estables al día, la tarea con su síntoma y objetivo, los punteros y qué cuenta como **terminado**; con eso arrancas limpio. Si cortas para seguir otro día, deja un **resumen** destilado del avance, lo pendiente y lo decidido, no la conversación entera."
       ],
       "challenges": [
         {
@@ -323,7 +325,9 @@
       "cards": [
         "El **harness** es todo lo que rodea al modelo: el loop que lo hace actuar, las tools que puede usar, los permisos, los hooks, el sandbox y la verificación. El modelo es el motor; el harness es el auto.",
         "Diferencia clave: lo que escribes en el prompt o en memoria es una **sugerencia** que el modelo puede olvidar. Un **hook** lo ejecuta el harness siempre, de forma determinista.",
-        "Regla práctica: si algo **tiene que pasar siempre** (formatear, bloquear un comando peligroso, correr un check), va en el harness. Si es criterio o estilo, va en el contexto."
+        "Regla práctica: si algo **tiene que pasar siempre** (formatear, bloquear un comando peligroso, correr un check), va en el harness. Si es criterio o estilo, va en el contexto.",
+        "El **loop** de un agente: lee el contexto y la tarea, decide una acción, llama una tool, observa lo que pasó y vuelve a decidir, hasta cumplir el objetivo.",
+        "Los hooks se enganchan a momentos. **PreToolUse** corre antes de la tool y puede bloquearla (si solo avisa, la acción pasa igual). **PostToolUse** corre después: sirve para formatear o revisar, pero ya no impide nada. Como corren en cada vuelta, un hook lento frena todo el loop y puede agotar los límites de tiempo."
       ],
       "challenges": [
         {
@@ -458,9 +462,10 @@
       "id": "a3",
       "title": "MCP: tools que un modelo entiende",
       "cards": [
-        "**MCP** es un protocolo para que un modelo use capacidades externas. Un servidor expone **tools** (acciones), **resources** (datos) y **prompts**, y el cliente se las ofrece al modelo.",
+        "**MCP** es un protocolo para que un modelo use capacidades externas. Un servidor expone **tools** (acciones), **resources** (datos para leer) y **prompts** (plantillas que suele elegir el usuario), y el cliente se las ofrece al modelo.",
         "Cada tool es un nombre, una **descripción** y un **schema** de entrada. La descripción es la documentación que lee el modelo para decidir si la usa: si es vaga, la usará mal.",
-        "Buenas tools: pocas y con nombres claros (list_invoices), respuestas compactas y paginadas, errores que dicen qué corregir, y **la autorización en el servidor**: nunca confíes en un id de cliente que venga como argumento."
+        "Buenas tools: pocas y con nombres claros (list_invoices), respuestas compactas y paginadas, sin campos que no ayudan a decidir, errores que dicen qué corregir, y **la autorización en el servidor**: el cliente sale de la credencial del usuario, nunca de un id que venga como argumento.",
+        "Diseña desde la tarea que el modelo tiene que resolver, no desde la API que ya tienes. Luego nombre y descripción, un schema mínimo y la autorización; al final pruébala con el modelo en casos reales: lo que malinterpreta te dice qué reescribir."
       ],
       "challenges": [
         {
@@ -595,7 +600,8 @@
         "Una **skill** es una carpeta con un SKILL.md: un **nombre**, una **descripción** y las instrucciones, más scripts o archivos de apoyo si hacen falta.",
         "Se carga **bajo demanda**: al principio el modelo solo ve el nombre y la descripción. Cuando la tarea encaja, lee el resto. Por eso no cuesta contexto hasta que se usa.",
         "La descripción decide cuándo se dispara: debe decir **qué hace y cuándo usarla** (y cuándo no). CLAUDE.md es para reglas que aplican siempre; una skill es para un **procedimiento** que aplica a veces.",
-        "Una skill puede traer **scripts** junto al SKILL.md. Para pasos mecánicos y repetibles, un script es más confiable que pedirle al modelo que los rehaga a mano cada vez."
+        "Una skill puede traer **scripts** junto al SKILL.md. Para pasos mecánicos y repetibles, un script es más confiable que pedirle al modelo que los rehaga a mano cada vez.",
+        "El cuerpo del SKILL.md entra entero al activarse: el material largo va en archivos aparte a los que apunta, y se lee solo si hace falta. Y si dos skills tienen descripciones parecidas, el modelo no sabe cuál elegir: diferéncialas o fusiónalas."
       ],
       "challenges": [
         {
@@ -723,9 +729,10 @@
       "title": "Construir un agente",
       "cards": [
         "Un agente es un modelo en un loop con tools. Lo difícil no es el loop: es definir **cuándo terminó bien**.",
-        "Fallas típicas: loops infinitos, argumentos inventados, y el **éxito silencioso**: dice «listo» sin haber verificado nada. Es como un proceso en segundo plano que «termina bien» sin haber hecho su trabajo.",
-        "Guardrails: **límites** (turnos, tiempo, costo), **tools mínimas** para la tarea, confirmación antes de acciones irreversibles y un **paso de verificación** del estado final.",
-        "Los **evals** son tareas de prueba con un resultado esperado que corres en cada cambio del agente. Sin evals no sabes si un ajuste al prompt o a las tools mejoró algo o rompió otra cosa."
+        "Fallas típicas: loops infinitos, argumentos inventados, y el **éxito silencioso**: dice «listo» sin haber verificado nada. Es como un proceso en segundo plano que «termina bien» sin haber hecho su trabajo. Los argumentos inventados aparecen cuando el dato no está a su alcance: se cortan dándole cómo consultarlo y validando en la tool lo que recibe.",
+        "Guardrails: **límites** (turnos, tiempo, costo), **tools mínimas** para la tarea, confirmación antes de acciones irreversibles y un **paso de verificación** del estado final. Además, un **registro** de cada acción y una primera prueba en un entorno de prueba antes del real.",
+        "Los **evals** son tareas de prueba con un resultado esperado que corres en cada cambio del agente. Sin evals no sabes si un ajuste al prompt o a las tools mejoró algo o rompió otra cosa.",
+        "Empieza chico: tarea y criterio de éxito, tools mínimas, loop con límites, y mídelo con evals. Amplía tools o alcance solo cuando los evals lo justifiquen."
       ],
       "challenges": [
         {
@@ -863,9 +870,11 @@
       "id": "a6",
       "title": "Orquestación",
       "cards": [
-        "No todo necesita varios agentes. Patrones comunes: **un agente**; **subagentes en paralelo** (abanico, cada uno devuelve una conclusión); **pipeline** (analizar → planear → implementar → revisar).",
-        "Cada subagente empieza sin tu contexto: solo sabe lo que pones en el **brief**. Un buen brief dice el objetivo, lo ya descartado, los archivos y qué es «terminado».",
-        "El reporte de un subagente es un **reporte, no una prueba**: llega con la misma seguridad cuando acierta que cuando se equivoca. Revisa el diff o el resultado antes de darlo por hecho."
+        "No todo necesita varios agentes. Patrones comunes: **un agente**; **subagentes en paralelo** (abanico, cada uno devuelve una conclusión); **pipeline** (analizar → planear → implementar → revisar → verificar antes de integrar), cuando cada etapa depende de la anterior.",
+        "Cada subagente empieza sin tu contexto: solo sabe lo que pones en el **brief**. Un buen brief dice el objetivo, lo ya descartado, los archivos y qué es «terminado». No le pases tu hipótesis como un hecho: tiende a confirmarla. Plantéala como algo a comprobar o refutar.",
+        "El reporte de un subagente es un **reporte, no una prueba**: llega con la misma seguridad cuando acierta que cuando se equivoca. Revisa el diff o el resultado antes de darlo por hecho.",
+        "Delegar cuesta: escribir el brief y leer un resumen. Vale con trabajos independientes en paralelo, con mucha lectura de la que solo quieres la conclusión, o cuando necesitas una mirada no anclada en la tuya. Lo chico y conocido, hazlo tú.",
+        "En paralelo, cada subagente necesita un alcance propio que no se pise con los otros (nunca los mismos archivos), y el gasto se multiplica: que valga lo que ahorra."
       ],
       "challenges": [
         {
@@ -1102,8 +1111,10 @@
           ],
           "lines": [
             "Esto es el contexto: lo que el modelo lee antes de actuar.",
-            "Tiene capas: las reglas del proyecto (un archivo como CLAUDE.md o AGENTS.md), la memoria de sesiones anteriores y la tarea de hoy.",
-            "El motor solo sabe lo que entra por aquí. Si al contexto le falta algo o está sucio, hasta el mejor modelo se equivoca."
+            "Tiene capas: las normas fijas del repo (un archivo como CLAUDE.md o AGENTS.md), lo que el agente recuerda de otras veces que trabajó contigo y el pedido de ahora.",
+            "El motor solo sabe lo que entra por aquí. Si al contexto le falta algo o está sucio, hasta el mejor modelo se equivoca.",
+            "Más no es mejor: lo que sobra compite con lo importante por la atención del modelo. Un documento largo se le pasa como ruta, y el agente lo abre con una tool solo si le hace falta.",
+            "El archivo de reglas guarda lo estable que sirve en cualquier tarea: cómo correr los tests, las convenciones del repo. Lo que es solo de hoy va en el mensaje."
           ],
           "questions": [
             {
@@ -1174,8 +1185,9 @@
           "color": "#4cc9b0",
           "lines": [
             "Este anillo es el loop. Es lo que convierte una respuesta en un agente.",
-            "En cada vuelta el modelo decide una acción, el harness la ejecuta y le devuelve el resultado. Y vuelta otra vez.",
-            "Termina cuando el modelo dice que acabó, o cuando el harness le corta: un límite de vueltas, de tiempo o de costo."
+            "En cada vuelta el modelo decide una acción, el harness la ejecuta y le devuelve el resultado, que se suma a lo que ya leyó. Y vuelta otra vez.",
+            "Lo normal es que el propio modelo lo cierre al dar la tarea por hecha. El harness solo lo corta antes si pasa un límite de vueltas, de tiempo o de costo.",
+            "Sin loop, el modelo responde una vez y ya. Con loop, encadena acciones y corrige el rumbo con lo que ve; pero también puede atascarse repitiendo lo mismo."
           ],
           "questions": [
             {
@@ -1256,7 +1268,9 @@
           "lines": [
             "Esta es la caja de tools: las manos del agente. Leer archivos, correr comandos, llamar una API, consultar una base de datos.",
             "Ojo: el modelo no ejecuta nada. Escribe «quiero usar tal tool con estos argumentos», y quien la ejecuta es el harness.",
-            "Cada tool tiene un nombre y una descripción. Con eso el modelo decide cuál usar: si la descripción es vaga, elige mal."
+            "Cada tool tiene un nombre y una descripción. Con eso el modelo decide cuál usar: si la descripción es vaga, elige mal.",
+            "El agente solo actúa con las tools que le das. Si no tiene una para algo y dice que lo hizo, no lo hizo. Y mejor pocas tools bien distintas que veinte parecidas.",
+            "Todo lo que devuelve una tool entra al contexto. Miles de filas lo ahogan; un «error» a secas no le dice qué corregir. Respuestas cortas, por páginas, y errores que expliquen qué falló."
           ],
           "questions": [
             {
@@ -1337,7 +1351,9 @@
           "lines": [
             "Esta barrera son los permisos: deciden qué acciones pasan solas y cuáles frenan para pedirte aprobación.",
             "Leer un archivo puede pasar directo. Borrar archivos, hacer push o enviar un correo deberían frenar y preguntarte.",
-            "Es tu red de seguridad: el modelo puede equivocarse, o un texto malicioso puede engañarlo. La barrera no se deja engañar."
+            "Es tu red de seguridad: el modelo puede equivocarse, o un texto malicioso puede engañarlo. La barrera no se deja engañar.",
+            "La regla sigue el riesgo: lo que solo lee y se puede deshacer pasa; lo irreversible o lo que sale hacia otros frena. Si todo frena, terminas aprobando sin leer.",
+            "Cada aprobación vale para esa acción, salvo que tú escribas una regla que deje pasar más. Y no la confundas con un hook: la barrera decide si algo pasa; el hook es código que corre en su momento."
           ],
           "questions": [
             {
@@ -1418,7 +1434,9 @@
           "lines": [
             "Esta grúa es un hook: código que el harness ejecuta solo, en un momento fijo. Antes de una tool, después de una tool o al terminar.",
             "La diferencia clave: si escribes «acuérdate de formatear» en la memoria, es una sugerencia que el modelo puede olvidar. Un hook se ejecuta siempre.",
-            "Úsalos para lo que no puede fallar: formatear después de editar, bloquear un comando peligroso, correr un chequeo."
+            "Úsalos para lo que no puede fallar: formatear después de editar, bloquear un comando peligroso, correr un chequeo.",
+            "Un hook antes de una tool puede frenarla y decirle al modelo por qué, para que busque otro camino. Si solo avisa y deja pasar, no protege nada.",
+            "Como corre cada vez, su costo se paga en cada vuelta: que sea rápido. Y es código fijo: sirve para reglas, no para decisiones de criterio, que se guían desde el contexto."
           ],
           "questions": [
             {
@@ -1490,7 +1508,8 @@
           "lines": [
             "Este cerco que rodea todo es el sandbox: el espacio donde el agente puede actuar.",
             "Limita qué archivos ve, a qué red llega y qué puede romper. Si algo sale mal, el daño queda adentro.",
-            "Permisos y sandbox se complementan: los permisos preguntan antes; el sandbox limita aunque nadie haya preguntado."
+            "Permisos y sandbox se complementan: los permisos preguntan antes; el sandbox limita aunque nadie haya preguntado.",
+            "Cortar la red evita que un script engañado o malicioso mande tus datos afuera. Y como el cerco contiene el daño, el agente puede trabajar adentro sin pedirte permiso a cada paso."
           ],
           "questions": [
             {
@@ -1572,7 +1591,8 @@
           "lines": [
             "Por último, el medidor: la verificación. Revisa que el trabajo de verdad se hizo.",
             "Un agente puede decir «listo» sin haber probado nada. Es el éxito silencioso: todo parece bien y nada funciona.",
-            "El harness lo evita pidiendo evidencia: correr los tests, revisar el resultado, comparar el estado final con el objetivo."
+            "El harness lo evita pidiendo evidencia: correr los tests, revisar el resultado, comparar el estado final con el objetivo.",
+            "La evidencia tiene que tocar el cambio: un test que pasa igual con o sin el arreglo no prueba nada; el bueno se pone rojo si quitas el arreglo. Y la tarea la cierra ese chequeo, no la palabra del modelo."
           ],
           "questions": [
             {

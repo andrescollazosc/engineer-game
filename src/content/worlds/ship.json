@@ -162,9 +162,11 @@
       "title": "PRs pequeños y poco trabajo en curso",
       "cards": [
         "Un cambio en tu rama no le sirve a nadie. El primer paso para entregar es convertirlo en un **PR pequeño**: una idea, pocas líneas y fácil de revisar.",
-        "Un PR chico se revisa en minutos, falla de formas fáciles de entender y se revierte sin arrastrar nada más. Un PR gigante esconde errores y choca con el trabajo de otros.",
+        "Un PR chico se revisa en minutos, falla de formas fáciles de entender y se revierte sin arrastrar nada más. Un PR gigante esconde errores, se queda días sin que nadie quiera revisarlo y choca con el trabajo de otros.",
         "Para features grandes usa **pasos integrables**: cada PR deja main funcionando, aunque el usuario todavía no vea nada. Lo incompleto queda apagado.",
-        "Limita tu **trabajo en curso**. Cinco cosas al 80 % valen menos que una terminada: antes de empezar algo nuevo, mueve lo que ya tienes abierto."
+        "Limita tu **trabajo en curso**. Cinco cosas al 80 % valen menos que una terminada: antes de empezar algo nuevo, cierra lo que está casi listo, y si algo tiene que esperar, paúsalo a propósito y dilo.",
+        "**Integra a main seguido**, al menos una vez al día. Una rama que vive semanas se aleja de main, y al juntarlas aparecen choques grandes y difíciles de revisar.",
+        "Para cambiar algo que ya existe: agrega lo nuevo apagado, enciéndelo primero para el equipo y después para todos, y **borra lo viejo y el flag al final**. Borrar antes te deja sin vuelta atrás."
       ],
       "challenges": [
         {
@@ -294,9 +296,11 @@
       "title": "Review rápido y útil",
       "cards": [
         "El review es la segunda mirada antes de que el cambio entre. Su meta es encontrar **errores, riesgos y huecos en las pruebas**, y compartir conocimiento del sistema.",
-        "Conseguir review rápido es tu trabajo: PR chico, una **descripción** con qué cambia, por qué, qué mirar y cómo probarlo, y una persona concreta a quien pedírselo.",
+        "Conseguir review rápido es tu trabajo: PR chico, una **descripción** con qué cambia, por qué, qué mirar, cómo probarlo y, si es riesgoso, cómo volver atrás. Y una persona concreta a quien pedírselo.",
         "Al revisar, separa lo que **bloquea** de lo que es sugerencia. Deja el estilo al formateador y al linter, y responde pronto: un PR esperando es valor detenido.",
-        "Como autor, responde cada comentario. Si no estás de acuerdo, explica por qué; si es largo, propón hablarlo diez minutos."
+        "Como autor, responde cada comentario. Si no estás de acuerdo, explica por qué; si es largo, propón hablarlo diez minutos.",
+        "Basta **una o dos personas con contexto**. Exigir que todo el equipo apruebe suma espera sin sumar mucho valor.",
+        "Si un PR quedó grande y ya no se puede partir, **bájale el costo** al reviewer: explícaselo en una llamada corta y dile por dónde empezar a leer, por ejemplo paso a paso."
       ],
       "challenges": [
         {
@@ -426,10 +430,11 @@
       "id": "p3",
       "title": "Pruebas automáticas en la CI",
       "cards": [
-        "La **integración continua** corre verificaciones en cada cambio: compilar, tests, linter, búsqueda de secretos. Si algo falla, el cambio no avanza.",
-        "Un buen pipeline es **rápido y confiable**. Si tarda una hora, la gente junta cambios; si falla al azar, la gente reintenta hasta que pase y deja de creerle.",
-        "Ordena las verificaciones de **más barata a más cara**: primero lo que falla rápido, después los tests lentos. Así te enteras antes.",
-        "Las pruebas que importan son las que fallarían si rompes algo. Un test que pasa con el código roto no protege nada."
+        "La **integración continua** corre verificaciones en cada cambio: compilar, tests, linter, búsqueda de secretos. El compilador y el linter atrapan errores de estructura; los tests, de comportamiento; el escáner, claves pegadas en el código. Si algo falla, el cambio no avanza.",
+        "Un buen pipeline es **rápido y confiable**. Si tarda una hora, la gente junta cambios; si falla al azar, la gente reintenta hasta que pase y deja de creerle. Una prueba inestable va a **cuarentena** con un ticket y un dueño hasta arreglar la causa.",
+        "Ordena las verificaciones de **más barata a más cara**: el formato y el lint se revisan en segundos; las pruebas en navegador tardan minutos. Primero lo que falla rápido, después lo lento.",
+        "Las pruebas que importan son las que fallarían si rompes algo. Un test que pasa con el código roto no protege nada: tiene que poder ponerse rojo sin el arreglo.",
+        "Un **fix urgente** también pasa por la CI. Se escribe bajo presión, así que es de los que más fallan. Si la CI es lenta para una urgencia, eso es lo que hay que mejorar después."
       ],
       "challenges": [
         {
@@ -563,7 +568,9 @@
         "Un **feature flag** es un interruptor en tiempo de ejecución que decide quién ve un comportamiento. Permite que el código llegue a producción **apagado**.",
         "Así **desplegar** (poner código en producción) y **lanzar** (encenderlo para usuarios) se vuelven dos decisiones separadas. Lanzar o apagar toma segundos, sin despliegue nuevo.",
         "Hay flags **temporales** de lanzamiento, que se borran al llegar al 100 %, y flags **permanentes** de operación o de permisos. Confundirlos deja deuda.",
-        "Un flag debe tener un valor por defecto **seguro**, apagado, por si el servicio de flags no responde. Y cada flag temporal nace con su ticket de borrado."
+        "Un flag debe tener un valor por defecto **seguro**, apagado, por si el servicio de flags no responde. Y cada flag temporal nace con su ticket de borrado.",
+        "Un flag de lanzamiento se enciende por escalones: **primero el equipo interno**, después grupos cada vez más grandes hasta el 100 %, y al final se borra. Si algo falla, lo apagas, arreglas con calma y vuelves a empezar por un grupo chico.",
+        "Un flag apaga **código**, no deshace **datos**: lo que ya se migró o se borró sigue así. Y un flag viejo cuesta: caminos que nadie prueba, combinaciones difíciles de razonar y un interruptor que alguien puede apagar por error. Leerlo, en cambio, es barato."
       ],
       "challenges": [
         {
@@ -693,10 +700,11 @@
       "id": "p5",
       "title": "Canarios, monitoreo y rollback",
       "cards": [
-        "Un **lanzamiento gradual** expone el cambio a un grupo chico primero: el equipo, un 1 %, un 5 %. Si algo falla, falla para pocos.",
-        "Antes de lanzar, define qué mirar y qué es malo: **errores, latencia y la métrica de negocio**, con umbrales. Compara el grupo canario contra el resto, no contra tu intuición.",
-        "Ten escrito el **plan de vuelta**: apagar el flag, revertir el despliegue o volver a la versión anterior. Mitigar primero, investigar después.",
-        "Cuidado con los cambios de **datos**: deben convivir con la versión anterior, para que volver atrás no rompa nada. Primero se agrega, después se migra, al final se borra."
+        "Un **lanzamiento gradual** expone el cambio a un grupo chico primero: el equipo, un 1 %, un 5 %. Subes por escalones y miras en cada uno. Si algo falla, falla para pocos.",
+        "Antes de lanzar, define qué mirar y qué es malo: errores y latencia dicen si el sistema está **sano**; la métrica de negocio, si tuvo el **impacto** buscado. Fija umbrales y compara el grupo canario contra el resto, que vive el mismo tráfico y los mismos problemas externos de ese momento.",
+        "Ten escrito el **plan de vuelta**: qué palanca apaga el cambio o regresa a lo que funcionaba, en un solo paso. Ante un incidente, primero frena el daño y mantén informado al equipo; buscar la causa y escribir el análisis viene después.",
+        "Cuidado con los cambios de **datos**: deben convivir con la versión anterior, para que volver atrás no rompa nada. Primero se agrega, después se migra, al final se borra.",
+        "Las **alertas** deben saltar por tasas y umbrales que afectan al usuario, no por cada error suelto. Una alerta que suena todo el día entrena al equipo a no mirarla."
       ],
       "challenges": [
         {
@@ -825,10 +833,12 @@
       "id": "p6",
       "title": "Done es cuando el usuario lo tiene",
       "cards": [
-        "**Terminado** no es aprobado ni mergeado. Es cuando el usuario tiene el cambio, verificaste en producción que funciona y mediste si movió lo que buscabas.",
+        "**Terminado** no es aprobado ni mergeado. Después del merge el cambio se despliega, se enciende para los usuarios, se verifica en producción y se mide si movió lo que buscabas. Si no movió nada, también es una respuesta: toca ajustarlo o quitarlo.",
         "Las **métricas DORA** miden la entrega de un equipo: **frecuencia de despliegue**, **tiempo de entrega** de un cambio, **tasa de fallas por cambio** y **tiempo de recuperación**. Las dos primeras son velocidad; las dos últimas, estabilidad.",
         "Se leen juntas: los mejores equipos son rápidos **y** estables, porque cambios chicos, pruebas automáticas y lanzamientos graduales mejoran las cuatro.",
-        "Mide para mejorar el sistema, no para comparar personas. Si una métrica se vuelve meta individual, la gente la optimiza y deja de decir la verdad."
+        "Mide para mejorar el sistema, no para comparar personas. Si una métrica se vuelve meta individual, la gente la optimiza y deja de decir la verdad.",
+        "En el **tiempo de entrega**, escribir el código suele ser la parte chica. Lo que más pesa es el tiempo que el cambio pasa quieto, esperando a una persona o a un turno. Ahí está el mayor margen.",
+        "El **tiempo de recuperación** baja detectando pronto y volviendo atrás fácil: alertas útiles, flags para apagar y rollback en un paso. Frenar los despliegues no lo baja."
       ],
       "challenges": [
         {
@@ -1042,8 +1052,10 @@
           ],
           "lines": [
             "Esta caja es el pull request: el paquete con tu cambio.",
-            "Mientras más chico, mejor. Un PR de 50 líneas se revisa en minutos; uno de 2.000 se revisa por encima o se queda días esperando.",
-            "Si el cambio es grande, pártelo en pasos que se puedan integrar uno a uno, aunque el usuario todavía no vea nada. Integrar seguido a la rama principal evita los choques gigantes al final."
+            "Mientras más chico, mejor. Un PR corto se entiende y se revisa a fondo; uno enorme cansa al reviewer, que lo aprueba sin leerlo bien o lo deja para después.",
+            "Si el cambio es grande, pártelo en pasos que se puedan integrar uno a uno, aunque el usuario todavía no vea nada. Integrar seguido a la rama principal evita los choques gigantes al final.",
+            "Un buen PR lleva una sola idea. Si mezclas dos cosas, el reviewer pierde foco y, si hay que revertir una, te llevas la otra de arrastre.",
+            "Para reemplazar algo, agrega lo nuevo al lado y apagado, enciéndelo de a poco y borra lo viejo al final. Así siempre tienes vuelta atrás."
           ],
           "questions": [
             {
@@ -1123,8 +1135,10 @@
           ],
           "lines": [
             "Esta lupa es el review: otra persona lee tu cambio antes de que entre.",
-            "Un PR que espera es trabajo que no llega a nadie. Pide review temprano, di qué mirar y cómo probarlo, y responde rápido a cada comentario.",
-            "Al revisar, busca lo que importa: errores, riesgos, lo que falta probar. El estilo se lo dejas a las herramientas."
+            "Un PR que espera es trabajo que no llega a nadie. Pide review temprano a una persona concreta, di qué mirar y cómo probarlo, y responde rápido a cada comentario.",
+            "Al revisar, busca lo que importa: errores, riesgos, lo que falta probar. El estilo se lo dejas a las herramientas.",
+            "Como autor, resuelve cada comentario de verdad. Si es vago, pregunta qué riesgo ve; si no estás de acuerdo, explica por qué. Marcarlo resuelto sin cambiar nada rompe la confianza.",
+            "En equipo, revisar va antes que empezar algo nuevo: fija momentos del día para los PRs pendientes. Y desconfía de un sí en dos minutos a un cambio enorme: nadie lee tanto con cuidado tan rápido."
           ],
           "questions": [
             {
@@ -1204,8 +1218,11 @@
           ],
           "lines": [
             "Esta cinta es la integración continua: cada cambio pasa por pruebas que corren solas.",
-            "Compilar, correr los tests, revisar el estilo, buscar secretos. Si algo falla, el cambio no avanza, y te enteras en minutos, no en producción.",
-            "Una prueba que falla a veces y nadie arregla enseña a ignorar el rojo. Arréglala o quítala: una alarma que nadie cree no protege nada."
+            "Compilar, correr los tests, revisar el estilo, buscar secretos. Cualquier paso en rojo bloquea el cambio ahí mismo, y el aviso te llega rápido, mucho antes de producción.",
+            "Una prueba que falla a veces y nadie arregla enseña a ignorar el rojo. Arréglala o quítala: una alarma que nadie cree no protege nada.",
+            "Pon primero lo barato: formato, compilación, tests unitarios. Lo lento, como las pruebas en navegador, va al final. Así el aviso llega en un minuto y no en cuarenta.",
+            "Un test sirve si fallaría con el código roto. Si reemplaza con un falso justo la parte que importa, o no comprueba el resultado, pasa siempre en verde y no te cuida.",
+            "Si main queda en rojo, volver a verde es lo primero para todo el equipo: se arregla o se revierte lo que lo rompió, y nadie integra encima mientras tanto."
           ],
           "questions": [
             {
@@ -1277,7 +1294,10 @@
           "lines": [
             "Este cerco es el feature flag: un interruptor que decide quién ve tu cambio.",
             "Separa desplegar de lanzar. El código llega a producción apagado, y lo enciendes cuando quieres y para quien quieres.",
-            "Si algo sale mal, lo apagas en segundos, sin esperar un despliegue nuevo. Cuando ya está encendido para todos, borra el flag: cada flag viejo es deuda."
+            "Si algo sale mal, lo apagas en segundos, sin esperar un despliegue nuevo. Cuando ya está encendido para todos, borra el flag: cada flag viejo es deuda.",
+            "Si el servicio de flags no responde, manda el valor por defecto, y debe ser apagado. Usa el mismo defecto en cada lugar que lee el flag, o una parte puede creer que está encendido y otra que no.",
+            "Enciéndelo primero para tu equipo interno: conoce el contexto y te avisa rápido si algo anda mal.",
+            "Ojo: el flag apaga código, no deshace datos. Si el cambio ya migró información, apagarlo no la devuelve a como estaba."
           ],
           "questions": [
             {
@@ -1358,7 +1378,10 @@
           "lines": [
             "Este canario es el lanzamiento gradual: primero lo recibe un grupo chico.",
             "Empiezas con 1 % o 5 % de los usuarios, o con tu propio equipo. Si todo va bien, subes: 25 %, 50 %, 100 %.",
-            "Si algo falla, falla para pocos. El nombre viene de los mineros, que bajaban un canario para detectar el gas antes que ellos."
+            "Si algo falla, falla para pocos. El nombre viene de los mineros, que bajaban un canario para detectar el gas antes que ellos.",
+            "Antes de encender, escribe los umbrales para subir o volver atrás. Con los datos a la vista es fácil convencerse de que «no está tan mal».",
+            "Chico en riesgo, pero con datos suficientes: con unas pocas visitas, cualquier diferencia puede ser puro azar.",
+            "Y el grupo debe parecerse al resto, con el mismo tipo de uso y de carga. Un grupo distinto puede aprobar algo que falla con el tráfico de verdad."
           ],
           "questions": [
             {
@@ -1440,7 +1463,10 @@
           "lines": [
             "Esta pantalla es el monitoreo: lo que miras justo después de lanzar.",
             "Primero la salud: errores, tiempos de respuesta, alertas. Si algo se dispara, apagas el flag o vuelves a la versión anterior. Ten ese plan escrito antes de lanzar.",
-            "Después el impacto: la métrica que tu hipótesis prometía mover. Un cambio sin errores que no movió nada también es una respuesta."
+            "Después el impacto: la métrica que tu hipótesis prometía mover. Un cambio sin errores que no movió nada también es una respuesta.",
+            "Ojo: una falla de negocio no siempre es un error técnico. Un pago rechazado puede responder sin error, así que mide también el resultado que le importa al usuario.",
+            "Las buenas alertas saltan por una tasa que afecta al usuario y se sostiene unos minutos, no por cada error suelto ni por la CPU. El ruido enseña a ignorarlas.",
+            "Volver atrás frena el daño, pero el bug sigue ahí. Después busca la causa, arréglala con un test y piensa qué señal te habría avisado antes."
           ],
           "questions": [
             {
@@ -1512,7 +1538,9 @@
           "lines": [
             "Este anillo es el flujo: cuántos cambios tienes a medio camino al mismo tiempo.",
             "Cinco cosas al 80 % no le sirven a nadie. Limita el trabajo en curso: termina, entrega y recién ahí empieza lo siguiente.",
-            "Y «terminado» no es «mergeado»: es cuando el usuario lo tiene y mediste si le sirvió. Un equipo sano mira cuánto tarda un cambio en llegar y con qué frecuencia entrega."
+            "Y «terminado» no es «mergeado»: el trabajo cuenta cuando llega a manos del usuario y comprobaste que le resolvió algo. Por eso un equipo sano se mide por el tiempo hasta el usuario y por el ritmo con que entrega.",
+            "De ese tiempo hasta el usuario, escribir código suele ser lo menos. Lo demás es espera: review, colas, ventanas de despliegue. Ahí se gana tiempo.",
+            "Mira la velocidad junto con la estabilidad: cuántos cambios fallan y cuánto tardas en recuperarte. Si una sube a costa de la otra, te faltan redes de seguridad."
           ],
           "questions": [
             {

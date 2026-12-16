@@ -22,6 +22,13 @@ const BANK = {
 /** La correcta puede ser hasta un 30 % más larga que la distractora más larga, no más. */
 const GIVEAWAY = 1.3;
 
+/** Si la mitad de la respuesta está en la enseñanza en tramos de 5 palabras seguidas, está copiada. */
+const COPIED = 0.5;
+const SPAN = 5;
+const words = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim().split(' ').filter(Boolean);
+const ngrams = (w: string[]) => new Set(w.slice(0, Math.max(0, w.length - SPAN + 1)).map((_, i) => w.slice(i, i + SPAN).join(' ')));
+
 describe.each(route.worlds)('banco de %s', id => {
   const world = () => parseWorld(files[`./worlds/${id}.json`]!.default, `${id}.json`);
 
@@ -54,6 +61,20 @@ describe.each(route.worlds)('banco de %s', id => {
       return q.options[q.answer]!.length > longestOther * GIVEAWAY;
     }).map(([where]) => where);
     expect(giveaways).toEqual([]);
+  });
+
+  it('la enseñanza no copia la respuesta: se acierta entendiendo, no reconociendo el texto', () => {
+    const w = world();
+    const asked: [string, string[], Choice][] = [
+      ...w.lessons.flatMap(l => l.challenges.flatMap((c, i): [string, string[], Choice][] => (c.type === 'mc' ? [[`${l.id}[${i}]`, l.cards, c]] : []))),
+      ...w.explorable.flatMap(x => x.order.flatMap(p => x.pieces[p]!.questions.map((q, i): [string, string[], Choice] => [`${x.id}.${p}[${i}]`, x.pieces[p]!.lines, q]))),
+    ];
+    const copied = asked.filter(([, teaching, q]) => {
+      const taught = ngrams(words(teaching.join(' ')));
+      const answer = [...ngrams(words(q.options[q.answer]!))];
+      return answer.length > 0 && answer.filter(g => taught.has(g)).length / answer.length >= COPIED;
+    }).map(([where]) => where);
+    expect(copied).toEqual([]);
   });
 
   it(`cada pieza explorable con al menos ${BANK.pieceQuestions} preguntas y ${BANK.faults} averías`, () => {

@@ -162,7 +162,10 @@
       "cards": [
         "Un **eval** es un test para software que usa un modelo. Como la salida no es determinista, no comparas un valor exacto: compruebas si la respuesta cumple unos **criterios**.",
         "Tiene tres piezas: un **dataset** de casos, un **grader** que decide si pasa o no, y una **métrica** agregada, por ejemplo el % de casos que pasan.",
-        "Analogía: el dataset es tu suite de tests (JUnit, NUnit, Jest…), el grader es el **Assert** y la métrica es el resultado del run. La diferencia: corres el mismo caso varias veces, porque puede variar."
+        "Analogía: el dataset es tu suite de tests (JUnit, NUnit, Jest…), el grader es el **Assert** y la métrica es el resultado del run. La diferencia: corres el mismo caso varias veces, porque puede variar.",
+        "Se arma en este orden: primero decides qué es una buena respuesta, porque sin eso no hay contra qué medir. Después juntas los casos, escribes el grader y al final corres y mides.",
+        "Lo que lo separa de probar a mano o de una demo: los **mismos casos fijos** tras cada cambio, criterios escritos y un **número** que guardas para comparar con la próxima versión. «Se veía bien» no es un resultado.",
+        "Bajar la **temperatura** a 0 reduce la variación, pero no la elimina. Y un agente depende de tools, datos y versiones del modelo que también cambian."
       ],
       "challenges": [
         {
@@ -293,7 +296,10 @@
       "cards": [
         "El **golden set** es tu dataset de referencia: de 20 a 50 casos al principio, sacados de uso real, no inventados en una tarde.",
         "Mezcla tres tipos: **camino feliz** (lo común), **bordes** (vacíos, nulos, formatos raros) y **fallos conocidos** (cada bug que viste se vuelve un caso).",
-        "Si ya conviertes cada bug de producción en un test, ya haces golden sets sin llamarlos así. Para un agente incluye también lo que **no debe hacer**, como devolver datos de otro cliente."
+        "Si ya conviertes cada bug de producción en un test, ya haces golden sets sin llamarlos así. Para un agente incluye también lo que **no debe hacer**: devolver datos de otro cliente, ejecutar una acción destructiva sin confirmar u obedecer un mensaje que le pide ignorar sus instrucciones.",
+        "Paso a paso: juntas preguntas reales y **anonimizas** enseguida (nombres y correos ficticios), porque los fixtures circulan por repos y logs. Luego agrupas por tipo, escribes para cada caso lo que se espera y al final revisas el balance.",
+        "Cuida el **balance**: si casi todo es camino feliz, la nota sube sin probar nada y los fallos de los bordes se pierden en el promedio. Quita duplicados y reporta la nota por grupo.",
+        "Si iteras el prompt siempre contra los mismos casos, terminas **sobreajustando**: optimizas para esos casos y no para usuarios nuevos. Guarda aparte un grupo reservado (held-out) que no usas para iterar."
       ],
       "challenges": [
         {
@@ -443,7 +449,9 @@
       "cards": [
         "Hay tres formas de calificar: con **código**, con un **modelo** (LLM como juez) o con una **persona**.",
         "**Código**: exacto, barato y rápido. Úsalo siempre que puedas: ¿el JSON cumple el schema?, ¿el número coincide?, ¿llamó la tool correcta?",
-        "**LLM como juez**: para lo subjetivo, como el tono, la claridad o si de verdad contesta la pregunta. **Persona**: para calibrar a los otros dos y para casos de alto riesgo."
+        "**LLM como juez**: para lo subjetivo, como el tono, la claridad o si de verdad contesta la pregunta. **Persona**: para calibrar a los otros dos y para casos de alto riesgo.",
+        "Con código, compara **valores**, no texto: si conviertes un número a texto, dos formas de escribir lo mismo dan un falso fallo. Y si tienes lo que devolvió la tool, puedes cruzar con código lo que la respuesta afirma.",
+        "Para cada criterio nuevo, primero pregúntate si lo comprueba código. Si no, escribes una rúbrica de sí o no para un juez, y antes de confiar en él lo comparas con una muestra calificada a mano."
       ],
       "challenges": [
         {
@@ -593,7 +601,10 @@
       "cards": [
         "Un juez es otra llamada al modelo con una **rúbrica**: le das la pregunta, la respuesta y los criterios, y devuelve pasa o no pasa con una razón.",
         "Mejor **binario por criterio** que una escala del 1 al 10. «¿Menciona el saldo pendiente? sí/no» es estable; «¿qué tan buena es, del 1 al 10?» cambia entre corridas.",
-        "Trampas conocidas: prefiere respuestas largas, prefiere la primera opción que ve (**sesgo de posición**) y se califica bien a sí mismo. Por eso se **calibra**: comparas unos 30 casos contra lo que dice una persona."
+        "Trampas conocidas: prefiere respuestas largas, prefiere la primera opción que ve (**sesgo de posición**) y se califica bien a sí mismo. Por eso se **calibra**: comparas unos 30 casos contra lo que dice una persona.",
+        "Cada sesgo tiene su prueba: invierte el orden de las respuestas y mira si cambia el ganador, iguala longitudes, o usa un juez de otra familia de modelos.",
+        "El prompt del juez lleva ejemplos de pasa y no pasa, y le pide **razonar antes del veredicto**: si decide primero, la razón solo justifica lo que ya eligió.",
+        "Al calibrar no basta el % de acuerdo: si casi todo pasa, un juez que aprueba todo coincide mucho. Mira cuántos de los fallos que marcó la persona atrapa, revisa los desacuerdos, ajusta la rúbrica y vuelve a medir."
       ],
       "challenges": [
         {
@@ -726,10 +737,11 @@
       "id": "e5",
       "title": "Métricas y regresión",
       "cards": [
-        "Una sola métrica no alcanza. Sigue tres: **calidad** (% que pasa), **costo** (tokens o $ por caso) y **latencia**.",
-        "Cada vez que cambias el prompt, el modelo o las tools, corres el set **antes y después** y comparas caso por caso. Es la misma idea que un test de regresión.",
+        "Una sola métrica no alcanza. Sigue tres: **calidad** (% que pasa), **costo** (tokens o $ por caso) y **latencia** (no solo el promedio: un percentil alto como p95 muestra las respuestas lentas).",
+        "Cada vez que cambias el prompt, el modelo o las tools, corres el set **antes y después** y comparas caso por caso, porque un promedio igual puede esconder casos que empezaron a fallar. Es la misma idea que un test de regresión.",
         "Fija un umbral: «no baja del 90% y ningún caso de dinero o multi-tenant falla». Algunos casos son **bloqueantes** aunque el promedio suba.",
-        "Con pocos casos, la métrica tiene **margen de error**: con 50 casos, un 90% puede estar entre 82% y 98%. En agentes distingue **pass@k** (al menos una de k corridas pasa) de **pass^k** (pasan las k), que es lo que vive un usuario que repite la tarea."
+        "Con pocos casos, la métrica tiene **margen de error**: con 50 casos, un 90% puede estar entre 82% y 98%. En agentes distingue **pass@k** (al menos una de k corridas pasa) de **pass^k** (pasan las k), que es lo que vive un usuario que repite la tarea.",
+        "Si una corrida pasa con probabilidad p, pass^k es p multiplicado por sí mismo k veces: con 0,8 y dos corridas, 0,8 × 0,8 = 0,64. Por eso pass^k cae rápido cuando k crece."
       ],
       "challenges": [
         {
@@ -857,8 +869,11 @@
       "title": "Evals de agentes y tools",
       "cards": [
         "En un agente no solo importa la respuesta final. También importa la **trayectoria**: qué tools llamó, en qué orden y con qué argumentos.",
-        "Para un agente que usa un servidor MCP de facturación revisa tres cosas: ¿eligió la **tool correcta**?, ¿pasó los **argumentos correctos** (cuenta, cliente, fechas)?, ¿la **respuesta final** usa lo que devolvió la tool sin inventar?",
-        "Casi todo eso se verifica con código, porque las llamadas a tools son datos estructurados. El juez queda para la redacción final."
+        "Para un agente que usa un servidor MCP de facturación revisa tres cosas: ¿eligió la **tool correcta**?, ¿pasó los **argumentos correctos** (cuenta, cliente, fechas)?, ¿la **respuesta final** se apoya en lo que la tool trajo, sin inventar?",
+        "Casi todo eso se verifica con código, porque las llamadas a tools son datos estructurados. El juez queda para la redacción final.",
+        "No exijas copiar el camino de una referencia: suele haber varias rutas válidas. Verifica **invariantes**, reglas que todo buen camino cumple: no modificar nada cuando solo se pidió consultar, valores de argumentos que coincidan con lo esperado (no basta con que estén) y no quedarse repitiendo la misma acción.",
+        "Acertar con una trayectoria mala es suerte: si trajo datos de más, con otra pregunta puede fallar o exponer datos. Califica cada etapa por separado (tool, argumentos, respuesta) para saber dónde falla.",
+        "Llamadas repetidas o tokens de más no son un error de corrección, pero cuestan tiempo y dinero: síguelos como métrica de **eficiencia** por caso."
       ],
       "challenges": [
         {
@@ -1075,7 +1090,9 @@
           "lines": [
             "Este fichero es el golden set: los casos con los que pruebas al agente.",
             "Empieza con 20 a 50 casos reales: preguntas comunes, bordes raros y cada bug que ya viste.",
-            "Sin casos fijos, cada prueba mide otra cosa y no puedes comparar nada."
+            "Sin casos fijos, cada prueba mide otra cosa y no puedes comparar nada.",
+            "Si un caso trae el nombre o el correo de un cliente real, no lo tires: cambia esos datos por otros inventados. Los casos circulan por repos y herramientas.",
+            "Guarda aparte unos casos que nunca uses para ajustar el prompt. Si solo mides contra lo que ajustas, puedes sobreajustar y creer que mejoraste."
           ],
           "questions": [
             {
@@ -1156,7 +1173,9 @@
           "lines": [
             "Este portapapeles son los criterios: qué significa una buena respuesta.",
             "Se escriben antes que nada, y concretos: «menciona el saldo», «no muestra datos de otro cliente», «responde en JSON».",
-            "Si no sabes qué es bueno, ningún instrumento puede medirlo."
+            "Si no sabes qué es bueno, ningún instrumento puede medirlo.",
+            "Un buen criterio se responde con sí o no, y dos personas llegan a lo mismo. Uno amplio, como «es buena», se parte en chequeos.",
+            "No los reescribas después de mirar: si los acomodas a lo que salió, el eval deja de atrapar fallos."
           ],
           "questions": [
             {
@@ -1237,7 +1256,9 @@
           "lines": [
             "Esta máquina es el grader de código: revisa lo que se puede comprobar exacto.",
             "¿El JSON es válido? ¿El número coincide? ¿Llamó la tool correcta, con los argumentos correctos?",
-            "Es barato, rápido y no se equivoca. Úsalo siempre que puedas, y deja el resto para el juez."
+            "Es barato, rápido y no se equivoca. Úsalo siempre que puedas, y deja el resto para el juez.",
+            "Que un argumento exista no basta: compáralo con el valor que el caso espera.",
+            "Y compara valores, no texto: un mismo número se puede escribir de varias formas."
           ],
           "questions": [
             {
@@ -1318,7 +1339,9 @@
           "lines": [
             "Este martillo es el LLM juez: otro modelo que califica lo subjetivo, como el tono o la claridad.",
             "Funciona mejor con criterios de sí o no que con notas del 1 al 10, que cambian entre corridas.",
-            "Tiene sesgos: prefiere respuestas largas y la primera opción que ve. Por eso se calibra contra lo que diría una persona."
+            "Tiene sesgos: prefiere respuestas largas, la primera opción que ve y lo que escribió su propio modelo. Por eso se calibra contra lo que diría una persona.",
+            "Al calibrar, no te quedes con el % de acuerdo: si casi todo pasa, un juez que aprueba todo coincide mucho. Mira si atrapa los fallos.",
+            "Pídele la razón antes del veredicto: si decide primero, la razón solo justifica. Razonar antes lo vuelve más estable y te ayuda a ver por qué se equivoca."
           ],
           "questions": [
             {
@@ -1390,7 +1413,9 @@
           "lines": [
             "Este anillo son las corridas: el mismo caso se prueba varias veces.",
             "Un modelo puede responder distinto cada vez. Si pasa 9 de 10 una sola vez, la próxima puede ser 7 de 10.",
-            "Repetir te dice si el resultado es estable o fue suerte."
+            "Repetir te dice si el resultado es estable o fue suerte.",
+            "pass@k cuenta si pasa al menos una de k corridas; pass^k, si pasan todas. Si pasa 90% por corrida, pass^2 es 0,9 × 0,9 = 0,81.",
+            "Bajar la temperatura a 0 reduce la variación, pero no la quita. Y un agente depende de tools y datos que también cambian."
           ],
           "questions": [
             {
@@ -1472,7 +1497,9 @@
           "lines": [
             "Este tablero son las métricas: el resumen de todas las corridas.",
             "Mira tres cosas a la vez: calidad (cuántos casos pasan), costo y latencia.",
-            "Y compara siempre contra una línea base: el mismo eval antes del cambio."
+            "Y compara siempre contra una línea base: el mismo eval antes del cambio.",
+            "Uno o dos casos de diferencia pueden ser ruido. Mira qué casos cambiaron: un promedio igual puede esconder casos que empezaron a fallar.",
+            "En latencia, el promedio esconde a quienes esperan mucho. El p95 te dice cuánto tarda el 5% más lento."
           ],
           "questions": [
             {
@@ -1553,7 +1580,7 @@
           "labelY": 66,
           "lines": [
             "Este semáforo es el umbral: decide si un cambio sale o no.",
-            "Se fija antes de mirar los resultados, por ejemplo «no bajar del 90%».",
+            "Se fija antes de mirar los resultados, por ejemplo «no bajar del 90%». Si el cambio lo cumple, puede salir.",
             "Y algunos casos son bloqueantes: si falla uno de seguridad, queda en rojo aunque el promedio suba."
           ],
           "questions": [

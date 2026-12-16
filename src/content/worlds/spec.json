@@ -318,8 +318,9 @@
       "cards": [
         "Un criterio de aceptación responde con **sí o no** a la pregunta «¿está terminado?». Si dos personas pueden opinar distinto, no es un criterio: es un deseo.",
         "El formato **Dado / cuando / entonces** obliga a poner contexto, acción y resultado observable con datos concretos. Así el criterio es casi un test escrito en español.",
-        "Los bugs viven en los **bordes**: vacío, uno, muchísimos, duplicados, caracteres raros, zona horaria, sin permiso. Recorre esa lista en cada función.",
-        "Lo no funcional también se verifica: «rápido» pasa a ser «el 95% de las búsquedas responde en menos de 300 ms con 10.000 productos»."
+        "Los bugs viven en los **bordes**: vacío, uno, muchísimos, duplicados, caracteres raros, formato equivocado, dos acciones al mismo tiempo, zona horaria, sin permiso. Recorre esa lista en cada función.",
+        "Lo no funcional también se verifica: cambia el adjetivo por un umbral, un porcentaje y la carga en que se mide. Por ejemplo, «la página carga en menos de 2 s para el 90% de las visitas con 500 usuarios a la vez».",
+        "Para bajar un deseo a tierra, pide un **ejemplo real** de qué significa y arma con él el contexto, la acción y el resultado. No hay un número fijo de criterios: cubre el camino feliz y cada borde donde un error costaría caro, sin repetir casos."
       ],
       "challenges": [
         {
@@ -456,7 +457,10 @@
       "cards": [
         "El alcance dice qué entra en esta entrega. Lo más valioso son los **no objetivos**: ideas buenas que decidimos dejar fuera por ahora, escritas para que nadie las cuele sin discutir.",
         "Recortar no es hacer todo a medias: es elegir la **porción más pequeña que resuelve el problema** y entregarla completa. Lo demás espera evidencia de que hace falta.",
-        "Cuando llega un pedido a mitad de camino hay tres salidas: **entra y sale otra cosa**, va a la siguiente entrega, o se descarta. La que no existe es «entra gratis»."
+        "Cuando llega un pedido a mitad de camino hay tres salidas: **entra y sale otra cosa**, va a la siguiente entrega, o se descarta. La que no existe es «entra gratis».",
+        "Para recortar, vuelve a la **señal de éxito**. Lo que no la mueve, lo que espera una decisión pendiente o lo que conviene medir con datos de uso primero, pasa a no objetivos con su motivo. El gusto personal no es motivo.",
+        "Un recorte se confirma con **quien decide el producto** y queda escrito en la spec, con aviso al equipo. Un objetivo y un no objetivo nunca pueden decir cosas opuestas.",
+        "Si la duda es si alguien lo quiere, el alcance más chico es algo que **mida el interés** antes de construir todo lo demás."
       ],
       "challenges": [
         {
@@ -586,10 +590,11 @@
       "id": "s4",
       "title": "Contratos y preguntas abiertas",
       "cards": [
-        "El **contrato** fija la forma exacta de lo que entra y sale: campos, tipos, formatos, obligatorios y errores. Es lo que permite trabajar en paralelo sin chocar.",
+        "El **contrato** fija la forma exacta de lo que entra y sale: campos, tipos, formatos (con zona horaria si es una fecha), obligatorios, valores válidos y errores. Es lo que permite trabajar en paralelo sin chocar.",
         "Los **errores son parte del contrato**: qué código, qué cuerpo y qué significa cada uno. Un error sin documentar obliga al otro lado a adivinar.",
-        "Cambiar un contrato en uso es delicado: **agregar un campo opcional** no rompe a nadie; renombrar o quitar uno sí. Por eso se agrega lo nuevo, se depreca lo viejo y se quita después.",
-        "Lo que aún no sabes va como **pregunta abierta con dueño y fecha**. Una suposición escondida la termina decidiendo el código; una pregunta escrita la decide una persona."
+        "Cambiar un contrato en uso es delicado: **agregar algo opcional** no rompe a nadie; renombrar, quitar, cambiar un tipo o volver obligatorio lo que era opcional, sí. Cambiar el significado de un campo sin cambiarle el nombre es peor: nada falla, pero los datos quedan mal. Por eso se agrega lo nuevo, se depreca lo viejo y se quita después.",
+        "Lo que aún no sabes va como **pregunta abierta con dueño y fecha**. Una suposición escondida la termina decidiendo el código; una pregunta escrita la decide una persona.",
+        "Una pregunta abierta **frena solo lo que depende de ella**: lo demás sigue avanzando. Cuando el dueño decide, la respuesta pasa a la spec y la pregunta se cierra. El contrato guarda lo ya decidido."
       ],
       "challenges": [
         {
@@ -743,10 +748,11 @@
       "id": "s5",
       "title": "Del plan a las tareas",
       "cards": [
-        "Un plan parte la spec en **tareas que se terminan y se comprueban por separado**, en horas o pocos días. Si una tarea no tiene su propio criterio de terminado, todavía no es una tarea.",
-        "Prefiere **rebanadas verticales**: cada tarea atraviesa datos, lógica y pantalla para un caso pequeño. Partir por capas deja todo a medias hasta el final.",
+        "Un plan parte la spec en **tareas que se terminan y se comprueban por separado**, en horas o pocos días, y que alguien puede revisar de una sola lectura. Si una tarea no tiene su propio criterio de terminado, todavía no es una tarea.",
+        "Prefiere **rebanadas verticales**: cada tarea atraviesa datos, lógica y pantalla para un caso pequeño. Empieza por el caso más simple de punta a punta y suma variantes y mejoras después. Partir por capas deja todo a medias hasta el final.",
         "Ordena por **dependencias y riesgo**: primero lo que desbloquea a otros y lo que más dudas genera. Si algo va a fallar, que falle el día dos y no el día veinte.",
-        "Para un agente, cada tarea es un brief: **objetivo, área donde trabaja, criterios que debe pasar y qué no tocar**."
+        "Para un agente, cada tarea es un brief: **objetivo, área donde trabaja, criterios que debe pasar, cómo comprobarse y qué no tocar**. Solo lo de su tarea: volcarle todo el producto lo llena de ruido.",
+        "Las tareas terminadas dejan sus criterios como **red de seguridad**: cada tarea nueva los vuelve a correr, para que nadie rompa lo anterior sin enterarse."
       ],
       "challenges": [
         {
@@ -881,10 +887,12 @@
       "id": "s6",
       "title": "Specs vivas que un agente ejecuta",
       "cards": [
-        "Una spec que un agente puede ejecutar es **autocontenida**: contexto, restricciones, ejemplos de entrada y salida, criterios convertibles en tests y lo que no debe hacer. El agente solo sabe lo que le das.",
+        "Una spec que un agente puede ejecutar es **autocontenida**: contexto, restricciones, ejemplos de entrada y salida, criterios convertibles en tests y lo que no debe hacer. El agente solo sabe lo que le das; un ejemplo concreto le evita adivinar.",
         "La spec vive **junto al código**, en el repo, y cambia en el mismo commit que el código. Si dicen cosas distintas, uno de los dos está mal y se corrige en el momento.",
         "El ciclo es **especificar, construir, verificar y actualizar**. Lo que el agente descubre (un caso no previsto, un criterio imposible) vuelve a la spec, no se queda en el chat.",
-        "Verifica con evidencia, no con el reporte del agente: **tests que pasan, diff revisado y cada criterio marcado uno por uno**."
+        "Verifica con evidencia, no con el reporte del agente: **tests que pasan, diff revisado y cada criterio marcado uno por uno**.",
+        "Ante un caso no previsto o dos criterios que chocan, el agente **se detiene y avisa**. Alguien con autoridad decide y la decisión se escribe en la spec; decidir en silencio esconde el problema.",
+        "En la spec va lo que debe **seguir siendo cierto mañana**; en el mensaje de la tarea, las instrucciones de hoy. Y los criterios hechos tests, corriendo en cada cambio, avisan apenas el código se aparta de la spec."
       ],
       "challenges": [
         {
@@ -1103,7 +1111,10 @@
           "lines": [
             "Esta diana es el problema: qué le duele a quién, y cómo sabremos que dejó de doler.",
             "Se escribe sin mencionar la solución. «Los usuarios tardan 10 minutos en encontrar una factura» es un problema; «agregar un buscador» ya es una solución.",
-            "Si el problema está claro, puedes comparar soluciones. Si empiezas por la solución, solo puedes construirla."
+            "Si el problema está claro, puedes comparar soluciones. Si empiezas por la solución, solo puedes construirla.",
+            "Escríbelo con quién, qué le pasa hoy y cuánto cuesta. «Malo» o «lento» no se miden; «10 minutos por búsqueda» sí.",
+            "La señal de éxito mide si el dolor bajó, no si se entregó algo: «las citas perdidas bajan a la mitad», no «la función ya salió». Con ella puedes empezar por la opción más chica y ver con datos si basta.",
+            "Cuando te piden algo, pregunta por qué hasta llegar al dolor real y a quién le duele. Lo que te piden suele ser una solución entre varias."
           ],
           "questions": [
             {
@@ -1175,7 +1186,10 @@
           "lines": [
             "Este cerco alrededor del plano es el alcance: lo que entra en esta entrega y lo que queda fuera.",
             "La parte más útil es la lista de «no objetivos»: lo que decidimos no hacer ahora, aunque sea buena idea.",
-            "Sin cerco, cada conversación agrega algo. Así es como una tarea de una semana se vuelve de un mes."
+            "Sin cerco, cada conversación agrega algo. Así es como una tarea de una semana se vuelve de un mes.",
+            "Si a mitad de camino llega un pedido nuevo, no entra gratis: se anota, se propone para otra entrega o reemplaza algo. Aunque sean pocas líneas, trae criterios, pruebas y soporte.",
+            "Escritos y compartidos desde el principio, los no objetivos también alinean lo que el cliente espera ver.",
+            "Si no alcanza el tiempo, recorta cosas, no calidad: mejor pocas partes terminadas y comprobables que todas a medias."
           ],
           "questions": [
             {
@@ -1255,8 +1269,11 @@
           ],
           "lines": [
             "Este portapapeles son los criterios de aceptación: cómo sabremos que está terminado.",
-            "Se escriben como ejemplos que se pueden comprobar: «Dado un reporte con 3 filas, cuando exporto, entonces el archivo tiene 3 filas y un encabezado».",
-            "Incluye los casos borde: reporte vacío, caracteres raros, miles de filas. Ahí es donde se esconden los bugs."
+            "Se escriben como ejemplos que se pueden comprobar: «Dado un carrito con 2 productos, cuando lo vacío, entonces el contador muestra 0». Contexto, acción y un resultado que se puede contar.",
+            "Un buen criterio se responde con sí o no. «Funciona bien» o «se ve correcto» son opiniones; un ejemplo con números concretos no lo es.",
+            "Incluye los casos borde: cuando no hay nada, cuando hay demasiado y cuando llega algo inesperado. Ahí es donde se esconden los bugs.",
+            "Si hay un límite, prueba justo en él y uno después, y qué pasa cuando el conteo vuelve a cero.",
+            "Escrito así, el criterio se convierte en un test automático que corre en cada cambio sin depender de la memoria de nadie. Hasta un agente puede usarlo para revisarse solo."
           ],
           "questions": [
             {
@@ -1337,7 +1354,10 @@
           "lines": [
             "Este letrero son las preguntas abiertas: lo que todavía no sabemos y alguien tiene que decidir.",
             "Escribirlas es mejor que adivinarlas. «¿Qué separador usa el CSV en países con coma decimal?» es una pregunta, no un detalle.",
-            "Cada pregunta tiene un dueño. Cuando se responde, la respuesta pasa a la spec y la pregunta desaparece."
+            "Cada pregunta tiene un dueño; sin dueño, nadie la cierra. Una vez decidida, lo acordado se escribe en la spec como parte del plano y deja de figurar como pregunta.",
+            "El dueño es quien tiene autoridad sobre el tema. Si es una regla de negocio, la decide quien define el producto, no quien la programa.",
+            "Otra opción es una suposición escrita: anotas tu mejor respuesta para que alguien la confirme o la corrija. La pregunta no propone nada y frena lo que depende de ella.",
+            "Si la respuesta tarda, vuelve al dueño con una fecha límite y muestra qué queda frenado mientras tanto."
           ],
           "questions": [
             {
@@ -1418,7 +1438,10 @@
           "lines": [
             "Este enchufe es el contrato: la forma exacta de lo que entra y lo que sale.",
             "Nombres de campos, tipos, formatos, errores posibles. Por ejemplo: «columnas: fecha (AAAA-MM-DD), cliente, total con 2 decimales».",
-            "Con el contrato fijo, dos personas (o un agente y una persona) pueden trabajar en paralelo sin chocar."
+            "Con el contrato fijo, dos personas (o un agente y una persona) pueden trabajar en paralelo sin chocar.",
+            "Sé exacto con cada campo: entero o decimal, qué rango vale y qué error vuelve si llega algo fuera de él.",
+            "Mientras un lado no está listo, el otro puede trabajar contra un mock: algo falso que responde tal como dice el contrato.",
+            "Si una lista puede traer miles de filas, el contrato también dice cómo se entrega por partes: la paginación."
           ],
           "questions": [
             {
@@ -1500,7 +1523,10 @@
           "lines": [
             "Esta escalera es el plan: la spec partida en tareas pequeñas.",
             "Cada escalón se puede terminar y comprobar por separado, en horas, no en semanas.",
-            "Para un agente esto es clave: una tarea chica con su criterio claro sale bien; una tarea enorme y difusa se pierde a mitad de camino."
+            "Para un agente esto es clave: una tarea chica con su criterio claro sale bien; una tarea enorme y difusa se pierde a mitad de camino.",
+            "Parte en rebanadas verticales: cada tarea toca datos, lógica y pantalla para un caso chico. Partir por capas deja todo sin funcionar hasta el final.",
+            "Empieza por lo que desbloquea otras tareas y lo que más dudas te da: si algo va a fallar, mejor que sea temprano.",
+            "El brief de cada tarea dice el objetivo, el criterio y el área donde trabaja, incluido lo que queda fuera de sus manos."
           ],
           "questions": [
             {
@@ -1572,7 +1598,10 @@
           "lines": [
             "Este anillo es el ciclo: la spec no se escribe una vez y se olvida.",
             "Escribes, construyes, compruebas contra los criterios, y lo que aprendes vuelve a la spec.",
-            "Si el código y la spec dicen cosas distintas, uno de los dos está mal. Se corrige en el momento, no al final."
+            "Si el código y la spec dicen cosas distintas, uno de los dos está mal. Se corrige en el momento, no al final.",
+            "Guárdala dentro del repositorio y actualízala en el mismo cambio que el código: así se revisan juntas y no se separan.",
+            "Una decisión que solo quedó en un chat no existe para quien venga después: puede deshacerla sin saberlo.",
+            "Al cerrar una entrega, ajústala a la realidad: qué se hizo al final y qué falta. Esa es la base de la próxima mejora."
           ],
           "questions": [
             {

@@ -162,7 +162,8 @@
       "cards": [
         "Descubrir empieza por elegir un **segmento**: un grupo concreto que comparte una situación. «Recepcionistas de clínicas chicas» se puede llamar y observar; «todos los usuarios» no.",
         "Cada persona contrata un producto para hacer un **trabajo**: lo que intenta lograr en su vida o su negocio. El pedido («un botón de exportar») es su solución imaginada, no el trabajo.",
-        "Tu competencia real es **todo lo que hace ese trabajo**: otra app, una hoja de cálculo, un cuaderno o pedirle ayuda a alguien. Si no ves eso, compites contra el rival equivocado."
+        "Tu competencia real es **todo lo que hace ese trabajo**: otra app, una hoja de cálculo, un cuaderno o pedirle ayuda a alguien. Si no ves eso, compites contra el rival equivocado.",
+        "Para subir de un pedido al trabajo: regístralo tal cual llegó, pregunta **para qué** lo quiere y pide la historia real de la última vez. Con el trabajo escrito como resultado, mira con qué lo resuelve hoy. Un segmento chico ayuda: como comparten situación, las historias se repiten y aparecen **patrones**."
       ],
       "challenges": [
         {
@@ -311,8 +312,9 @@
       "cards": [
         "Una entrevista de problema busca **hechos del pasado**, no opiniones sobre tu idea. La pregunta base es «cuéntame la última vez que te pasó».",
         "En 15 minutos alcanza: 2 minutos de contexto, 10 de **historia concreta** con preguntas de seguimiento y 3 para cerrar. No muestres la solución; si la muestras, la conversación gira hacia ella.",
-        "Desconfía de los **halagos**, los **generales** («siempre», «normalmente») y las **promesas** («lo usaría»). Cuando aparezcan, vuelve a un ejemplo real: «¿y la última vez?».",
-        "Una buena señal es el **esfuerzo ya invertido**: alguien que armó una planilla, paga por algo o perdió clientes por el problema tiene un dolor real."
+        "Desconfía de los **halagos**, los **generales** («siempre», «normalmente») y las **promesas** («lo usaría», «pagaría tanto»). Cuando aparezcan, vuelve a un ejemplo real: «¿y la última vez?».",
+        "Una buena señal es el **esfuerzo ya invertido**: alguien que armó una planilla, paga por algo o perdió clientes por el problema tiene un dolor real.",
+        "Abre aclarando que vienes a **aprender, no a vender**, y cierra pidiendo que te recomiende a otra persona del segmento: así consigues la próxima charla. Puedes dejar de entrevistar al llegar a la **saturación**: cada historia nueva ya no agrega nada que no supieras."
       ],
       "challenges": [
         {
@@ -446,7 +448,8 @@
       "cards": [
         "Un **test de usabilidad** es dar una tarea realista y mirar cómo la hace la persona, sin ayudar. Con unas **cinco personas** del segmento ya aparecen la mayoría de los problemas grandes.",
         "La tarea describe una meta, no los clics: «reprograma tu turno del jueves al viernes», no «toca el botón Editar». Si nombras el botón, ya no estás probando si se encuentra.",
-        "Pide que **piensen en voz alta** y anota dónde dudan, vuelven atrás o se rinden. Luego corriges lo peor y **vuelves a probar** con otras cinco: varias rondas chicas valen más que una grande."
+        "Pide que **piensen en voz alta** y anota dónde dudan, vuelven atrás o se rinden. Luego corriges lo peor y **vuelves a probar** con otras cinco: varias rondas chicas valen más que una grande.",
+        "Lo que la persona **hace** pesa más que lo que **opina** del diseño: anota si terminó la tarea, cuánto tardó y dónde se trabó. Si te pregunta qué tocar, no respondas: devuélvele la pregunta para ver qué espera. Cinco personas encuentran problemas, pero no miden **qué proporción** de usuarios los tendrá; eso lo dicen las métricas."
       ],
       "challenges": [
         {
@@ -576,7 +579,9 @@
       "cards": [
         "Una **hipótesis** convierte lo que aprendiste en una apuesta comprobable: «Creemos que **[cambio]** hará que **[segmento]** logre **[resultado]**; lo sabremos si **[métrica]** pasa de X a Y en Z tiempo».",
         "Escribe el umbral **antes** de lanzar. Si lo defines después de ver los datos, siempre vas a encontrar un número que parezca éxito.",
-        "Empieza por la **suposición más riesgosa**: la que, si es falsa, hace que todo lo demás no importe. Normalmente es si el problema existe y duele, no si el botón es azul o verde."
+        "Empieza por la **suposición más riesgosa**: la que, si es falsa, hace que todo lo demás no importe. Normalmente es si el problema existe y duele, no si el botón es azul o verde.",
+        "El camino desde las entrevistas: juntas los dolores que se repiten, eliges el que más pesa en el segmento, propones un cambio que lo ataque, le pones métrica, punto de partida y meta, y buscas la prueba más barata.",
+        "Si el resultado queda corto, aunque sea por poco, **no muevas la meta**: la apuesta no se cumplió. Busca por qué no llegó; eso puede darte una hipótesis mejor."
       ],
       "challenges": [
         {
@@ -707,7 +712,9 @@
         "Mide una feature en tres pasos: **descubrimiento** (cuántos la ven), **activación** (cuántos la usan por primera vez con éxito) y **retención** (cuántos vuelven a usarla). Cada caída es una pregunta distinta.",
         "Para una feature con flag, el denominador es **quien tiene el flag encendido** y podía usarla, no todos los usuarios. Si no, la adopción se ve baja solo porque la mayoría no la tiene.",
         "Las **cohortes** agrupan usuarios por la semana en que empezaron. Así ves si los nuevos retienen mejor que los viejos, algo que un promedio general esconde.",
-        "Combina cada métrica de crecimiento con una **métrica de protección** (errores, cancelaciones, tickets de soporte) para no mejorar una cosa rompiendo otra."
+        "Combina cada métrica de crecimiento con una **métrica de protección** (errores, cancelaciones, tickets de soporte) para no mejorar una cosa rompiendo otra.",
+        "Una buena métrica puede **bajar**. Un total acumulado o las descargas solo suben y no dicen si la gente vuelve ni si logra el resultado que importa; el cuello de botella suele estar más adelante en el embudo.",
+        "**Instrumenta antes de lanzar**: parte de la pregunta que quieres responder, define los eventos de ver, probar y volver, y comprueba en un entorno de prueba que llegan bien. Recién ahí enciendes el flag; si no, pierdes los primeros días de datos."
       ],
       "challenges": [
         {
@@ -839,7 +846,8 @@
         "Un experimento con flag necesita un **grupo de control** comparable, asignado al azar, en el mismo período. Comparar «antes y después» mezcla tu cambio con la temporada, las campañas y todo lo demás.",
         "Define antes el **tamaño de muestra y la duración**, y no detengas la prueba apenas ves algo bueno: mirar a cada rato y parar cuando conviene fabrica falsos positivos.",
         "Los números dicen **qué** pasó; las entrevistas y la observación dicen **por qué**. Cuando una métrica sorprende, vuelve a hablar con usuarios antes de decidir.",
-        "Cada ciclo cierra con una **decisión escrita**: seguir, ajustar o abandonar, y qué aprendiste. Esa nota evita repetir experimentos y le da contexto al próximo equipo."
+        "Cada ciclo cierra con una **decisión escrita**: seguir, ajustar o abandonar, y qué aprendiste. Esa nota evita repetir experimentos y le da contexto al próximo equipo.",
+        "Elige según el resultado: **amplías** si cumple el umbral sin dañar las métricas de protección; **ajustas** si hay valor pero algo falla (nadie la encuentra, suben los tickets); **abandonas** si la apuesta de fondo era falsa. Mira también **por segmento** (plataforma, grupo, paso del embudo): un promedio puede esconder un efecto que ayuda en un lado y daña en otro."
       ],
       "challenges": [
         {
@@ -1045,7 +1053,9 @@
           "lines": [
             "Este cerco es el segmento: el grupo concreto de usuarios que vas a estudiar.",
             "«Todos los usuarios» no es un segmento. «Dueños de negocios chicos que facturan a fin de mes» sí lo es.",
-            "Cuando el grupo es concreto, las respuestas se parecen entre sí y puedes ver patrones. Cuando es todo el mundo, solo ves ruido."
+            "Cuando el grupo es concreto, las respuestas se parecen entre sí y puedes ver patrones. Cuando es todo el mundo, solo ves ruido.",
+            "Si tu producto sirve a grupos con trabajos distintos, como restaurantes y repartidores, estúdialos en rondas separadas. Mezclarlos esconde los patrones de cada uno.",
+            "Un buen segmento comparte una situación, no solo un rótulo: «clínicas que atienden más de 30 pacientes por día» acota más que «clínicas». Y si puedes filtrarlo por un dato así, sabes exactamente a quién escribirle."
           ],
           "questions": [
             {
@@ -1126,7 +1136,9 @@
           "lines": [
             "Estas burbujas son las entrevistas: conversaciones cortas con personas del segmento.",
             "La regla de oro: pregunta por el pasado, no por el futuro. «Cuéntame la última vez que te pasó» dice la verdad; «¿usarías esto?» casi siempre recibe un sí amable.",
-            "Escucha más de lo que hablas, y no muestres tu idea hasta el final, o solo vas a escuchar opiniones sobre ella."
+            "Escucha más de lo que hablas, y no muestres tu idea hasta el final, o solo vas a escuchar opiniones sobre ella.",
+            "Si te dicen «normalmente» o «siempre», pide el último caso real. Y desconfía de los elogios: «qué buena idea» no cuesta nada.",
+            "La mejor señal de dolor es lo que ya invirtieron: una planilla casera, un pago, un cliente perdido. Al cerrar, pide que te recomienden a otra persona del segmento para tu próxima charla."
           ],
           "questions": [
             {
@@ -1207,7 +1219,9 @@
           "lines": [
             "Estos binoculares son la observación: mirar cómo la gente usa el producto de verdad.",
             "Un test de usabilidad con cinco personas encuentra la mayoría de los problemas grandes. Les das una tarea, miras y no ayudas.",
-            "Lo que la gente dice y lo que hace muchas veces no coincide. Cuando choquen, cree en lo que hace."
+            "Lo que la gente dice y lo que hace muchas veces no coincide. Cuando choquen, cree en lo que hace.",
+            "La tarea es una meta, no un camino: «paga tu última factura», nunca «toca el botón Pagar». Si nombras el botón, ya no pruebas si se encuentra.",
+            "Corriges lo peor y haces otra ronda con gente nueva: el arreglo puede traer problemas nuevos o destapar otros. Ojo: cinco personas muestran problemas, no qué proporción del total los tendrá."
           ],
           "questions": [
             {
@@ -1288,7 +1302,9 @@
           "lines": [
             "Esta brújula es el trabajo por hacer: lo que el usuario intenta lograr, más allá de tu producto.",
             "La gente no quiere un taladro; quiere un agujero en la pared, o mejor, un cuadro colgado. Tu producto compite con todo lo que hace ese trabajo, incluida una hoja de cálculo.",
-            "Cuando entiendes el trabajo, ves con quién compites de verdad y qué significa hacerlo mejor."
+            "Cuando entiendes el trabajo, ves con quién compites de verdad y qué significa hacerlo mejor.",
+            "Un pedido es una solución imaginada. Pregunta qué intenta lograr y para quién: detrás de «un correo» o «un gráfico» hay un resultado que busca.",
+            "Las soluciones caseras, como un cuaderno o una planilla, delatan trabajos que nadie atiende. Y dos personas pueden pedir lo mismo para trabajos distintos: ahí «mejor» significa otra cosa."
           ],
           "questions": [
             {
@@ -1369,7 +1385,9 @@
           "lines": [
             "Esta bombilla es la hipótesis: tu apuesta escrita de forma que se pueda refutar.",
             "Tiene forma fija: «Creemos que [cambio] hará que [usuarios] logren [resultado]; lo sabremos si [métrica] pasa de X a Y».",
-            "Si no puede salir mal, no es una hipótesis: es una opinión."
+            "Si ningún dato podría desmentirla, no estás apostando nada: solo dices lo que piensas, sin ponerlo a prueba.",
+            "Escribe el umbral antes de lanzar. Si lo eliges viendo los datos, cualquier subida parece éxito. Y si el número queda corto, aunque sea por poco, no cambies la meta: busca por qué no llegó.",
+            "Prueba primero la suposición de mayor riesgo, la base de todo lo demás: casi siempre, que el problema exista y duela. El color del botón puede esperar."
           ],
           "questions": [
             {
@@ -1451,7 +1469,9 @@
           "lines": [
             "Este embudo son las métricas de producto: lo que te dice qué hace la gente a escala.",
             "Empieza por el embudo: cuántos llegan, cuántos prueban la feature, cuántos vuelven la semana siguiente. La caída más grande es tu próxima pregunta.",
-            "Cuidado con las métricas de vanidad: visitas o descargas suben solas y no dicen si alguien obtuvo valor."
+            "Cuidado con las métricas de vanidad: visitas o descargas suben solas y no dicen si alguien obtuvo valor.",
+            "Si la feature está detrás de un flag, mide la adopción solo sobre quienes la tienen encendida. Si divides por todos, parece un fracaso aunque no lo sea.",
+            "Mira por cohortes, gente agrupada por cuándo empezó: un promedio general puede esconder que los nuevos retienen peor. Y acompaña cada mejora con una métrica de protección, como errores o tickets de soporte, para no romper otra cosa."
           ],
           "questions": [
             {
@@ -1523,7 +1543,9 @@
           "lines": [
             "Este anillo es el ciclo: construyes lo mínimo para probar la hipótesis, mides y aprendes.",
             "Lo mínimo puede ser muy poco: un prototipo de papel, un botón que solo cuenta clics o una feature para un grupo chico detrás de un flag.",
-            "Cada vuelta termina en una decisión: seguir, ajustar o abandonar. Una vuelta sin decisión es solo actividad."
+            "Cada vuelta termina en una decisión: seguir, ajustar o abandonar. Una vuelta sin decisión es solo actividad.",
+            "Para saber si fue tu cambio, compara contra un grupo de control elegido al azar y en las mismas fechas. Comparar con el mes anterior mezcla tu cambio con la temporada.",
+            "Fija la duración antes de empezar y respétala: cortar apenas ves un buen número convierte el azar en victoria. Y si la gente elige entrar sola, los grupos dejan de ser comparables."
           ],
           "questions": [
             {
