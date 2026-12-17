@@ -49,8 +49,10 @@ Cada mundo trae **bancos** más grandes que una partida, y cada ronda sortea del
 |---|---|---|
 | Examen de nivel | 12 preguntas | 3 |
 | Retos de cada lección (6 lecciones) | 8, de al menos 3 tipos | 4 |
-| Preguntas de cada pieza explorable | 6 | 3 |
+| Preguntas de cada pieza explorable | 14 | 8 |
 | Averías del modo diagnóstico | 8 | 4 |
+
+Cada pieza explorable se aprueba con el 75 % de su ronda (6 de 8). El mejor puntaje queda en el mapa con una etiqueta: rojo hasta el 20 %, naranja hasta antes del 75 %, amarillo entre 75 y 79 % (aprueba) y verde desde el 80 %.
 
 Las rondas están en `src/features/progress/rules.ts` y los mínimos en `src/content/banks.test.ts`. Para revisar un solo mundo: `npx vitest run src/content/banks.test.ts -t "banco de eval"`.
 

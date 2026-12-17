@@ -1,5 +1,7 @@
 export interface ExplorableProgress {
   found: string[];
+  /** Mejor ronda de cada pieza, en aciertos sobre PIECE_ROUND. Las partidas viejas no lo tienen. */
+  best?: Record<string, number>;
   /** Mejor ronda del modo diagnóstico, de 0 a 4. */
   diag: number | null;
   intro: boolean;

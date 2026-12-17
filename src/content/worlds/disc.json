@@ -1117,6 +1117,86 @@
               ],
               "answer": 2,
               "explanation": "Si puedes filtrarlo («clínicas con más de 30 turnos por día»), sabes exactamente a quién escribirle."
+            },
+            {
+              "question": "Tu equipo propone estudiar a «usuarios de 25 a 40 años». ¿Qué le falta a ese segmento?",
+              "options": [
+                "Una situación compartida que los haga parecidos entre sí",
+                "Más amplitud, sumando también a los mayores de 40",
+                "Un nombre más atractivo para presentarlo a la dirección"
+              ],
+              "answer": 0,
+              "explanation": "La edad es un rótulo; sin una situación en común las respuestas no se parecen y no aparecen patrones."
+            },
+            {
+              "question": "Una app de turnos sirve a pacientes y a recepcionistas. Hiciste una sola ronda con ambos y no ves patrones. ¿Por qué?",
+              "options": [
+                "Porque hicieron falta muchas más entrevistas en total",
+                "Porque mezclaste dos grupos con trabajos distintos",
+                "Porque los pacientes no saben explicar lo que necesitan"
+              ],
+              "answer": 1,
+              "explanation": "Pacientes y recepcionistas intentan lograr cosas distintas; juntarlos en una ronda tapa los patrones de cada grupo."
+            },
+            {
+              "question": "¿Cuál de estos segmentos te deja saber exactamente a quién escribirle?",
+              "options": [
+                "Personas a las que les gusta tener todo organizado",
+                "Emprendedores con muchas ganas de crecer durante este año",
+                "Cuentas que emitieron más de 100 facturas el mes pasado"
+              ],
+              "answer": 2,
+              "explanation": "Se puede filtrar con un dato concreto, así que sabes quién entra y a quién contactar."
+            },
+            {
+              "question": "Entrevistaste a 8 «clínicas» y cada una cuenta algo muy distinto. ¿Qué segmento pruebas en la próxima ronda?",
+              "options": [
+                "Clínicas de cualquier tamaño, pero 20 en vez de 8",
+                "Clínicas de un solo médico que agendan por teléfono",
+                "Hospitales y clínicas, para cubrir todo el sector salud"
+              ],
+              "answer": 1,
+              "explanation": "Acotar a una situación compartida hace que las respuestas se parezcan; sumar más gente dispersa no lo logra."
+            },
+            {
+              "question": "Tu jefe dice: «Si estudiamos a todos, no se nos escapa nadie». ¿Qué le respondes?",
+              "options": [
+                "Que con todos se ve ruido; con un grupo concreto salen patrones",
+                "Que tiene razón, aunque llevará más tiempo y más presupuesto",
+                "Que es mejor empezar por los clientes que más se quejan"
+              ],
+              "answer": 0,
+              "explanation": "Estudiar a todo el mundo mezcla situaciones distintas y no deja ver nada; un grupo concreto sí muestra patrones."
+            },
+            {
+              "question": "Dos segmentos posibles: «freelancers» y «freelancers que cobran a clientes del exterior». ¿Cuál eliges?",
+              "options": [
+                "«Freelancers», porque hay más gente para entrevistar",
+                "El segundo, porque comparten una misma situación concreta",
+                "Cualquiera, porque el rótulo de los dos es casi el mismo"
+              ],
+              "answer": 1,
+              "explanation": "Cobrar al exterior es una situación compartida que acota el grupo y hace comparables sus respuestas."
+            },
+            {
+              "question": "Tu producto atiende a dueños de gimnasios y a sus socios. ¿Cómo organizas las primeras rondas?",
+              "options": [
+                "Una sola, con dueños y socios juntos para ahorrar tiempo",
+                "Una sola, solo con socios porque son muchos más",
+                "Una por grupo, porque cada uno busca lograr algo distinto"
+              ],
+              "answer": 2,
+              "explanation": "Dueños y socios tienen trabajos distintos; estudiarlos por separado deja ver los patrones de cada uno."
+            },
+            {
+              "question": "Tienes la base de clientes con su cantidad de empleados. ¿Qué segmento aprovecha mejor ese dato?",
+              "options": [
+                "Empresas de 5 a 15 empleados que pagan sueldos cada quincena",
+                "Empresas modernas que valoran la tecnología y la innovación",
+                "Todas las empresas de la base, para tener la muestra más amplia"
+              ],
+              "answer": 0,
+              "explanation": "Combina un dato filtrable con una situación compartida, así sabes a quién escribirle y qué preguntarle."
             }
           ]
         },
@@ -1200,6 +1280,86 @@
               ],
               "answer": 0,
               "explanation": "Pedir referidos consigue la próxima entrevista dentro del segmento sin pedir predicciones."
+            },
+            {
+              "question": "Una persona te dice «¡Qué buena idea, la usaría seguro!». ¿Cuánto vale ese comentario?",
+              "options": [
+                "Mucho: es una validación directa del segmento",
+                "Poco: decirlo es gratis y no demuestra dolor",
+                "Bastante, si lo dijo antes de que terminaras de explicar"
+              ],
+              "answer": 1,
+              "explanation": "Un elogio no le cuesta nada a quien lo dice; la señal fuerte es lo que ya hizo o pagó."
+            },
+            {
+              "question": "¿Cuál de estas preguntas evitarías en una entrevista de problema?",
+              "options": [
+                "¿Qué hiciste la última vez que se te atrasó un cobro?",
+                "¿Cuánto tiempo te llevó cerrar el mes pasado?",
+                "¿Usarías una app que te avise de los cobros atrasados?"
+              ],
+              "answer": 2,
+              "explanation": "Pregunta por un futuro imaginado, y a eso la gente suele responder que sí por amabilidad."
+            },
+            {
+              "question": "Un dueño de taller cuenta que contrató a alguien medio día solo para perseguir pagos. ¿Qué te dice eso?",
+              "options": [
+                "Que el problema le duele: ya paga por resolverlo",
+                "Que ya lo tiene resuelto y no necesita nada más",
+                "Que es un caso aislado y conviene no tomarlo en cuenta"
+              ],
+              "answer": 0,
+              "explanation": "Gastar dinero en un sueldo para atacar el problema es la clase de inversión que delata dolor real."
+            },
+            {
+              "question": "Llevas diez minutos y hablaste casi todo tú, explicando tu idea. ¿Qué corriges?",
+              "options": [
+                "Nada: sin contexto la persona no puede responder bien",
+                "Termino de explicar y pido que la puntúe del 1 al 10",
+                "Me callo, pregunto por su último caso real y escucho"
+              ],
+              "answer": 2,
+              "explanation": "La entrevista sirve para escuchar su experiencia; explicar tu idea solo trae opiniones sobre ella."
+            },
+            {
+              "question": "¿En qué momento de la entrevista muestras tu idea, si la muestras?",
+              "options": [
+                "Al principio, para que sepa de qué se trata",
+                "Al final, después de entender su problema",
+                "En la mitad, cuando la charla pierde ritmo"
+              ],
+              "answer": 1,
+              "explanation": "Mostrarla antes sesga la conversación hacia tu solución; primero necesitas su historia sin influencias."
+            },
+            {
+              "question": "La persona dice «siempre reviso las facturas a mano». ¿Cuál es la mejor siguiente pregunta?",
+              "options": [
+                "¿Cuándo fue la última vez y cómo lo hiciste paso a paso?",
+                "¿Te gustaría que eso se hiciera de forma automática?",
+                "¿Cuántas veces por semana dirías que lo haces en promedio?"
+              ],
+              "answer": 0,
+              "explanation": "Ante un «siempre», un caso real y reciente muestra lo que de verdad pasa."
+            },
+            {
+              "question": "Terminaste la entrevista y te quedan dos minutos. ¿Qué te ayuda más para la próxima charla?",
+              "options": [
+                "Pedirle que te presente a alguien con el mismo problema",
+                "Preguntarle cuánto pagaría si la solución existiera hoy",
+                "Contarle tu plan de lanzamiento para generar expectativa"
+              ],
+              "answer": 0,
+              "explanation": "Una recomendación te consigue otra persona del segmento; las otras dos piden opiniones sobre el futuro o venden."
+            },
+            {
+              "question": "Dos personas se quejan del mismo problema. Una armó una planilla para manejarlo; la otra dice que «algún día» lo resolverá. ¿A quién le duele más?",
+              "options": [
+                "A la segunda, porque todavía no tiene ninguna solución",
+                "A las dos igual, porque mencionaron el mismo problema",
+                "A la primera, porque ya invirtió tiempo en resolverlo"
+              ],
+              "answer": 2,
+              "explanation": "Haber construido algo propio para salir del paso es evidencia de dolor; una intención a futuro no lo es."
             }
           ]
         },
@@ -1283,6 +1443,86 @@
               ],
               "answer": 0,
               "explanation": "Cinco personas revelan problemas, no porcentajes del total. Para proporciones a escala usas métricas."
+            },
+            {
+              "question": "Un compañero quiere explicarle al participante cómo funciona el menú antes de empezar el test. ¿Qué le dices?",
+              "options": [
+                "Que está bien, así el test avanza más rápido",
+                "Que no: queremos ver si lo entiende sin ayuda",
+                "Que lo explique solo si el participante es mayor"
+              ],
+              "answer": 1,
+              "explanation": "Si lo explicas antes, ya no observas si el menú se entiende solo, que es lo que el test busca."
+            },
+            {
+              "question": "¿Cuál de estas consignas nombra el camino en vez de la meta?",
+              "options": [
+                "Envía el reporte de ventas de marzo a tu contador",
+                "Agrega a tu socio como usuario de la cuenta",
+                "Abre el menú Ajustes y entra en la pestaña Usuarios"
+              ],
+              "answer": 2,
+              "explanation": "Dice qué menú y qué pestaña tocar, así que ya no se prueba si la gente los encuentra."
+            },
+            {
+              "question": "Cuatro de cinco participantes no encontraron el filtro de fechas. ¿Qué puedes afirmar?",
+              "options": [
+                "Que hay un problema serio para encontrar el filtro",
+                "Que el 80% de los clientes nunca lo encontrará",
+                "Que el filtro no le interesa a casi nadie"
+              ],
+              "answer": 0,
+              "explanation": "Un test chico revela que el problema existe, pero no permite calcular qué porcentaje del total lo sufrirá."
+            },
+            {
+              "question": "En una encuesta, el 90% dice que usa la búsqueda a diario. En el test, nadie la usó para encontrar un pedido. ¿Qué pesa más?",
+              "options": [
+                "La encuesta, porque tiene muchas más respuestas",
+                "Lo que viste en el test: lo que hacen",
+                "Ninguna de las dos hasta hacer otra encuesta"
+              ],
+              "answer": 1,
+              "explanation": "Cuando lo dicho y lo hecho chocan, la conducta observada es la evidencia más confiable."
+            },
+            {
+              "question": "Corregiste el paso de pago y repites el test con las mismas cinco personas. ¿Qué riesgo corres?",
+              "options": [
+                "Ninguno: así comparas mejor el antes y el después",
+                "Que tarden más porque ya se aburrieron de la tarea",
+                "Que ya conocen el flujo y no se traban como un nuevo"
+              ],
+              "answer": 2,
+              "explanation": "Quien ya pasó por la pantalla aprendió el camino; hace falta gente nueva para ver lo que le pasa a un usuario fresco."
+            },
+            {
+              "question": "Tienes presupuesto para 15 participantes. ¿Cómo lo usas mejor?",
+              "options": [
+                "Tres rondas de cinco, corrigiendo entre una y otra",
+                "Una sola ronda de quince, para tener más confianza",
+                "Quince encuestas, que son más rápidas de analizar"
+              ],
+              "answer": 0,
+              "explanation": "Cinco ya muestran los problemas grandes; corregir entre rondas permite ver si el arreglo funcionó y qué aparece después."
+            },
+            {
+              "question": "Tras corregir un problema grave, la nueva ronda muestra un error que antes nadie vio. ¿Cómo lo interpretas?",
+              "options": [
+                "Que la primera ronda estuvo mal hecha",
+                "Que los nuevos participantes no eran del segmento",
+                "Que el arreglo trajo o destapó un problema"
+              ],
+              "answer": 2,
+              "explanation": "Al quitar el obstáculo grande, la gente llega más lejos o choca con lo nuevo; por eso se hacen varias rondas."
+            },
+            {
+              "question": "Un participante dice al final «fue facilísimo», pero tardó cuatro minutos y volvió atrás tres veces. ¿Qué anotas?",
+              "options": [
+                "Que el paso le costó, aunque diga que fue fácil",
+                "Que fue fácil, porque él lo usó y así lo dice",
+                "Que necesita más práctica con apps en general"
+              ],
+              "answer": 0,
+              "explanation": "Las vueltas atrás y la demora son conducta; pesan más que la opinión que dio al terminar."
             }
           ]
         },
@@ -1366,6 +1606,86 @@
               ],
               "answer": 2,
               "explanation": "El mismo pedido puede esconder trabajos distintos. Cada trabajo define qué información importa y cuándo."
+            },
+            {
+              "question": "Tienes una app de recetas. Si el trabajo es resolver la cena de hoy, ¿cuál es un competidor real?",
+              "options": [
+                "Solo otras apps de recetas de la tienda",
+                "Pedir comida a domicilio esa noche",
+                "La marca del celular donde corre la app"
+              ],
+              "answer": 1,
+              "explanation": "El delivery también resuelve la cena, así que compite por el mismo trabajo aunque no sea una app de recetas."
+            },
+            {
+              "question": "Un contador pide «un botón para descargar todo en Excel». ¿Qué preguntas antes de construirlo?",
+              "options": [
+                "Qué hace con ese Excel después y quién lo recibe",
+                "Si prefiere el botón arriba o abajo de la tabla",
+                "Qué versión de Excel usa en su computadora"
+              ],
+              "answer": 0,
+              "explanation": "El botón es una solución imaginada; entender para qué y para quién revela el resultado que busca."
+            },
+            {
+              "question": "Muchos usuarios copian datos de tu app a un grupo de WhatsApp con su equipo. ¿Qué trabajo puede estar sin atender?",
+              "options": [
+                "Respaldar los datos por si la app falla",
+                "Pasar el rato chateando durante el día",
+                "Coordinar al equipo con la información del día"
+              ],
+              "answer": 2,
+              "explanation": "Ese atajo casero muestra que necesitan compartir y coordinar, algo que tu app no está resolviendo."
+            },
+            {
+              "question": "Si el trabajo de tus usuarios es cobrar rápido, ¿qué mejora de tu app de facturación apunta a ese trabajo?",
+              "options": [
+                "Que el cliente pague desde el mismo correo de la factura",
+                "Más plantillas para que la factura luzca más moderna",
+                "Un tema oscuro para usar la app cómodamente de noche"
+              ],
+              "answer": 0,
+              "explanation": "Acorta el camino hasta el pago, que es el resultado que el usuario persigue."
+            },
+            {
+              "question": "Un cliente pide «una alarma cuando falte stock». ¿Qué resultado es probable que busque?",
+              "options": [
+                "Recibir más notificaciones durante el día",
+                "No quedarse sin productos para vender",
+                "Tener un historial de alarmas del mes"
+              ],
+              "answer": 1,
+              "explanation": "La alarma es el medio; lo que quiere es seguir vendiendo sin quedarse vacío."
+            },
+            {
+              "question": "Una escuela pide «un chat en la app». Al preguntar, descubres que quieren avisar rápido a los padres de un cambio de horario. ¿Qué haces?",
+              "options": [
+                "Construyo el chat tal cual lo pidieron, completo",
+                "Busco la forma más simple de que el aviso llegue",
+                "Lo descarto, porque un chat no es parte del producto"
+              ],
+              "answer": 1,
+              "explanation": "El chat era la solución que imaginaron; el trabajo es que los padres se enteren a tiempo."
+            },
+            {
+              "question": "Un dentista anota en un post-it a qué pacientes llamar para confirmar el turno. ¿Qué deduces?",
+              "options": [
+                "Que hay un trabajo sin atender: asegurar que vengan",
+                "Que le gusta el papel y no hay nada que hacer",
+                "Que tu app debería imprimir post-its de colores"
+              ],
+              "answer": 0,
+              "explanation": "La solución casera señala una necesidad que ninguna herramienta le resuelve hoy."
+            },
+            {
+              "question": "Dos usuarios piden «alertas de gastos»: uno para no pasarse del presupuesto y otro para detectar fraudes. ¿Qué significa «mejor» en cada caso?",
+              "options": [
+                "Lo mismo: más alertas y más rápidas para los dos",
+                "Lo decide el que más usa la app de los dos",
+                "Distinto: avisar antes del límite o ante algo raro"
+              ],
+              "answer": 2,
+              "explanation": "Cada uno persigue un resultado diferente, así que una buena alerta se mide distinto en cada caso."
             }
           ]
         },
@@ -1449,6 +1769,86 @@
               ],
               "answer": 2,
               "explanation": "El umbral era el acuerdo. Analizar el porqué puede dar una mejor apuesta, pero moverlo invalida el experimento."
+            },
+            {
+              "question": "Completa: «Creemos que avisar por SMS hará que los pacientes vengan a su turno; lo sabremos si…»",
+              "options": [
+                "…los pacientes están más contentos con la clínica",
+                "…las ausencias bajan de 20% a 10% en un mes",
+                "…el equipo siente que el SMS fue buena idea"
+              ],
+              "answer": 1,
+              "explanation": "Nombra una métrica y el cambio de número esperado, así que el resultado puede confirmarla o desmentirla."
+            },
+            {
+              "question": "Antes de lanzar fijaste «éxito si las reservas pasan de 100 a 130 por semana». Llegaron a 145. ¿Qué concluyes?",
+              "options": [
+                "Que la hipótesis quedó confirmada según lo acordado",
+                "Que hay que subir el umbral a 150 para ser exigentes",
+                "Nada: superar la meta indica que el umbral era malo"
+              ],
+              "answer": 0,
+              "explanation": "El criterio se fijó antes y el resultado lo superó; mover el umbral después sería acomodarlo a los datos."
+            },
+            {
+              "question": "Un compañero propone: «Lanzamos y después vemos qué número es bueno». ¿Qué riesgo tiene?",
+              "options": [
+                "Ninguno: así el número refleja la realidad del producto",
+                "Que el lanzamiento se demore por falta de datos",
+                "Que cualquier subida termine pareciendo un éxito"
+              ],
+              "answer": 2,
+              "explanation": "Sin un umbral previo, el criterio se elige mirando el resultado y todo parece funcionar."
+            },
+            {
+              "question": "Quieres crear una app para que peluquerías manejen su agenda. ¿Qué suposición pruebas antes que nada?",
+              "options": [
+                "Que las peluquerías sufren de verdad con su agenda",
+                "Que prefieren la app en violeta antes que en azul",
+                "Que van a pagar con tarjeta y no por transferencia"
+              ],
+              "answer": 0,
+              "explanation": "Si ese dolor no existe, nada de lo demás importa; es la apuesta que sostiene a todas las otras."
+            },
+            {
+              "question": "¿Qué dato podría desmentir «Creemos que el resumen semanal hará volver a los usuarios inactivos»?",
+              "options": [
+                "Que los inactivos que lo reciben no vuelven más que el resto",
+                "Que el diseño del resumen semanal recibió muchos elogios",
+                "Que el equipo terminó el resumen antes de lo planeado"
+              ],
+              "answer": 0,
+              "explanation": "Compara el resultado que la hipótesis promete; si no hay diferencia, la apuesta falló."
+            },
+            {
+              "question": "El equipo discute si el botón de compra va en verde o en azul, pero nadie habló todavía con clientes. ¿Qué sugieres?",
+              "options": [
+                "Probar primero los dos colores con un experimento",
+                "Elegir el verde, que suele convertir mejor",
+                "Validar antes que los clientes tengan ese dolor"
+              ],
+              "answer": 2,
+              "explanation": "El color es un detalle; la suposición de mayor riesgo es si el problema es real para los clientes."
+            },
+            {
+              "question": "Hipótesis A: «de 10% a 15%». Hipótesis B: «mejorará algo». A no llegó y B «se cumplió». ¿Cuál te enseñó más?",
+              "options": [
+                "B, porque se cumplió y confirma el rumbo",
+                "A, porque podía fallar y te avisa que algo no anda",
+                "Ninguna, porque una de las dos no llegó a la meta"
+              ],
+              "answer": 1,
+              "explanation": "Solo una apuesta que puede fallar te da información; B se cumplía con casi cualquier resultado."
+            },
+            {
+              "question": "¿Por qué conviene que el umbral sea un número y no «que mejore»?",
+              "options": [
+                "Porque un número suena más profesional en el informe",
+                "Porque así el experimento termina más rápido",
+                "Porque «que mejore» se cumple con cualquier subida mínima"
+              ],
+              "answer": 2,
+              "explanation": "Un número concreto define qué resultado cuenta como fracaso; una mejora vaga no puede fallar."
             }
           ]
         },
@@ -1533,6 +1933,86 @@
               ],
               "answer": 2,
               "explanation": "Una de protección detecta si la mejora causó daño en otro lado, como pedidos que se completan pero salen mal."
+            },
+            {
+              "question": "Embudo: 2000 llegan, 400 prueban la feature y 300 vuelven la semana siguiente. ¿Dónde está la caída más grande?",
+              "options": [
+                "Entre llegar y probar",
+                "Entre probar y volver",
+                "No hay una caída importante"
+              ],
+              "answer": 0,
+              "explanation": "Se pierden 1600 de 2000 (80%) antes de probar, frente a 100 de 400 (25%) después."
+            },
+            {
+              "question": "Una feature está encendida para 500 de 5000 usuarios y la usaron 200. ¿Cuál es su adopción?",
+              "options": [
+                "4%, dividiendo por los 5000 usuarios",
+                "40%, sobre los 500 que la tenían",
+                "10%, que es la parte que la tiene encendida"
+              ],
+              "answer": 1,
+              "explanation": "Solo los 500 con el flag podían usarla: 200 / 500 = 40%."
+            },
+            {
+              "question": "¿Cuál de estos números es una métrica de vanidad?",
+              "options": [
+                "Cuántos usuarios completaron su primera factura",
+                "Cuántos volvieron a usar la app al mes siguiente",
+                "Cuántas veces se compartió el anuncio en redes"
+              ],
+              "answer": 2,
+              "explanation": "Puede crecer sin que nadie obtenga valor del producto; los otros dos reflejan uso real."
+            },
+            {
+              "question": "Mejoraste el checkout y las compras subieron 8%, pero los tickets por cobros dobles se triplicaron. ¿Qué concluyes?",
+              "options": [
+                "Que la mejora rompió otra cosa y hay que revisarla",
+                "Que es un éxito, porque las compras subieron",
+                "Que soporte necesita más gente por el crecimiento"
+              ],
+              "answer": 0,
+              "explanation": "La métrica de protección se disparó: la mejora tiene un costo que hay que atender antes de celebrar."
+            },
+            {
+              "question": "La retención promedio es 40%. La cohorte de enero retiene 50% y la de marzo 25%. ¿Qué preguntas primero?",
+              "options": [
+                "Cómo sumar más usuarios para subir el promedio",
+                "Qué cambió para quienes empezaron en marzo",
+                "Por qué el promedio no es 50% como en enero"
+              ],
+              "answer": 1,
+              "explanation": "La cohorte nueva retiene mucho peor; el promedio esconde esa caída y hay que buscar su causa."
+            },
+            {
+              "question": "Tu equipo celebra 50.000 visitas a la página de precios. ¿Qué número pedirías para saber si hubo valor?",
+              "options": [
+                "Cuántas de esas visitas llegaron desde celulares",
+                "Cuántos se suscribieron y siguieron usándolo",
+                "Cuánto tiempo pasaron en promedio en la página"
+              ],
+              "answer": 1,
+              "explanation": "Las visitas no dicen si alguien obtuvo valor; suscribirse y seguir usándolo sí."
+            },
+            {
+              "question": "Encendiste una feature para el 10% y su uso se ve bajísimo en el tablero general. ¿Qué revisas primero?",
+              "options": [
+                "Que el tablero divida solo por quienes tienen el flag",
+                "Que la feature tenga un botón más grande y visible",
+                "Que el anuncio haya llegado a todos los usuarios"
+              ],
+              "answer": 0,
+              "explanation": "Si divide por todos, el 90% que no puede usarla hunde el número aunque la feature funcione."
+            },
+            {
+              "question": "Embudo: 1000 llegan, 900 prueban y 100 vuelven. El equipo quiere atraer más visitantes. ¿Qué le dices?",
+              "options": [
+                "Que es buena idea: más visitas llenan todo el embudo",
+                "Que antes conviene mejorar la llegada a la feature",
+                "Que la pregunta está en por qué tan pocos vuelven"
+              ],
+              "answer": 2,
+              "explanation": "De 900 a 100 se pierde casi todo: esa es la caída más grande y la próxima pregunta."
             }
           ]
         },
@@ -1607,6 +2087,86 @@
               ],
               "answer": 2,
               "explanation": "Quienes se ofrecen suelen ser más activos o curiosos. Solo la asignación al azar hace comparables a los grupos."
+            },
+            {
+              "question": "Quieres probar si un nuevo flujo de reserva se entiende, sin programar nada. ¿Qué usas?",
+              "options": [
+                "Pantallas dibujadas en papel para recorrer el flujo",
+                "La versión final, pero solo con el equipo interno",
+                "Un informe con lo que hacen los competidores"
+              ],
+              "answer": 0,
+              "explanation": "Un prototipo de papel es lo mínimo que permite ver si el flujo se entiende antes de construirlo."
+            },
+            {
+              "question": "Tras una vuelta, el número mejoró un poco pero no llegó a la meta. ¿Cuál es una decisión válida?",
+              "options": [
+                "Seguir midiendo sin cambiar nada hasta fin de año",
+                "Ajustar el cambio y planear la próxima vuelta",
+                "Esperar a que alguien del equipo proponga algo"
+              ],
+              "answer": 1,
+              "explanation": "Ajustar es una de las decisiones que cierran una vuelta; las otras dos dejan el ciclo sin decisión."
+            },
+            {
+              "question": "El grupo con el cambio corrió en marzo y el de control en enero. ¿Qué problema tiene?",
+              "options": [
+                "Ninguno, mientras los dos grupos tengan el mismo tamaño",
+                "Que el control debió ser más grande que el grupo nuevo",
+                "Que no son las mismas fechas y la época se mezcla"
+              ],
+              "answer": 2,
+              "explanation": "Meses distintos traen comportamientos distintos, así que no sabes si la diferencia vino del cambio."
+            },
+            {
+              "question": "Para armar los grupos, pones a los clientes más activos con el cambio y al resto como control. ¿Qué falla?",
+              "options": [
+                "Los grupos no son al azar y ya eran distintos",
+                "El control debería tener a los más activos",
+                "Nada, porque así el cambio se prueba mejor"
+              ],
+              "answer": 0,
+              "explanation": "Si los grupos difieren desde antes, cualquier diferencia puede deberse a eso y no al cambio."
+            },
+            {
+              "question": "Planeaste dos semanas. Al quinto día la métrica cae 4% y tu jefe quiere cortar. ¿Qué respondes?",
+              "options": [
+                "Que sí, porque una caída temprana siempre se confirma",
+                "Que conviene completar las dos semanas acordadas",
+                "Que hay que cambiar de métrica para ver otra cosa"
+              ],
+              "answer": 1,
+              "explanation": "Los primeros días suben y bajan por azar; respetar la duración fijada evita conclusiones falsas."
+            },
+            {
+              "question": "¿Qué hace que una vuelta del ciclo cuente como aprendizaje?",
+              "options": [
+                "Que se haya lanzado algo nuevo a producción",
+                "Que se hayan juntado muchos datos de uso",
+                "Que cierre decidiendo si seguir, ajustar o dejarlo"
+              ],
+              "answer": 2,
+              "explanation": "Lo que convierte la actividad en aprendizaje es la decisión con la que termina la vuelta."
+            },
+            {
+              "question": "En 3 semanas, el grupo con el cambio vendió 12% más que su control elegido al azar en las mismas fechas. ¿Qué concluyes?",
+              "options": [
+                "Que la diferencia probablemente se debe al cambio",
+                "Que fue la temporada, porque coincidió con ventas altas",
+                "Nada, porque falta comparar con el mes anterior"
+              ],
+              "answer": 0,
+              "explanation": "Con control al azar y mismas fechas, la temporada afecta a ambos grupos por igual; lo que los separa es el cambio."
+            },
+            {
+              "question": "El plan anual con descuento solo lo ven quienes entran a la página de facturación, y ellos pagan más. ¿Por qué no prueba que funcione?",
+              "options": [
+                "Porque el descuento es demasiado chico para medirlo",
+                "Porque faltó correrlo durante más semanas",
+                "Porque quienes entran ahí ya eran distintos del resto"
+              ],
+              "answer": 2,
+              "explanation": "Los que llegan solos a esa página ya son un grupo particular, así que no se comparan con el resto."
             }
           ]
         }

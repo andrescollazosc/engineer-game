@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent } from 'react';
 import type { Explorable } from '../../../content';
 import { prefersReducedMotion } from '../../../shared/shuffle';
 import { centerArt, pieceArt } from '../art';
+import { BAND_TEXT, PIECE_ROUND, pieceBand } from '../../progress/rules';
 import type { MachineState } from '../machine';
 
 interface Props {
@@ -9,12 +10,14 @@ interface Props {
   portrait: boolean;
   state: MachineState;
   found: readonly string[];
+  /** Mejor ronda de cada pieza, en aciertos sobre PIECE_ROUND. */
+  best: Readonly<Record<string, number>>;
   next: string | undefined;
   onPiece(id: string): void;
 }
 
 /** El dibujo del mundo: el centro, los cables y las siete piezas. */
-export function Scene({ world: x, portrait, state, found, next, onPiece }: Props) {
+export function Scene({ world: x, portrait, state, found, best, next, onPiece }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const engine = useRef<SVGGElement>(null);
   const flow = useRef<SVGCircleElement>(null);
@@ -41,7 +44,7 @@ export function Scene({ world: x, portrait, state, found, next, onPiece }: Props
     'data-p': id,
     tabIndex: 0,
     role: 'button',
-    'aria-label': x.pieces[id]!.name + (found.includes(id) ? ', encendida' : ''),
+    'aria-label': x.pieces[id]!.name + (found.includes(id) ? ', encendida' : '') + (best[id] != null ? `, ${BAND_TEXT[pieceBand(best[id]!, PIECE_ROUND)].short} ${best[id]} de ${PIECE_ROUND}` : ''),
     onClick: () => onPiece(id),
     onKeyDown: (e: KeyboardEvent) => onKey(e, id),
   });
@@ -97,6 +100,7 @@ export function Scene({ world: x, portrait, state, found, next, onPiece }: Props
               <rect x={w / 2 - 70} y="22" width="140" height="36" rx="18" fill={p.color} />
             </g>
             <text className="lab" x={w / 2} y="47" style={{ strokeWidth: 0, fill: '#2a1f45' }}>{p.name}</text>
+            <Badge score={best[frame]} x={w / 2} y={66} />
           </g>
         );
       })()}
@@ -126,6 +130,7 @@ export function Scene({ world: x, portrait, state, found, next, onPiece }: Props
               </g>
             </g>
             <text className="lab" x={cx} y={cy + 162}>{p.name}</text>
+            <Badge score={best[ring]} x={cx} y={cy + 172} />
           </g>
         );
       })()}
@@ -138,10 +143,25 @@ export function Scene({ world: x, portrait, state, found, next, onPiece }: Props
             <circle className="halo" r="82" />
             <g className="art" dangerouslySetInnerHTML={{ __html: pieceArt(p.art!, p.color) }} />
             <text className="lab" y={p.labelY ?? 82}>{p.name}</text>
+            <Badge score={best[id]} x={0} y={(p.labelY ?? 82) + 10} />
           </g>
         );
       })}
       <circle ref={flow} r="8" fill="#fff4e0" stroke="#ff8a3d" strokeWidth="3" opacity="0" />
     </svg>
+  );
+}
+
+/** Etiqueta con el mejor puntaje de la pieza, centrada en x y con el borde superior en y. */
+function Badge({ score, x, y }: { score: number | undefined; x: number; y: number }) {
+  if (score == null) return null;
+  const band = pieceBand(score, PIECE_ROUND);
+  const text = `${BAND_TEXT[band].short} ${score}/${PIECE_ROUND}`;
+  const width = 24 + text.length * 8.4;
+  return (
+    <g className={`badge ${band}`} aria-hidden="true">
+      <rect x={x - width / 2} y={y} width={width} height="26" rx="13" />
+      <text x={x} y={y + 18}>{text}</text>
+    </g>
   );
 }

@@ -1,5 +1,5 @@
 import type { Choice, Explorable } from '../../content';
-import { DIAG_ROUND, PIECE_ROUND } from '../progress/rules';
+import { DIAG_ROUND, PIECE_ROUND, piecePasses } from '../progress/rules';
 import { draw } from '../../shared/shuffle';
 
 /**
@@ -13,9 +13,12 @@ export type Mode = 'explore' | 'sim' | 'diag';
 export type Then = { t: 'point' } | { t: 'intro' } | { t: 'ask'; piece: string } | { t: 'diag' };
 
 export type Guide =
-  | { t: 'say'; lines: string[]; i: number; last: string; then: Then }
+  /** `retry`: pieza ya aprobada que se puede volver a intentar para mejorar el puntaje. */
+  | { t: 'say'; lines: string[]; i: number; last: string; then: Then; retry?: string }
   /** `questions` es la ronda sorteada del banco de la pieza. */
   | { t: 'ask'; piece: string; questions: Choice[]; k: number; correct: number; picked: number | null }
+  /** Resultado de la ronda de una pieza; `passed` dice si alcanzó el 75 %. */
+  | { t: 'result'; piece: string; correct: number; total: number; passed: boolean }
   | { t: 'point' }
   | { t: 'sim'; i: number }
   | { t: 'diagCase' }
@@ -47,8 +50,11 @@ export type MachineEvent =
   | { type: 'sayNext' }
   | { type: 'sayBack' }
   | { type: 'answer'; option: number }
-  /** Después de la última pregunta, `foundAfter` ya incluye la pieza recién encontrada. */
-  | { type: 'answerContinue'; foundAfter: number }
+  | { type: 'answerContinue' }
+  /** Cerrar el resultado; `foundAfter` ya incluye la pieza si se acaba de aprobar. */
+  | { type: 'resultNext'; foundAfter: number }
+  /** Otra ronda de la pieza: `review` vuelve a mostrar la enseñanza antes de preguntar. */
+  | { type: 'retry'; piece: string; review: boolean }
   | { type: 'click'; piece: string; seen: Seen }
   | { type: 'startSim' }
   | { type: 'simNext' }
@@ -62,7 +68,7 @@ export function nextPiece(x: Explorable, found: readonly string[]): string | und
   return x.order.find(id => !found.includes(id));
 }
 
-const say = (lines: string[], then: Then, last = 'Entendido'): Guide => ({ t: 'say', lines, i: 0, last, then });
+const say = (lines: string[], then: Then, last = 'Entendido'): Extract<Guide, { t: 'say' }> => ({ t: 'say', lines, i: 0, last, then });
 const pulse = (s: MachineState, piece: string) => ({ piece, n: (s.pulse?.n ?? 0) + 1 });
 const point = (s: MachineState): MachineState => ({ ...s, mode: 'explore', focus: null, guide: { t: 'point' } });
 
@@ -105,13 +111,20 @@ export function createMachine(x: Explorable, random: () => number = Math.random)
       }
       case 'answerContinue': {
         if (g.t !== 'ask' || g.picked == null) return s;
-        const { questions } = g;
-        if (g.k + 1 < questions.length) return { ...s, guide: { ...g, k: g.k + 1, picked: null } };
-        const tally = questions.length > 1 ? [`Acertaste ${g.correct} de ${questions.length}.`] : [];
-        const after = { ...s, pulse: pulse(s, g.piece) };
-        if (e.foundAfter === total) return { ...after, focus: null, guide: say([...tally, ...x.finale], { t: 'point' }, 'Vamos') };
-        if (tally.length) return { ...after, guide: say(tally, { t: 'point' }, 'Seguir') };
-        return point(after);
+        if (g.k + 1 < g.questions.length) return { ...s, guide: { ...g, k: g.k + 1, picked: null } };
+        const total = g.questions.length;
+        return { ...s, pulse: pulse(s, g.piece), guide: { t: 'result', piece: g.piece, correct: g.correct, total, passed: piecePasses(g.correct, total) } };
+      }
+      case 'resultNext': {
+        if (g.t !== 'result') return s;
+        if (g.passed && e.foundAfter === total) return { ...s, focus: null, guide: say(x.finale, { t: 'point' }, 'Vamos') };
+        return point(s);
+      }
+      case 'retry': {
+        const p = x.pieces[e.piece];
+        if (!p) return s;
+        const then: Then = { t: 'ask', piece: e.piece };
+        return { ...s, focus: e.piece, guide: e.review ? say(p.lines, then, 'Ponme a prueba') : resolve(s, then).guide };
       }
       case 'click': {
         if (s.mode === 'sim') return s;
@@ -128,7 +141,7 @@ export function createMachine(x: Explorable, random: () => number = Math.random)
         }
         const p = x.pieces[e.piece];
         if (!p) return s;
-        if (e.seen.found.includes(e.piece)) return { ...s, focus: e.piece, pulse: pulse(s, e.piece), guide: say(p.lines, { t: 'point' }, 'Volver') };
+        if (e.seen.found.includes(e.piece)) return { ...s, focus: e.piece, pulse: pulse(s, e.piece), guide: { ...say(p.lines, { t: 'point' }, 'Volver'), retry: e.piece } };
         if (e.piece === nextPiece(x, e.seen.found)) return { ...s, focus: e.piece, pulse: pulse(s, e.piece), guide: say(p.lines, { t: 'ask', piece: e.piece }, 'Ponme a prueba') };
         return { ...s, guide: say(['Eso todavía está apagado. Empieza por lo que brilla.'], { t: 'point' }, 'Ok') };
       }

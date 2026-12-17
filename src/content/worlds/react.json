@@ -1236,6 +1236,86 @@
               ],
               "answer": 0,
               "explanation": "Un componente es la unidad de reutilización: un cambio de formato o de moneda se hace una vez y se ve en todas partes."
+            },
+            {
+              "question": "Tu componente `Saludo` recibe un nombre y debe mostrar «Hola, Ana». ¿Qué hace la función?",
+              "options": [
+                "Devuelve el JSX con el saludo ya armado",
+                "Escribe el saludo con document.write al cargar",
+                "Guarda el saludo en un archivo de plantilla aparte"
+              ],
+              "answer": 0,
+              "explanation": "Un componente es una función que regresa lo que React debe pintar; aquí, el JSX con el saludo."
+            },
+            {
+              "question": "Vienes de Angular y quieres crear un `Menu` en React. ¿Qué necesitas como mínimo?",
+              "options": [
+                "Un decorador @Component con selector y plantilla",
+                "Una clase registrada en un módulo de React",
+                "Una función llamada Menu que devuelva JSX"
+              ],
+              "answer": 2,
+              "explanation": "En React no hay decoradores ni módulos: basta una función con nombre en mayúscula que devuelva la interfaz."
+            },
+            {
+              "question": "El mismo botón «Comprar» aparece en seis pantallas y cada una lo copió a mano. Cambia el color de marca. ¿Qué te habría ahorrado trabajo?",
+              "options": [
+                "Un comentario en cada copia que recuerde el color",
+                "Un componente BotonComprar reutilizado en las seis",
+                "Un archivo CSS distinto para cada pantalla"
+              ],
+              "answer": 1,
+              "explanation": "Si algo se repite, al volverlo componente lo cambias en un solo sitio y se actualiza en todas las pantallas."
+            },
+            {
+              "question": "En el árbol `<App>` → `<Carrito>` → `<ItemCarrito>`, ¿qué relación tiene ItemCarrito con App?",
+              "options": [
+                "Es nieto: App dibuja a Carrito y Carrito lo dibuja",
+                "Es hermano de App, porque ambos son funciones",
+                "Ninguna: cada componente vive aislado del resto"
+              ],
+              "answer": 0,
+              "explanation": "Los componentes se arman unos dentro de otros como un árbol, así que ItemCarrito cuelga de App a través de Carrito."
+            },
+            {
+              "question": "¿Cuál de estos componentes cumple mejor con tener una sola responsabilidad?",
+              "options": [
+                "`<Perfil>`, que dibuja, valida y calcula impuestos",
+                "`<App>`, que tiene toda la lógica de la tienda",
+                "`<Avatar>`, que solo dibuja la foto del usuario"
+              ],
+              "answer": 2,
+              "explanation": "Avatar solo cambia por un motivo: cómo se ve la foto. Los otros mezclan razones muy distintas para cambiar."
+            },
+            {
+              "question": "Un campo definido como componente dentro de `Formulario` pierde lo escrito cada vez que el formulario se redibuja. ¿Qué lo arregla?",
+              "options": [
+                "Envolver el campo en un div con un id fijo",
+                "Declarar el campo fuera de la función Formulario",
+                "Volver a escribir el texto desde un useEffect"
+              ],
+              "answer": 1,
+              "explanation": "Declarado afuera, el campo es la misma función en cada render, así que React no lo desmonta y conserva lo escrito."
+            },
+            {
+              "question": "Escribiste la función `Tarjeta`, que devuelve JSX. ¿Cómo haces que aparezca en pantalla?",
+              "options": [
+                "Usándola en el JSX de otro componente: `<Tarjeta />`",
+                "Registrándola en un archivo global de rutas",
+                "Importándola desde el CSS de la página"
+              ],
+              "answer": 0,
+              "explanation": "Un componente aparece cuando otro lo usa en su JSX; así se arma el árbol de la pantalla."
+            },
+            {
+              "question": "Quieres que `<Encabezado>` muestre el título que le indique quien lo usa. ¿Cómo lo obtiene?",
+              "options": [
+                "Leyéndolo de una variable global de la página",
+                "Declarándolo con un decorador @Input de Angular",
+                "Como un dato que recibe la función al usarse"
+              ],
+              "answer": 2,
+              "explanation": "El componente es una función que recibe datos: quien lo usa le pasa el título y la función lo dibuja."
             }
           ]
         },
@@ -1320,6 +1400,86 @@
               ],
               "answer": 0,
               "explanation": "JSX escapa las expresiones por defecto, lo que previene inyección. Solo dangerouslySetInnerHTML inserta HTML crudo, y por eso se llama así."
+            },
+            {
+              "question": "¿Qué muestra `<p>{precio * 2}</p>` si `precio` vale 5?",
+              "options": [
+                "El número 10",
+                "El texto «precio * 2» tal cual",
+                "Un error: en JSX no se opera"
+              ],
+              "answer": 0,
+              "explanation": "Entre llaves va una expresión de JavaScript; React la evalúa y muestra su resultado."
+            },
+            {
+              "question": "Debes mostrar los nombres de `usuarios` dentro de un `<ul>`. ¿Qué escribes?",
+              "options": [
+                "`@for (u of usuarios) { <li>{u.nombre}</li> }`",
+                "`<li *ngFor=\"let u of usuarios\">{u.nombre}</li>`",
+                "`{usuarios.map(u => <li key={u.id}>{u.nombre}</li>)}`"
+              ],
+              "answer": 2,
+              "explanation": "En React se recorre con map de JavaScript y cada elemento lleva una key que sale del dato."
+            },
+            {
+              "question": "Una lista de tareas usa `key={Math.random()}`. ¿Qué problema trae?",
+              "options": [
+                "Ninguno: cada key es distinta, así que es perfectamente única",
+                "La key cambia en cada render y React no reconoce los elementos",
+                "React rechaza números como key y no dibuja la lista entera"
+              ],
+              "answer": 1,
+              "explanation": "Una key tiene que ser estable: si cambia en cada render, React cree que todos los elementos son nuevos."
+            },
+            {
+              "question": "Tu componente devuelve `<h1>Hola</h1><p>Texto</p>` sin nada alrededor. ¿Qué pasa?",
+              "options": [
+                "Falla: necesita un solo elemento raíz, como `<>...</>`",
+                "Funciona: React une los dos elementos por su cuenta",
+                "React dibuja solo el h1 y descarta el párrafo"
+              ],
+              "answer": 0,
+              "explanation": "Un componente devuelve una sola raíz; un Fragment agrupa ambos sin agregar nodos al DOM."
+            },
+            {
+              "question": "¿Por qué en JSX funciona `{activo ? 'Sí' : 'No'}` pero no un `if` entre las llaves?",
+              "options": [
+                "Porque entre llaves va algo que produce un valor, y un if no lo produce",
+                "Porque React prohíbe por completo las condiciones dentro del JSX",
+                "Porque el if solo existe en las plantillas de Angular, no en JavaScript"
+              ],
+              "answer": 0,
+              "explanation": "Las llaves aceptan expresiones; el ternario da un valor y el if es una instrucción. Para un if, retorna antes del JSX."
+            },
+            {
+              "question": "Tus productos vienen de la API con un `sku` único. ¿Qué usas como key?",
+              "options": [
+                "La posición en el arreglo",
+                "El sku de cada producto",
+                "El nombre en mayúsculas"
+              ],
+              "answer": 1,
+              "explanation": "La key debe salir del dato y ser única; el sku cumple ambas cosas aunque la lista se reordene."
+            },
+            {
+              "question": "¿Qué hace `<h2>{usuario.nombre.toUpperCase()}</h2>`?",
+              "options": [
+                "Muestra el texto de la llamada sin ejecutarla",
+                "Falla: entre llaves solo caben variables sueltas",
+                "Muestra el nombre del usuario en mayúsculas"
+              ],
+              "answer": 2,
+              "explanation": "Una llamada a un método es una expresión de JavaScript; React la ejecuta y pinta el resultado."
+            },
+            {
+              "question": "Quieres que un nombre de usuario malicioso no meta etiquetas en tu página. ¿Qué haces al mostrarlo?",
+              "options": [
+                "Limpiarlo a mano en cada render o se ejecutará",
+                "Ponerlo entre llaves: React ya lo pinta como texto",
+                "Insertarlo con innerHTML para controlarlo mejor"
+              ],
+              "answer": 1,
+              "explanation": "React escapa lo que va entre llaves, así que el contenido se ve como texto y no como HTML."
             }
           ]
         },
@@ -1340,6 +1500,7 @@
             "Este sobre son las props: los datos que un componente padre le pasa a un hijo.",
             "Bajan en una sola dirección, de padre a hijo, y el hijo no las modifica. Son como los inputs de Angular.",
             "Si el hijo necesita avisar algo hacia arriba, el padre le pasa una función por props, por ejemplo onGuardar. Es el equivalente a un output.",
+            "Si dos hermanos necesitan el mismo dato, guárdalo en su padre común: él lo reparte por props y quien lo cambia avisa con una función. A eso se le llama levantar el estado.",
             "Las props no se congelan: cada vez que el padre las cambia, el hijo se redibuja con lo que recibe. Pero si el hijo copió esa prop en useState, ese estado solo toma su valor inicial al montar y ya no se entera de los cambios.",
             "Las props llegan en un objeto que puedes desestructurar: con `{ texto, ...resto }` separas lo que usas y con `{...resto}` reenvías los demás atributos, como disabled o type, a un elemento nativo.",
             "En un formulario, si el padre le da al input su valor con value y recibe cada tecla con onChange, ese input es un componente controlado: el dato es del padre. Si el input guarda solo lo que escribes, es no controlado. React no tiene two-way binding como ngModel: la ida y la vuelta las escribes tú."
@@ -1404,6 +1565,86 @@
               ],
               "answer": 0,
               "explanation": "React no tiene two-way binding como [(ngModel)]: el valor baja por props y el cambio sube por la función. Así el padre siempre tiene la verdad."
+            },
+            {
+              "question": "Un `<Selector>` de talla debe hacer que el padre `<Producto>` muestre el precio de esa talla. ¿Qué flujo armas?",
+              "options": [
+                "Selector cambia directo la prop precio de Producto",
+                "Producto lee la talla del DOM del Selector por id",
+                "Producto le pasa onElegir y Selector la llama con la talla"
+              ],
+              "answer": 2,
+              "explanation": "Para hablar hacia arriba, el padre entrega una función y el hijo la invoca; luego el padre actualiza lo suyo."
+            },
+            {
+              "question": "¿En qué dirección viajan los datos por props en `<App>` → `<Lista>` → `<Item>`?",
+              "options": [
+                "De Item hacia App, en cada cambio",
+                "De App hacia Item, nivel por nivel",
+                "En ambos sentidos, como [(ngModel)]"
+              ],
+              "answer": 1,
+              "explanation": "Las props solo bajan, de cada padre a su hijo; nunca suben solas."
+            },
+            {
+              "question": "Un `<input>` tiene `value={texto}` pero no tiene onChange. ¿Qué pasa cuando el usuario escribe?",
+              "options": [
+                "El campo no cambia: nadie actualiza el valor del padre",
+                "El campo cambia y React actualiza texto por su cuenta",
+                "El campo cambia y texto se actualiza al enviar el form"
+              ],
+              "answer": 0,
+              "explanation": "El valor es del padre y React no hace two-way binding: sin onChange que lo actualice, el campo sigue igual."
+            },
+            {
+              "question": "Un `<input />` sin value ni onChange guarda él mismo lo que escribes. ¿Cómo se le llama?",
+              "options": [
+                "Controlado: el padre es el dueño del dato",
+                "Two-way binding automático entre ambos",
+                "No controlado: el dato vive en el propio input"
+              ],
+              "answer": 2,
+              "explanation": "Si el padre no le da el valor ni recibe las teclas, el input se queda con su propio dato."
+            },
+            {
+              "question": "`function Campo({ etiqueta, ...resto })` hace `<input {...resto} />`. Lo usas como `<Campo etiqueta=\"Email\" type=\"email\" required />`. ¿Qué recibe el input?",
+              "options": [
+                "type y required, pero no etiqueta",
+                "Solo etiqueta, que es la única con nombre",
+                "Nada: resto solo junta props de estilo"
+              ],
+              "answer": 0,
+              "explanation": "etiqueta se separa al desestructurar, y todo lo demás queda en resto, que se reenvía al input."
+            },
+            {
+              "question": "Un `<Modal>` copia la prop `titulo` en `useState(titulo)`. El padre lo reabre con otro título y aparece el viejo. ¿Qué lo arregla?",
+              "options": [
+                "Volver a llamar a useState(titulo) en un if",
+                "Mostrar la prop directo, sin copiarla al estado",
+                "Cambiar props.titulo desde el hijo al abrirse"
+              ],
+              "answer": 1,
+              "explanation": "La prop sí se actualiza en cada render; el estado copiado no. Leer la prop directo siempre muestra lo último."
+            },
+            {
+              "question": "Migras un componente de Angular con `@Input() precio` y `@Output() comprar`. ¿Cómo quedan en React?",
+              "options": [
+                "Ambos como props: precio un dato y onComprar una función",
+                "precio como prop y comprar como un EventEmitter importado",
+                "Ambos como estado interno del hijo con useState"
+              ],
+              "answer": 0,
+              "explanation": "El input pasa a ser una prop de datos y el output una prop con una función que el hijo llama."
+            },
+            {
+              "question": "`<Filtro>` cambia un filtro que también usa su hermano `<Tabla>`. ¿Dónde conviene que viva ese dato?",
+              "options": [
+                "En el padre de ambos, que se lo baja a los dos",
+                "En Filtro, y Tabla lo obtiene leyendo sus props",
+                "En Tabla, y Filtro lo cambia con props.filtro ="
+              ],
+              "answer": 0,
+              "explanation": "Como los datos solo bajan, el padre común lo guarda, se lo pasa a ambos y le da a Filtro una función para cambiarlo."
             }
           ]
         },
@@ -1488,6 +1729,86 @@
               ],
               "answer": 0,
               "explanation": "Modelar los estados válidos evita contradicciones. Con TypeScript, una unión discriminada hace que lo imposible ni compile."
+            },
+            {
+              "question": "Tienes el estado `tareas`. ¿Cómo muestras cuántas están pendientes?",
+              "options": [
+                "Con otro useState pendientes que actualizas a mano",
+                "Con un contador global que suma en cada cambio",
+                "Filtrándolas al dibujar y contando el resultado"
+              ],
+              "answer": 2,
+              "explanation": "Si se puede calcular con lo que ya tienes, se calcula al dibujar; otro estado se puede desincronizar."
+            },
+            {
+              "question": "Llamas `setContador(5)`. ¿Qué hace React después?",
+              "options": [
+                "Llama de nuevo a tu componente, ahora con contador en 5",
+                "Cambia el número en el DOM sin llamar a tu componente",
+                "Nada hasta que el usuario recargue la página completa"
+              ],
+              "answer": 0,
+              "explanation": "La función set avisa a React, que vuelve a ejecutar el componente con el valor nuevo."
+            },
+            {
+              "question": "Escribes `useState(calcularPrecios())` y esa función es lenta. ¿Qué ocurre en cada render?",
+              "options": [
+                "React la ejecuta solo al montar porque ya conoce el valor inicial",
+                "calcularPrecios se ejecuta otra vez aunque su resultado se ignore",
+                "React guarda la función y la llama solo cuando cambia el estado"
+              ],
+              "answer": 1,
+              "explanation": "Así se pasa el resultado, no la función: se calcula en cada render. Con `() => calcularPrecios()` correría solo la primera vez."
+            },
+            {
+              "question": "Un reproductor tiene `reproduciendo` y `pausado` como dos booleanos separados. ¿Qué riesgo hay?",
+              "options": [
+                "Que React no permita dos booleanos en un componente",
+                "Ninguno, siempre que cada uno tenga su propio set",
+                "Que ambos queden en true y no sepas qué mostrar"
+              ],
+              "answer": 2,
+              "explanation": "Dos campos que pueden contradecirse permiten estados imposibles; uno solo que diga la situación lo evita."
+            },
+            {
+              "question": "Guardas `nombre` y también `saludo = 'Hola ' + nombre` como dos estados. ¿Qué problema puede aparecer?",
+              "options": [
+                "Que cambies nombre y el saludo se quede viejo",
+                "Que React no deje concatenar textos en estado",
+                "Ninguno: más estado siempre hace todo más rápido"
+              ],
+              "answer": 0,
+              "explanation": "El saludo se deriva del nombre; guardado aparte, alguien puede olvidar actualizarlo."
+            },
+            {
+              "question": "¿Qué tienen en común un signal de Angular y un estado de useState?",
+              "options": [
+                "Los dos se cambian asignando directo a la variable",
+                "Al cambiarlos, la interfaz se actualiza con el valor nuevo",
+                "Ninguno vuelve a dibujar nada por sí mismo"
+              ],
+              "answer": 1,
+              "explanation": "Ambos son datos que, al cambiar por su vía oficial, hacen que la pantalla refleje el valor nuevo."
+            },
+            {
+              "question": "¿Cuál de estos datos sí merece ser un estado?",
+              "options": [
+                "El total de un carrito calculado con sus ítems",
+                "El nombre completo armado con nombre y apellido",
+                "El texto que el usuario escribe en un buscador"
+              ],
+              "answer": 2,
+              "explanation": "Lo que escribe el usuario no se puede calcular con nada más; los otros dos se derivan al dibujar."
+            },
+            {
+              "question": "Tienes `const [filtro, setFiltro] = useState({ texto: '' })` y haces `filtro.texto = 'ana'`. ¿Por qué no cambia la pantalla?",
+              "options": [
+                "Los objetos no se pueden guardar en useState",
+                "Cambiaste el objeto sin llamar a setFiltro",
+                "Falta un useEffect que lea filtro.texto"
+              ],
+              "answer": 1,
+              "explanation": "Solo la función set le avisa a React que debe redibujar; tocar el objeto no avisa a nadie."
             }
           ]
         },
@@ -1572,6 +1893,86 @@
               ],
               "answer": 0,
               "explanation": "La limpieza deshace exactamente lo que hizo el efecto, con la misma referencia de función; si no, el oyente viejo sigue vivo."
+            },
+            {
+              "question": "¿Cuándo corre la función de un useEffect respecto al dibujo del componente?",
+              "options": [
+                "Antes de pintar, para preparar los datos",
+                "Después de que React pinta el componente",
+                "Solo cuando el usuario hace un clic"
+              ],
+              "answer": 1,
+              "explanation": "Los efectos corren una vez que React ya dibujó, para conectar con lo de afuera."
+            },
+            {
+              "question": "Abres un WebSocket en un efecto con `[salaId]` y sin limpieza. El usuario cambia de sala tres veces. ¿Qué pasa?",
+              "options": [
+                "React cierra solo la conexión de la sala anterior",
+                "El efecto no vuelve a correr al cambiar de sala",
+                "Se acumulan varias conexiones abiertas a la vez"
+              ],
+              "answer": 2,
+              "explanation": "Cada cambio de salaId vuelve a correr el efecto; sin una limpieza que cierre la conexión anterior, se acumulan."
+            },
+            {
+              "question": "¿Cuál de estos casos sí justifica un useEffect?",
+              "options": [
+                "Conectarte al chat del servidor al montar",
+                "Calcular el IVA a partir del precio",
+                "Filtrar una lista según el texto buscado"
+              ],
+              "answer": 0,
+              "explanation": "Conectarse a un chat es sincronizar con algo externo; los otros dos se calculan al dibujar."
+            },
+            {
+              "question": "Pones en la lista de dependencias una función `cargar` declarada en el cuerpo del componente. ¿Qué pasa?",
+              "options": [
+                "El efecto corre en cada render: cargar es otra función cada vez",
+                "El efecto corre una sola vez, porque cargar hace siempre lo mismo",
+                "React ignora las funciones que aparecen en la lista de dependencias"
+              ],
+              "answer": 0,
+              "explanation": "Las dependencias se comparan por referencia, y una función creada en el render es nueva en cada render."
+            },
+            {
+              "question": "Un efecto con `[]` lee `tema` para pintar un mapa externo. El usuario cambia el tema y el mapa no cambia. ¿Qué arreglas?",
+              "options": [
+                "Quitar la lista para que corra una vez",
+                "Agregar tema a la lista de dependencias",
+                "Guardar tema en una variable global"
+              ],
+              "answer": 1,
+              "explanation": "Con `[]` el efecto se queda con el tema del montaje; al listar tema, vuelve a correr cuando cambia."
+            },
+            {
+              "question": "¿Por qué useEffect no acepta directamente una función async?",
+              "options": [
+                "Porque una async devuelve una promesa, no la limpieza",
+                "Porque los efectos no pueden pedir datos a la red",
+                "Porque React corre los efectos antes de tener el DOM"
+              ],
+              "answer": 0,
+              "explanation": "Lo que devuelve el efecto se usa como limpieza, y una función async siempre devuelve una promesa."
+            },
+            {
+              "question": "Un efecto arranca un `setInterval` para un reloj. ¿Qué debe devolver?",
+              "options": [
+                "El id del intervalo para que React lo guarde",
+                "Nada: el intervalo se detiene al desmontar",
+                "Una función que llame a clearInterval con su id"
+              ],
+              "answer": 2,
+              "explanation": "La limpieza deshace lo que hizo el efecto; aquí, detener el intervalo que arrancó."
+            },
+            {
+              "question": "Sincronizas el título de la pestaña con `document.title = titulo` en un efecto. ¿Qué lista de dependencias usas?",
+              "options": [
+                "`[]`, para ponerlo una sola vez al montar",
+                "Ninguna: document.title se sincroniza solo",
+                "`[titulo]`, para actualizarlo cuando cambie"
+              ],
+              "answer": 2,
+              "explanation": "El efecto usa titulo, así que debe volver a correr cada vez que ese valor cambie."
             }
           ]
         },
@@ -1656,6 +2057,86 @@
               ],
               "answer": 0,
               "explanation": "La Server Function corre en el servidor y el formulario la invoca; funciona incluso antes de que cargue el JavaScript."
+            },
+            {
+              "question": "Pones la clave secreta de tu API de pagos en un componente con \"use client\". ¿Qué riesgo hay?",
+              "options": [
+                "Ninguno: Next.js oculta lo que hay en el cliente",
+                "Que cualquiera la lea en el código descargado",
+                "Que el componente ya no pueda responder a clics"
+              ],
+              "answer": 1,
+              "explanation": "Todo el código de un componente de cliente llega al navegador, y ahí cualquiera puede leerlo."
+            },
+            {
+              "question": "Un blog muestra artículos sin ningún botón ni formulario. ¿Qué tipo de componente usas?",
+              "options": [
+                "De cliente, para que el texto cargue más rápido",
+                "De cliente, porque Next.js lo exige en todo",
+                "De servidor, porque solo muestra contenido"
+              ],
+              "answer": 2,
+              "explanation": "Sin interacción no hace falta el cliente: en el servidor lee los datos y no manda su código."
+            },
+            {
+              "question": "¿Cuál de estos componentes necesita \"use client\"?",
+              "options": [
+                "Un acordeón que se abre y cierra al hacer clic",
+                "Un pie de página con enlaces fijos",
+                "Una tabla de pedidos leídos de la base"
+              ],
+              "answer": 0,
+              "explanation": "El acordeón responde a clics y guarda si está abierto; los otros dos solo muestran."
+            },
+            {
+              "question": "Un editor de texto pesado solo aparece cuando el usuario pulsa «Responder». ¿Qué conviene?",
+              "options": [
+                "Descargar el editor solo cuando se pulse el botón",
+                "Importarlo en el layout para tenerlo listo siempre",
+                "Convertirlo en función \"use server\" para aligerarlo"
+              ],
+              "answer": 0,
+              "explanation": "Si una librería pesada se usa a veces, cargarla cuando hace falta evita que todos la descarguen."
+            },
+            {
+              "question": "Un botón en el navegador llama a una función marcada con \"use server\". ¿Dónde se ejecuta su código?",
+              "options": [
+                "En el navegador, porque ahí fue donde ocurrió el clic",
+                "En ambos: primero en el navegador y luego en el servidor",
+                "En el servidor, aunque el clic ocurra en el navegador"
+              ],
+              "answer": 2,
+              "explanation": "Una función \"use server\" siempre corre en el servidor; el navegador solo la dispara."
+            },
+            {
+              "question": "Cuando una parte de la página es un Server Component, ¿qué recibe el navegador de ella?",
+              "options": [
+                "El código del componente para ejecutarlo allá",
+                "El resultado ya dibujado, sin el código del componente",
+                "La consulta a la base para que la repita allá"
+              ],
+              "answer": 1,
+              "explanation": "El componente de servidor se ejecuta allá y solo manda lo que dibujó, no su código."
+            },
+            {
+              "question": "La regla de la casa es «servidor por defecto». ¿Cuándo pasas una parte al cliente?",
+              "options": [
+                "Cuando el componente muestra muchos datos a la vez",
+                "Cuando tiene que reaccionar a lo que hace el usuario",
+                "Cuando la página tiene más de una sección distinta"
+              ],
+              "answer": 1,
+              "explanation": "Solo lo que necesita interacción, estado o efectos va al cliente; mostrar datos se queda en el servidor."
+            },
+            {
+              "question": "Una librería de fechas de 70 KB la usa solo un Server Component para formatear. ¿Cuánto pesa eso en el navegador?",
+              "options": [
+                "Nada: su código se queda en el servidor",
+                "Los 70 KB, porque toda librería se descarga",
+                "La mitad, porque Next.js la comprime siempre"
+              ],
+              "answer": 0,
+              "explanation": "Lo que usa un componente de servidor no se manda al navegador; solo viaja lo que dibujó."
             }
           ]
         },
@@ -1731,6 +2212,86 @@
               ],
               "answer": 0,
               "explanation": "Dibujar debe dar el mismo resultado con los mismos datos. Los valores que cambian entre servidor y cliente se calculan después de montar o se pasan como dato."
+            },
+            {
+              "question": "Haces `usuario.nombre = 'Ana'; setUsuario(usuario)`. ¿Qué ves en pantalla?",
+              "options": [
+                "El nombre nuevo, porque llamaste a la función set",
+                "Nada nuevo: es el mismo objeto y React no nota el cambio",
+                "Un error, porque los objetos del estado están congelados"
+              ],
+              "answer": 1,
+              "explanation": "React compara por referencia; al pasar el mismo objeto, no hay nada que redibujar."
+            },
+            {
+              "question": "Para quitar una tarea del estado `tareas`, ¿qué le pasas al set?",
+              "options": [
+                "`tareas.splice(i, 1)` aplicado al mismo arreglo",
+                "El mismo arreglo después de borrar con delete",
+                "`tareas.filter(t => t.id !== id)`, un arreglo nuevo"
+              ],
+              "answer": 2,
+              "explanation": "filter crea un arreglo distinto, así que React nota el cambio; mutar el mismo arreglo no se ve."
+            },
+            {
+              "question": "¿Cuál de estas cosas rompe la pureza del dibujo?",
+              "options": [
+                "Cambiar una variable global mientras dibujas",
+                "Calcular un total con las props recibidas",
+                "Devolver otro JSX según el valor de una prop"
+              ],
+              "answer": 0,
+              "explanation": "Dibujar no debe cambiar nada de afuera; calcular o elegir JSX con los datos es puro."
+            },
+            {
+              "question": "Envuelves `<Grafico>` con memo, pero el padre le pasa `datos={[...lista]}` en cada render. ¿Se salta el dibujo?",
+              "options": [
+                "Sí: memo compara el contenido del arreglo",
+                "No: en cada render le llega un arreglo distinto",
+                "Sí: memo evita cualquier render del hijo"
+              ],
+              "answer": 1,
+              "explanation": "memo compara las props por referencia, y `[...lista]` crea un arreglo nuevo cada vez."
+            },
+            {
+              "question": "¿Qué significa que el navegador hidrate una página que vino del servidor?",
+              "options": [
+                "Que React retoma en el navegador el HTML ya armado allá",
+                "Que el servidor manda JSON y el navegador crea el HTML de cero",
+                "Que React guarda el estado en localStorage para otra visita"
+              ],
+              "answer": 0,
+              "explanation": "El HTML llega hecho y el navegador lo vuelve a dibujar igual para conectarle la interactividad."
+            },
+            {
+              "question": "Un componente llama `setCuenta(cuenta + 1)` directo en su cuerpo, fuera de cualquier evento. ¿Qué pasa?",
+              "options": [
+                "Suma una sola vez, porque React agrupa los set",
+                "No suma nada: los set solo sirven en eventos",
+                "Dibuja sin parar: cada dibujo pide otro dibujo"
+              ],
+              "answer": 2,
+              "explanation": "Cambiar el estado mientras dibujas dispara otro dibujo, que vuelve a cambiarlo, y así sin fin."
+            },
+            {
+              "question": "Una pantalla sigue mostrando un dato viejo aunque el usuario ya guardó. Según el ciclo de render, ¿qué revisas primero?",
+              "options": [
+                "Si el navegador tiene la caché desactivada",
+                "Si el cambio pasó por la función set del estado",
+                "Si el componente tiene demasiados hijos"
+              ],
+              "answer": 1,
+              "explanation": "Si el valor no se cambió con su set, React no se entera y no vuelve a dibujar."
+            },
+            {
+              "question": "React vuelve a llamar a tu componente y el resultado solo difiere en un número. ¿Qué toca en el DOM?",
+              "options": [
+                "Solo el texto de ese número",
+                "Todo el DOM del componente desde cero",
+                "Nada hasta que el usuario recargue"
+              ],
+              "answer": 0,
+              "explanation": "React compara el resultado y actualiza únicamente la parte que cambió."
             }
           ]
         }

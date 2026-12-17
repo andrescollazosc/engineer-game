@@ -1117,6 +1117,86 @@
               ],
               "answer": 1,
               "explanation": "Chico no basta: también debe ser una sola idea. Así se revisa con foco y se revierte sin arrastrar lo que no falló."
+            },
+            {
+              "question": "Mergeaste un PR que cambió el diseño del carrito y el cálculo del envío. El envío falla en producción. ¿Qué pasa al revertir?",
+              "options": [
+                "También se va el diseño nuevo del carrito, que funcionaba bien",
+                "Nada raro, porque revertir deshace solo la parte del cambio que falló",
+                "Que no se puede revertir un PR una vez que ya llegó a producción"
+              ],
+              "answer": 0,
+              "explanation": "Un PR con dos ideas se revierte entero: lo que falló arrastra a lo que andaba bien."
+            },
+            {
+              "question": "El proveedor nuevo de correos lleva semanas encendido para todos sin problemas. ¿Qué PR falta?",
+              "options": [
+                "Ninguno: dejo los dos conectados por si algún día hay que volver",
+                "Uno que elimina el proveedor anterior y todo su código",
+                "Uno que apaga el nuevo un día para comprobar que el viejo aún sirve"
+              ],
+              "answer": 1,
+              "explanation": "Borrar lo viejo es el último paso de un reemplazo; dejarlo para siempre solo suma código que mantener."
+            },
+            {
+              "question": "¿Qué ganas integrando a la rama principal todos los días en vez de una vez al mes?",
+              "options": [
+                "Que los cambios ya no necesitan pasar por las pruebas automáticas",
+                "Que el reviewer puede revisar todo el mes junto en una sola sesión",
+                "Los conflictos con el trabajo de otros son chicos y fáciles de resolver"
+              ],
+              "answer": 2,
+              "explanation": "Mientras más tiempo vive una rama aparte, más se aleja de main y más grande es el choque al juntarlas."
+            },
+            {
+              "question": "Partes una feature en cinco PRs. El tercero deja una pantalla a medias. ¿Cómo lo integras sin afectar al usuario?",
+              "options": [
+                "Lo integro, pero escondido tras un interruptor apagado",
+                "Lo dejo sin mergear hasta que los cinco estén listos y probados",
+                "Lo integro visible, con un cartel de que está en construcción"
+              ],
+              "answer": 0,
+              "explanation": "Un paso integrable puede entrar a main aunque el usuario todavía no lo vea; apagado no molesta a nadie."
+            },
+            {
+              "question": "Un reviewer te pide sumar al PR del fix de fechas un ajuste de colores que vio de paso. ¿Qué respondes?",
+              "options": [
+                "Lo agrego aquí mismo, así aprovechamos el review que ya está hecho",
+                "Lo hago en otro PR, para que este siga con un solo propósito",
+                "Lo agrego en un commit separado, pero dentro de este mismo PR"
+              ],
+              "answer": 1,
+              "explanation": "Mezclar el color con el fix quita foco al review y ata los dos cambios si hay que revertir uno."
+            },
+            {
+              "question": "¿Qué señal indica que tu PR es demasiado grande?",
+              "options": [
+                "Que toca más de un archivo, aunque cada cambio sea mínimo",
+                "Que incluye tests nuevos además del código de producción",
+                "Quien lo revisa no logra leerlo entero de una sentada"
+              ],
+              "answer": 2,
+              "explanation": "El límite real es la atención del reviewer: si no cabe en una lectura, se revisa por encima."
+            },
+            {
+              "question": "Borraste la versión vieja del cálculo en el mismo PR que agregó la nueva, y la nueva falla. ¿Qué te faltó?",
+              "options": [
+                "Un camino de regreso: lo viejo debía quedar hasta probar lo nuevo",
+                "Más tests unitarios, que siempre habrían evitado cualquier falla",
+                "Un PR más grande que trajera también la corrección de la falla"
+              ],
+              "answer": 0,
+              "explanation": "Al reemplazar, lo viejo convive con lo nuevo hasta que lo nuevo demuestra que funciona."
+            },
+            {
+              "question": "Algo falla en producción tras un día con diez PRs chicos de una sola idea cada uno. ¿Qué te facilita eso?",
+              "options": [
+                "Nada, porque los PRs chicos nunca traen errores",
+                "Ubicar qué cambio lo causó y revertir solo ese",
+                "Que la CI encuentre sola el PR culpable y lo saque"
+              ],
+              "answer": 1,
+              "explanation": "Con cambios chicos y separados, el culpable es fácil de aislar y deshacer sin tocar el resto."
             }
           ]
         },
@@ -1200,6 +1280,86 @@
               ],
               "answer": 2,
               "explanation": "Priorizar terminar sobre empezar, con momentos fijos de review, baja la espera sin interrumpir a cada rato."
+            },
+            {
+              "question": "Un reviewer te sugiere un cambio con el que no estás de acuerdo. ¿Qué haces?",
+              "options": [
+                "Lo marco como resuelto sin tocar nada, porque el código es mío",
+                "Hago el cambio aunque creo que empeora el código, para no discutir",
+                "Explico en el hilo por qué prefiero dejarlo así y escucho su respuesta"
+              ],
+              "answer": 2,
+              "explanation": "Discrepar está bien si lo argumentas; así el comentario se resuelve de verdad y la confianza se mantiene."
+            },
+            {
+              "question": "Revisas un PR de pagos. ¿Qué comentario aporta más?",
+              "options": [
+                "Si el cobro falla a mitad, ¿se devuelve el dinero? No veo test de ese caso",
+                "Este nombre de variable podría ser más descriptivo y más corto a la vez",
+                "Faltan espacios después de las comas en varias líneas del archivo"
+              ],
+              "answer": 0,
+              "explanation": "El review rinde más buscando riesgos y pruebas faltantes que puliendo detalles de forma."
+            },
+            {
+              "question": "¿Cuándo conviene pedir el primer review de un cambio?",
+              "options": [
+                "Solo cuando todo está pulido y no queda ningún detalle pendiente",
+                "Temprano, cuando la idea ya se ve, para corregir el rumbo a tiempo",
+                "Al final del sprint, juntando varios cambios en una sola revisión"
+              ],
+              "answer": 1,
+              "explanation": "Un comentario temprano cambia el rumbo barato; uno tardío obliga a rehacer mucho."
+            },
+            {
+              "question": "Te llega un comentario de review mientras estás en otra tarea. ¿Qué conviene?",
+              "options": [
+                "Dejarlo para el viernes, cuando cierres la tarea en la que estás",
+                "No responder hasta que el reviewer insista, por si cambia de idea",
+                "Contestarlo pronto, porque el cambio sigue frenado hasta que respondas"
+              ],
+              "answer": 2,
+              "explanation": "Cada hora sin respuesta es una hora más que el cambio no llega al usuario."
+            },
+            {
+              "question": "Un PR toca el cálculo de intereses y no trae ningún test nuevo. Como reviewer, ¿qué señalas?",
+              "options": [
+                "Que faltan pruebas del cálculo, que es la parte más riesgosa",
+                "Que el PR es demasiado chico como para que valga la pena revisarlo",
+                "Nada, porque si compila y la CI pasa, el cálculo ya está bien"
+              ],
+              "answer": 0,
+              "explanation": "Un cálculo de dinero sin pruebas es justo el tipo de riesgo que el review debe detectar."
+            },
+            {
+              "question": "Marcaste como resueltos varios comentarios sin tocar el código ni contestar. ¿Qué efecto tiene?",
+              "options": [
+                "Ninguno: el PR queda más ordenado y así se aprueba más rápido",
+                "El reviewer deja de confiar y mira tus próximos PRs con lupa",
+                "La herramienta bloquea el merge hasta que alguien los reabra"
+              ],
+              "answer": 1,
+              "explanation": "Cerrar sin resolver le dice al reviewer que sus comentarios no cuentan, y eso se paga después."
+            },
+            {
+              "question": "Llegas en la mañana con dos PRs de compañeros esperando y una tarea nueva asignada. ¿Por dónde empiezas?",
+              "options": [
+                "Por la tarea nueva, mientras tengo la cabeza fresca de la mañana",
+                "Por lo que sea más corto, sin importar si es review o código",
+                "Por los PRs que esperan, y después arranco la tarea nueva"
+              ],
+              "answer": 2,
+              "explanation": "Destrabar el trabajo ajeno ya casi listo entrega antes que abrir algo nuevo."
+            },
+            {
+              "question": "Un reviewer deja 30 comentarios sobre nombres y formato, y ninguno sobre la lógica. ¿Qué falló?",
+              "options": [
+                "Puso la atención en la forma y no en errores ni riesgos",
+                "Nada: cuantos más comentarios deja, mejor fue la revisión",
+                "El autor, que debió escribir los nombres al gusto del reviewer"
+              ],
+              "answer": 0,
+              "explanation": "La forma la pueden cuidar las herramientas; el valor del review está en encontrar fallas y riesgos."
             }
           ]
         },
@@ -1284,6 +1444,86 @@
               ],
               "answer": 1,
               "explanation": "Si algo barato va a fallar, mejor saberlo en un minuto que después de 40. El orden define cuánto esperas el aviso."
+            },
+            {
+              "question": "Un test llama a la función de descuentos pero no compara el resultado con nada. ¿Qué vale ese test?",
+              "options": [
+                "Mucho, porque ejecuta el código y sube el porcentaje de cobertura",
+                "Poco: quedará en verde aunque el descuento esté mal calculado",
+                "Lo mismo que cualquier otro test, mientras la CI lo corra siempre"
+              ],
+              "answer": 1,
+              "explanation": "Sin comparar el resultado, el test no puede fallar ante un bug, así que no protege nada."
+            },
+            {
+              "question": "Un test de pagos reemplaza con un falso el módulo que calcula el total. ¿Qué no puede detectar?",
+              "options": [
+                "Un error de sintaxis dentro del archivo del propio test de pagos",
+                "Que la CI tarde demasiado en terminar todos sus pasos de prueba",
+                "Un error en el cálculo del total, porque esa parte nunca corre"
+              ],
+              "answer": 2,
+              "explanation": "Si lo importante está simulado, el test pasa aunque el código real esté roto."
+            },
+            {
+              "question": "¿Cómo compruebas si un test nuevo realmente te cuida?",
+              "options": [
+                "Rompo a propósito el código que prueba y veo si se pone en rojo",
+                "Lo corro diez veces seguidas y compruebo que pase verde en todas",
+                "Reviso que tenga un nombre claro y esté en la carpeta correcta"
+              ],
+              "answer": 0,
+              "explanation": "Un test útil falla cuando el código está mal; romperlo a propósito es la forma de saberlo."
+            },
+            {
+              "question": "Tu PR quedó en rojo solo en el paso de estilo. ¿Qué significa?",
+              "options": [
+                "Que puede integrarse igual, porque el estilo no es un error real",
+                "Que el cambio no puede avanzar hasta corregir el formato",
+                "Que la CI está rota y hay que pedir que la reinicien a mano"
+              ],
+              "answer": 1,
+              "explanation": "En un pipeline sano cualquier paso en rojo frena el cambio, sea test, compilación o estilo."
+            },
+            {
+              "question": "¿Por qué conviene que la CI avise en minutos y no en horas?",
+              "options": [
+                "Porque las pruebas rápidas detectan más errores que las lentas",
+                "Porque así se pueden saltar las pruebas lentas sin perder nada",
+                "Porque corriges con el cambio fresco, antes de pasar a otra tarea"
+              ],
+              "answer": 2,
+              "explanation": "Un aviso rápido llega cuando todavía tienes el contexto, y arreglar cuesta mucho menos."
+            },
+            {
+              "question": "Un cambio llega a producción y rompe algo que la CI debió frenar. ¿Cuál es la mejor lección?",
+              "options": [
+                "Sumar un test que se habría puesto rojo con ese cambio",
+                "Correr la CI dos veces por cada PR para estar más seguros",
+                "Saltar la CI en los cambios chicos para ganar algo de tiempo"
+              ],
+              "answer": 0,
+              "explanation": "El hueco fue que ninguna prueba fallaba ante ese error; cerrarlo evita que se repita."
+            },
+            {
+              "question": "¿Qué gana tu equipo con que las pruebas corran solas en cada cambio?",
+              "options": [
+                "Ya no hace falta que una persona revise el código del PR",
+                "Nadie depende de acordarse de correrlas a mano antes de integrar",
+                "Los cambios pueden ir directo a producción sin otro paso"
+              ],
+              "answer": 1,
+              "explanation": "Lo automático no se olvida ni se salta por apuro: cada cambio pasa por el mismo filtro."
+            },
+            {
+              "question": "Main está en rojo y hay un commit sospechoso de hace una hora, cuyo autor salió a almorzar. ¿Qué es lo más rápido?",
+              "options": [
+                "Esperar a que su autor vuelva y explique qué cambió",
+                "Integrar encima un arreglo a ciegas, por si es eso",
+                "Revertir ese commit y buscar el arreglo con calma"
+              ],
+              "answer": 2,
+              "explanation": "Revertir devuelve main a verde ya; el arreglo de fondo puede hacerse sin el equipo bloqueado."
             }
           ]
         },
@@ -1359,6 +1599,86 @@
               ],
               "answer": 1,
               "explanation": "El flag controla código, no datos. Por eso el camino viejo debe poder leer los datos nuevos, o la migración necesita su propio plan."
+            },
+            {
+              "question": "El servicio de flags se cae. ¿Qué valor debería recibir tu app para una función todavía en prueba?",
+              "options": [
+                "Apagado, así lo no probado no le aparece a nadie",
+                "Encendido, para no cortarle la función a quien ya la usaba",
+                "El último valor que vio cada usuario en su navegador"
+              ],
+              "answer": 0,
+              "explanation": "Ante la duda, lo seguro es no mostrar lo nuevo: un defecto apagado evita sorpresas."
+            },
+            {
+              "question": "Marketing quiere lanzar la nueva página el lunes a las 9, pero el código está listo el jueves. ¿Qué haces?",
+              "options": [
+                "Espero al lunes para desplegar, así coincide justo con el lanzamiento",
+                "Despliego el jueves con el flag apagado y lo enciendo el lunes",
+                "Despliego el jueves encendido, total nadie la va a buscar antes"
+              ],
+              "answer": 1,
+              "explanation": "El flag permite que el código llegue cuando está listo y se lance cuando el negocio decide."
+            },
+            {
+              "question": "Un cliente grande reporta un bug con la función nueva, pero al resto le va bien. ¿Qué te permite el flag?",
+              "options": [
+                "Nada, un flag se enciende o apaga para todos a la vez",
+                "Corregir el bug desde el panel, sin escribir código",
+                "Apagarla solo para ese cliente mientras investigas"
+              ],
+              "answer": 2,
+              "explanation": "El flag decide para quién está encendido, así que puedes cuidar a uno sin afectar a los demás."
+            },
+            {
+              "question": "Encendiste el flag para tu equipo y un compañero avisa que el botón nuevo no guarda. ¿Qué ganaste?",
+              "options": [
+                "Ver la falla antes de que la sufra un cliente",
+                "Nada, igual hay que esperar a que reporten los clientes",
+                "Poder saltarte el arreglo, porque solo lo usa gente interna"
+              ],
+              "answer": 0,
+              "explanation": "El equipo interno es la primera red: encuentra lo roto cuando todavía no le duele a nadie de afuera."
+            },
+            {
+              "question": "Tu feature está a medio hacer, pero ya se integra a main cada día. ¿Cómo evitas que los usuarios la vean?",
+              "options": [
+                "Integrándola en una rama aparte que nadie despliega",
+                "Dejándola detrás de un flag apagado mientras la terminas",
+                "Escondiendo el botón con CSS hasta que esté lista"
+              ],
+              "answer": 1,
+              "explanation": "El flag deja el código en producción sin mostrárselo a nadie, y se enciende cuando está listo."
+            },
+            {
+              "question": "Antes de encender un flag que guarda datos en un formato nuevo, ¿qué conviene comprobar?",
+              "options": [
+                "Que el flag tenga un nombre corto y fácil de encontrar en el panel",
+                "Que el equipo interno ya no esté usando la versión anterior",
+                "Que el código viejo sepa leer esos datos, por si hay que apagarlo"
+              ],
+              "answer": 2,
+              "explanation": "Apagar el flag no convierte los datos de vuelta, así que el camino viejo tiene que tolerarlos."
+            },
+            {
+              "question": "Tu flag se lee en el carrito y en el checkout. En el carrito el defecto es apagado y en el checkout no hay ninguno. ¿Qué arreglas?",
+              "options": [
+                "Pongo el mismo defecto, apagado, en los dos lugares",
+                "Pongo encendido en el checkout, para no cortar la venta",
+                "Quito el flag del carrito y lo dejo solo en el checkout"
+              ],
+              "answer": 0,
+              "explanation": "Si cada lugar asume algo distinto, cuando el servicio falla el carrito y el checkout se contradicen."
+            },
+            {
+              "question": "Tu jefe pregunta por qué el código nuevo ya está en producción si ningún cliente lo ve. ¿Qué le explicas?",
+              "options": [
+                "Que fue un error del pipeline y lo vamos a revertir esta misma tarde",
+                "Que está desplegado pero apagado, y se enciende cuando se decida",
+                "Que el código solo existe en producción cuando un usuario lo ve"
+              ],
+              "answer": 1,
+              "explanation": "Desplegar y lanzar son pasos distintos: el código puede estar en producción sin estar encendido."
             }
           ]
         },
@@ -1443,6 +1763,86 @@
               ],
               "answer": 1,
               "explanation": "Un buen canario representa al resto. Si el grupo es distinto, aprueba algo que falla con el tráfico real."
+            },
+            {
+              "question": "Al 25 % la tasa de errores pasa el umbral de vuelta atrás que escribiste. ¿Qué haces?",
+              "options": [
+                "Subo al 50 % para juntar más datos antes de decidir",
+                "Muevo el umbral, total la diferencia no es tan grande",
+                "Vuelvo atrás, como decía el umbral, y después investigo"
+              ],
+              "answer": 2,
+              "explanation": "El umbral se escribió para este momento: cumplirlo evita racionalizar con los datos encima."
+            },
+            {
+              "question": "Tu canario es solo el equipo interno, que usa la app en computadoras rápidas de la oficina. ¿Qué podrías no ver?",
+              "options": [
+                "Fallas de quienes usan teléfonos lentos o mala conexión",
+                "Errores de texto, que el equipo interno siempre detecta",
+                "Nada, el equipo interno usa la app más que nadie"
+              ],
+              "answer": 0,
+              "explanation": "Si el grupo de prueba usa la app distinto al resto, los problemas de los demás no aparecen."
+            },
+            {
+              "question": "¿De dónde viene el nombre «canario» para un lanzamiento gradual?",
+              "options": [
+                "Del primer lanzamiento de este tipo, que se hizo en las islas Canarias",
+                "De los mineros, que usaban un pájaro para notar el gas antes de que les llegara",
+                "De que el cambio canta una alerta en el tablero apenas algo falla"
+              ],
+              "answer": 1,
+              "explanation": "El canario reaccionaba primero al gas: igual que el grupo chico detecta el problema antes que todos."
+            },
+            {
+              "question": "Pasas del 5 % al 100 % de golpe y aparece un fallo que solo surge con mucha carga. ¿Qué te faltó?",
+              "options": [
+                "Más tiempo al 5 %, porque con carga baja igual habría salido el fallo",
+                "Nada, esos fallos no se pueden ver antes de llegar a todos los usuarios",
+                "Escalones intermedios, donde el fallo habría tocado a menos gente"
+              ],
+              "answer": 2,
+              "explanation": "Subir por escalones hace que lo que aparece con más uso afecte a una parte y no a todos."
+            },
+            {
+              "question": "El canario da 3 % de errores contra 2 % del grupo normal, y no escribiste umbrales antes. ¿Qué es lo más probable?",
+              "options": [
+                "Que el equipo se convenza de que no es grave y siga subiendo",
+                "Que la decisión sea más objetiva, porque ya hay datos reales",
+                "Que la herramienta frene sola el canario al ver la diferencia"
+              ],
+              "answer": 0,
+              "explanation": "Sin un límite fijado antes, es fácil justificar cualquier número cuando ya lo tienes delante."
+            },
+            {
+              "question": "¿Qué ventaja tiene el lanzamiento gradual frente a lanzar a todos con un buen plan para volver atrás?",
+              "options": [
+                "Que ya no hace falta tener un plan para volver atrás",
+                "Que un fallo toca a unos pocos antes de que alguien reaccione",
+                "Que el cambio llega antes a todos los usuarios de la app"
+              ],
+              "answer": 1,
+              "explanation": "Volver atrás frena el daño, pero el grupo chico limita a cuántos alcanza mientras tanto."
+            },
+            {
+              "question": "Una app de banco tiene 2 millones de usuarios. ¿Por qué 1 % puede ser un buen primer grupo?",
+              "options": [
+                "Porque con un grupo tan chico ya no hace falta mirar las métricas",
+                "Porque cualquier porcentaje menor al 5 % se considera libre de riesgo",
+                "Son 20.000 personas: pocas si falla, y datos de sobra para comparar"
+              ],
+              "answer": 2,
+              "explanation": "Con muchos usuarios, un porcentaje chico expone a pocos y aun así da datos confiables."
+            },
+            {
+              "question": "El canario lleva 10 minutos al 5 % sin errores. ¿Ya puedes ir al 100 %?",
+              "options": [
+                "Todavía no: diez minutos dan pocos datos para estar seguro",
+                "Sí, si no hubo errores en ese rato, ya no los habrá después",
+                "Sí, siempre que el equipo interno también lo haya probado"
+              ],
+              "answer": 0,
+              "explanation": "Con poco tiempo y poco tráfico, la ausencia de errores puede ser casualidad; se sube por escalones."
             }
           ]
         },
@@ -1528,6 +1928,86 @@
               ],
               "answer": 1,
               "explanation": "Revertir frena el daño, pero el bug sigue ahí. Aprender del incidente evita repetirlo y mejora la detección."
+            },
+            {
+              "question": "Lanzas un nuevo buscador. ¿Qué miras en la primera media hora?",
+              "options": [
+                "Si subieron las ventas del mes, que es lo que buscaba el cambio",
+                "Errores y tiempos de respuesta, para frenar rápido si algo se dispara",
+                "Las opiniones en redes sociales sobre el diseño del buscador"
+              ],
+              "answer": 1,
+              "explanation": "Justo después de lanzar, la prioridad es la salud: detectar daño temprano y poder cortarlo."
+            },
+            {
+              "question": "Tu alerta suena 40 veces al día y casi nunca es nada. ¿Qué pasa con el equipo?",
+              "options": [
+                "Se vuelve más atento, porque practica respondiendo a cada aviso",
+                "Nada, más avisos siempre es más seguro que tener menos",
+                "Aprende a ignorarla, y un día deja pasar una de verdad"
+              ],
+              "answer": 2,
+              "explanation": "Una alerta que casi siempre es falsa entrena a no mirarla, y pierde su valor."
+            },
+            {
+              "question": "Tu hipótesis era que el nuevo checkout sube las compras completadas. ¿Qué mides después de la salud técnica?",
+              "options": [
+                "El porcentaje de carritos que terminan en compra",
+                "Cuántas líneas de código cambió el nuevo checkout",
+                "Cuántos usuarios visitaron la página de inicio"
+              ],
+              "answer": 0,
+              "explanation": "El impacto se mide con la métrica que la hipótesis prometía mover."
+            },
+            {
+              "question": "El registro responde sin error pero guarda los correos vacíos. ¿Qué alerta lo habría detectado?",
+              "options": [
+                "Una sobre la tasa de errores 500 del servidor de registro",
+                "Una sobre registros completos por intento, que caería de golpe",
+                "Una sobre el uso de CPU de la base de datos de usuarios"
+              ],
+              "answer": 1,
+              "explanation": "Si la falla no es técnica, solo una métrica del resultado para el usuario la hace visible."
+            },
+            {
+              "question": "Son las 3 a. m., los errores suben y nadie dejó escrito qué hacer. ¿Qué es probable?",
+              "options": [
+                "Que se resuelva más rápido, porque nadie sigue reglas rígidas",
+                "Nada distinto: ese plan solo le sirve al equipo más nuevo",
+                "Que se pierda tiempo improvisando mientras los usuarios sufren"
+              ],
+              "answer": 2,
+              "explanation": "Sin un plan previo, cada minuto se va en decidir qué hacer en vez de hacerlo."
+            },
+            {
+              "question": "Un error aislado aparece una vez en un día de 100.000 pedidos. ¿Debería despertar a alguien?",
+              "options": [
+                "No, un caso suelto no es una tasa que afecte a los usuarios",
+                "Sí, cualquier error en producción merece una llamada urgente",
+                "Sí, sobre todo si pasó en un servidor con la CPU alta"
+              ],
+              "answer": 0,
+              "explanation": "Despertar a alguien vale cuando el problema es sostenido y le pega al usuario, no por un caso aislado."
+            },
+            {
+              "question": "Tras el incidente notas que los errores subieron 20 minutos antes de que alguien lo viera. ¿Qué mejoras?",
+              "options": [
+                "Revisar el tablero a mano cada hora durante la semana siguiente",
+                "Una alerta sobre esa señal, para enterarte en minutos la próxima vez",
+                "Nada, 20 minutos es un tiempo normal para cualquier equipo"
+              ],
+              "answer": 1,
+              "explanation": "Parte de aprender del incidente es convertir la señal que tardaste en ver en un aviso automático."
+            },
+            {
+              "question": "Tu cambio hizo la página más rápida, pero las compras bajaron un 8 % y no hay errores técnicos. ¿Qué haces?",
+              "options": [
+                "Lo cuento como un éxito, porque la página ahora carga más rápido",
+                "Lo ignoro, porque las ventas no dependen de un cambio técnico",
+                "Lo trato como un problema: el resultado de negocio empeoró"
+              ],
+              "answer": 2,
+              "explanation": "Sin errores no quiere decir que salió bien: si la métrica que importa cae, hay que revisarlo."
             }
           ]
         },
@@ -1602,6 +2082,86 @@
               ],
               "answer": 1,
               "explanation": "Velocidad y estabilidad se miran juntas. Si una sube a costa de la otra, faltan redes de seguridad."
+            },
+            {
+              "question": "Un PR se aprobó en una hora, pero esperó cuatro días la ventana de despliegue semanal. ¿Dónde está la mejora?",
+              "options": [
+                "En desplegar más seguido, para que lo aprobado no espere",
+                "En revisar más rápido, aunque el review tomó solo una hora",
+                "En escribir el código más rápido la próxima vez que toque"
+              ],
+              "answer": 0,
+              "explanation": "Casi todo ese tiempo fue cola; acortar la espera del despliegue es lo que más acerca al usuario."
+            },
+            {
+              "question": "Mergeaste la función de exportar a Excel, pero nadie del equipo de ventas la usó aún. ¿Está terminada?",
+              "options": [
+                "Sí, porque el código ya está en main y pasó toda la CI",
+                "Todavía no: falta que llegue a ventas y ver si les sirve",
+                "Sí, siempre que el reviewer la haya aprobado sin comentarios"
+              ],
+              "answer": 1,
+              "explanation": "El trabajo cuenta cuando el usuario lo tiene y resuelve algo, no cuando entra a main."
+            },
+            {
+              "question": "¿Por qué terminar una tarea antes de empezar otra hace que todo llegue antes?",
+              "options": [
+                "Porque trabajar en varias cosas a la vez siempre cansa menos al equipo",
+                "Porque así cada persona escribe menos líneas de código por semana",
+                "Porque lo terminado ya da valor, en vez de esperar a que todo esté listo"
+              ],
+              "answer": 2,
+              "explanation": "Varias cosas a medias no le sirven a nadie; una terminada ya está en manos del usuario."
+            },
+            {
+              "question": "Tu equipo duplica la frecuencia de despliegues y el tiempo para recuperarse de un fallo sigue bajo. ¿Cómo lo lees?",
+              "options": [
+                "Como buena señal: van más rápido sin perder estabilidad",
+                "Como mala señal: desplegar más seguido siempre trae más fallos",
+                "Como algo neutro: la recuperación no tiene relación con la velocidad"
+              ],
+              "answer": 0,
+              "explanation": "Velocidad y estabilidad se miran juntas; si sube una sin bajar la otra, el equipo mejora."
+            },
+            {
+              "question": "Un equipo dice que es rápido porque cierra 50 tickets por semana, pero cada cambio tarda un mes en llegar al usuario. ¿Qué opinas?",
+              "options": [
+                "Que sí lo es, porque cerrar muchos tickets es lo mismo que entregar",
+                "Que no lo es: lo que cuenta es cuánto tarda en llegarle al usuario",
+                "Que depende sobre todo de cuántas personas tenga ese equipo"
+              ],
+              "answer": 1,
+              "explanation": "Cerrar tickets no es entregar; un mes hasta el usuario es lento, cierre lo que cierre."
+            },
+            {
+              "question": "Tu jefe propone un bono por líneas de código escritas, para entregar más rápido. ¿Qué le dices?",
+              "options": [
+                "Que es buena idea, porque más código significa más funciones",
+                "Que mejor midamos horas trabajadas, que es más justo para todos",
+                "Que escribir no es lo lento: lo que demora son las esperas"
+              ],
+              "answer": 2,
+              "explanation": "La mayor parte del tiempo de entrega suele ser cola, no código; premiar líneas no la reduce."
+            },
+            {
+              "question": "Una función llegó al usuario, pero al medir ves que casi nadie la usa. ¿Qué concluyes?",
+              "options": [
+                "Llegó, pero no resolvió nada: toca entender por qué y ajustar",
+                "Que está terminada y fue un éxito, porque ya llegó al usuario",
+                "Que fue un fracaso total y hay que borrarla hoy mismo sin mirar"
+              ],
+              "answer": 0,
+              "explanation": "Llegar al usuario es necesario, pero el trabajo vale cuando le resuelve algo."
+            },
+            {
+              "question": "Tu equipo de 3 tiene un límite de 3 tareas en curso, y las tres esperan review. ¿Qué hace quien queda libre?",
+              "options": [
+                "Empieza una cuarta tarea, para no quedarse sin trabajo que hacer",
+                "Revisa los PRs pendientes, así se mueve lo que ya está abierto",
+                "Sube el límite a cinco para que pueda entrar más trabajo nuevo"
+              ],
+              "answer": 1,
+              "explanation": "El límite existe para empujar a terminar: ayudar con lo abierto es más útil que abrir más."
             }
           ]
         }

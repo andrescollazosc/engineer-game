@@ -2,7 +2,7 @@ import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, t
 import type { Explorable } from '../../../content';
 import { shuffle, shuffledIndexes } from '../../../shared/shuffle';
 import { useGame } from '../../progress/GameProvider';
-import { diagStars } from '../../progress/rules';
+import { BAND_TEXT, PIECE_ROUND, diagStars, pieceBand, pieceMissing } from '../../progress/rules';
 import { createMachine, initialState, nextPiece, whereLabel, type MachineEvent, type MachineState } from '../machine';
 import { Scene } from './Scene';
 import './ExplorableWorld.css';
@@ -51,7 +51,7 @@ export function ExplorableWorld({ world: x, onClose }: Props) {
         <span className="hwbar" aria-hidden="true"><b style={{ width: `${(seen.found.length / x.order.length) * 100}%` }} /></span>
         <button className="btn ghost" onClick={onClose}>Volver al mapa</button>
       </div>
-      <Scene world={x} portrait={portrait} state={state} found={seen.found} next={next}
+      <Scene world={x} portrait={portrait} state={state} found={seen.found} best={seen.best ?? {}} next={next}
         onPiece={piece => dispatch({ type: 'click', piece, seen })} />
       <div className="hwguide">
         <svg viewBox="-24 -44 48 80" aria-hidden="true">
@@ -94,6 +94,9 @@ function GuideBubble({ world: x, state, next, dispatch, onClose }: BubbleProps) 
           <div className="row">
             {g.i > 0 && <button className="btn ghost" onClick={() => dispatch({ type: 'sayBack' })}>Atrás</button>}
             <Focus key={`n-${g.i}-${g.lines.length}`} className="btn" onClick={onNext}>{last ? g.last : 'Siguiente'}</Focus>
+            {last && g.retry && (game.progress.xw[x.id]?.best?.[g.retry] ?? 0) < PIECE_ROUND && (
+              <button className="btn ghost" onClick={() => dispatch({ type: 'retry', piece: g.retry!, review: false })}>Mejorar puntaje</button>
+            )}
             {g.lines.length > 1 && <span className="dots">{g.i + 1} de {g.lines.length}</span>}
           </div>
         </>
@@ -101,6 +104,8 @@ function GuideBubble({ world: x, state, next, dispatch, onClose }: BubbleProps) 
     }
     case 'ask':
       return <Ask key={`${g.piece}-${g.k}`} world={x} state={state} dispatch={dispatch} />;
+    case 'result':
+      return <Result key={`result-${g.piece}`} world={x} result={g} dispatch={dispatch} />;
     case 'point':
       if (next) {
         return (
@@ -181,10 +186,8 @@ function Ask({ world: x, state, dispatch }: { world: Explorable; state: MachineS
   const cls = (i: number) => (g.picked == null ? 'opt' : `opt ${i === q.answer ? 'ok' : i === g.picked ? 'no' : ''}`.trim());
 
   const onContinue = () => {
-    const found = game.progress.xw[x.id]?.found ?? [];
-    const last = g.k + 1 >= total;
-    if (last) game.pieceFound(x.id, g.piece, g.correct);
-    dispatch({ type: 'answerContinue', foundAfter: last && !found.includes(g.piece) ? found.length + 1 : found.length });
+    if (g.k + 1 >= total) game.pieceScored(x.id, g.piece, g.correct, total);
+    dispatch({ type: 'answerContinue' });
   };
 
   return (
@@ -205,6 +208,47 @@ function Ask({ world: x, state, dispatch }: { world: Explorable; state: MachineS
         </div>
       )}
     </>
+  );
+}
+
+function Result({ world: x, result: r, dispatch }: { world: Explorable; result: Extract<MachineState['guide'], { t: 'result' }>; dispatch: BubbleProps['dispatch'] }) {
+  const game = useGame();
+  const band = pieceBand(r.correct, r.total);
+  const found = game.progress.xw[x.id]?.found.length ?? 0;
+  const tally = `Acertaste ${r.correct} de ${r.total}.`;
+  const missing = pieceMissing(r.correct, r.total);
+  const message = {
+    green: `${tally} Pieza dominada.`,
+    yellow: `${tally} Aprobaste y la pieza se enciende. Si quieres el verde, vuelve a intentarlo.`,
+    orange: `${tally} ${missing === 1 ? 'Te falta 1 acierto' : `Te faltan ${missing} aciertos`} para aprobar: repasa la pieza y vuelve a intentarlo.`,
+    red: `${tally} Vuelve a leer la pieza con calma antes de repetir.`,
+  }[band];
+  const next = () => dispatch({ type: 'resultNext', foundAfter: found });
+
+  return (
+    <div className="result" role="status">
+      <div className="score">
+        <b>{Math.round((r.correct / r.total) * 100)} %</b>
+        <span className={`band ${band}`}>{BAND_TEXT[band].long}</span>
+      </div>
+      <div className="hits" aria-hidden="true">
+        {Array.from({ length: r.total }, (_, i) => <i key={i} className={i < r.correct ? 'on' : ''} />)}
+      </div>
+      <p className="say">{message}</p>
+      <div className="row">
+        {r.passed ? (
+          <>
+            <Focus className="btn" onClick={next}>{found === x.order.length ? 'Continuar' : 'Siguiente pieza'}</Focus>
+            {r.correct < r.total && <button className="btn ghost" onClick={() => dispatch({ type: 'retry', piece: r.piece, review: false })}>Mejorar puntaje</button>}
+          </>
+        ) : (
+          <>
+            <Focus className="btn" onClick={() => dispatch({ type: 'retry', piece: r.piece, review: true })}>Repasar y repetir</Focus>
+            <button className="btn ghost" onClick={next}>Ahora no</button>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 

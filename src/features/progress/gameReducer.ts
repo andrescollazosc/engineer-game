@@ -1,5 +1,5 @@
 import { touchDay } from './days';
-import { diagGain, lessonGain, missionGain, pieceGain } from './rules';
+import { diagGain, lessonGain, missionGain, pieceGain, piecePasses } from './rules';
 import type { ExplorableProgress, Progress, Profile, Profiles } from './types';
 
 export interface GameState {
@@ -14,7 +14,7 @@ export type GameAction =
   | { type: 'missionDone'; worldId: string; score: number; crit: boolean[]; today: string }
   | { type: 'draft'; worldId: string; text: string }
   | { type: 'explorableIntro'; xid: string }
-  | { type: 'pieceFound'; xid: string; piece: string; correct: number; today: string }
+  | { type: 'pieceScored'; xid: string; piece: string; correct: number; total: number; today: string }
   | { type: 'diagDone'; xid: string; ok: number; today: string }
   | { type: 'switchProfile'; id: string; progress: Progress }
   | { type: 'createProfile'; profile: Profile; progress: Progress }
@@ -52,9 +52,19 @@ function progressReducer(p: Progress, a: GameAction): Progress {
       return { ...p, drafts: { ...p.drafts, [a.worldId]: a.text } };
     case 'explorableIntro':
       return withExplorable(p, a.xid, x => ({ ...x, intro: true }));
-    case 'pieceFound': {
-      if (p.xw[a.xid]?.found.includes(a.piece)) return p;
-      return gain(withExplorable(p, a.xid, x => ({ ...x, found: [...x.found, a.piece] })), pieceGain(a.correct), a.today);
+    case 'pieceScored': {
+      const x = p.xw[a.xid];
+      const prev = x?.best?.[a.piece];
+      const found = x?.found.includes(a.piece) ?? false;
+      const best = Math.max(prev ?? 0, a.correct);
+      const passes = piecePasses(a.correct, a.total);
+      const next = withExplorable(p, a.xid, e => ({
+        ...e,
+        best: { ...e.best, [a.piece]: best },
+        found: passes && !found ? [...e.found, a.piece] : e.found,
+      }));
+      if (!passes) return next;
+      return gain(next, pieceGain(found ? (prev ?? a.correct) : null, a.correct), a.today);
     }
     case 'diagDone': {
       const prev = p.xw[a.xid]?.diag ?? null;

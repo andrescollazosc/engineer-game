@@ -17,7 +17,37 @@ export const PLACEMENT_XP_PER_HIT = 10;
 /** Cuántas preguntas salen en cada ronda; el resto del banco queda para la próxima vez. */
 export const PLACEMENT_PER_WORLD = 3;
 export const LESSON_ROUND = 4;
-export const PIECE_ROUND = 3;
+export const PIECE_ROUND = 8;
+
+/** Una pieza se aprueba con el 75 % de la ronda. */
+export const PIECE_PASS = 0.75;
+
+export type Band = 'red' | 'orange' | 'yellow' | 'green';
+
+/** Rojo hasta el 20 %, naranja hasta antes del 75 %, amarillo hasta antes del 80 %, verde desde el 80 %. */
+export function pieceBand(correct: number, total: number): Band {
+  const share = correct / total;
+  if (share <= 0.2) return 'red';
+  if (share < PIECE_PASS) return 'orange';
+  if (share < 0.8) return 'yellow';
+  return 'green';
+}
+
+export function piecePasses(correct: number, total: number): boolean {
+  return correct / total >= PIECE_PASS;
+}
+
+/** Aciertos que faltan para aprobar. */
+export function pieceMissing(correct: number, total: number): number {
+  return Math.max(0, Math.ceil(total * PIECE_PASS) - correct);
+}
+
+export const BAND_TEXT: Record<Band, { short: string; long: string }> = {
+  green: { short: 'Dominado', long: 'Dominado' },
+  yellow: { short: 'Puedes mejorar', long: 'Aprobado, puedes mejorar' },
+  orange: { short: 'Inténtalo de nuevo', long: 'Casi, inténtalo de nuevo' },
+  red: { short: 'Repasa', long: 'Repasa y vuelve a intentar' },
+};
 
 export function lessonStars(misses: number): 1 | 2 | 3 {
   return misses === 0 ? 3 : misses === 1 ? 2 : 1;
@@ -32,8 +62,9 @@ export function missionGain(previousScore: number, score: number): number {
   return Math.max(0, Math.round((score - previousScore) * 10));
 }
 
-export function pieceGain(correct: number): number {
-  return 20 + correct * 10;
+/** Aprobar por primera vez da 20 más 5 por acierto; mejorar después paga solo los aciertos nuevos. */
+export function pieceGain(previousBest: number | null, correct: number): number {
+  return (previousBest == null ? 20 : 0) + Math.max(0, correct - (previousBest ?? 0)) * 5;
 }
 
 export const DIAG_ROUND = 4;

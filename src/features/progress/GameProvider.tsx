@@ -17,7 +17,7 @@ interface Game {
   missionDone(worldId: string, score: number, crit: boolean[]): void;
   saveDraft(worldId: string, text: string): void;
   explorableIntro(xid: string): void;
-  pieceFound(xid: string, piece: string, correct: number): void;
+  pieceScored(xid: string, piece: string, correct: number, total: number): void;
   diagDone(xid: string, ok: number): void;
   switchProfile(id: string): void;
   createProfile(name: string, av: string): void;
@@ -61,7 +61,7 @@ export function GameProvider({ children, now = systemClock }: { children: ReactN
       missionDone: (worldId, score, crit) => dispatch({ type: 'missionDone', worldId, score, crit, today: today() }),
       saveDraft: (worldId, text) => dispatch({ type: 'draft', worldId, text }),
       explorableIntro: xid => dispatch({ type: 'explorableIntro', xid }),
-      pieceFound: (xid, piece, correct) => dispatch({ type: 'pieceFound', xid, piece, correct, today: today() }),
+      pieceScored: (xid, piece, correct, total) => dispatch({ type: 'pieceScored', xid, piece, correct, total, today: today() }),
       diagDone: (xid, ok) => dispatch({ type: 'diagDone', xid, ok, today: today() }),
       switchProfile: id => {
         if (id !== profiles.cur) dispatch({ type: 'switchProfile', id, progress: loadProgress(id) });

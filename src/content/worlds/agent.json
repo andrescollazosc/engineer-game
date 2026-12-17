@@ -1176,6 +1176,86 @@
               ],
               "answer": 0,
               "explanation": "Un puntero mantiene limpio el contexto: el agente trae el detalle con una tool cuando de verdad le hace falta."
+            },
+            {
+              "question": "Le pides al agente que use la librería de fechas del equipo, pero nunca la mencionaste. Usa otra. ¿Qué explica el error?",
+              "options": [
+                "Le faltó ese dato en lo que leyó antes de actuar",
+                "El modelo es pequeño y no conoce librerías de fechas",
+                "El loop se cortó antes de que encontrara la correcta"
+              ],
+              "answer": 0,
+              "explanation": "El modelo solo sabe lo que entra al contexto; si nadie le dio ese dato, no tenía cómo elegir bien."
+            },
+            {
+              "question": "Tu archivo de reglas tiene 3000 líneas con la historia de cada decisión vieja. ¿Qué efecto tiene?",
+              "options": [
+                "Ninguno: el modelo ignora solo lo que no le sirve",
+                "Lo irrelevante le quita atención a las reglas clave",
+                "Mejora todo, porque el modelo tiene más ejemplos"
+              ],
+              "answer": 1,
+              "explanation": "Lo que sobra compite por la atención del modelo, así que las reglas importantes pesan menos."
+            },
+            {
+              "question": "Hoy quieres que el agente solo toque el módulo de pagos. ¿Dónde lo dices?",
+              "options": [
+                "En el archivo de reglas, para que quede para siempre",
+                "En la memoria, para que lo recuerde la otra semana",
+                "En el pedido de esta tarea, porque vale solo hoy"
+              ],
+              "answer": 2,
+              "explanation": "Es una indicación de esta tarea, no una norma estable del repo; por eso va en el mensaje de hoy."
+            },
+            {
+              "question": "Dos agentes con el mismo modelo: uno recibe reglas claras y la ruta de los docs; el otro, nada. ¿Cuál acierta más?",
+              "options": [
+                "Los dos igual, porque el modelo es el mismo",
+                "El que recibió reglas claras y dónde están los docs",
+                "El que no recibió nada, porque no lo sesgaste"
+              ],
+              "answer": 1,
+              "explanation": "Con el mismo motor, gana el que tiene mejor información de entrada."
+            },
+            {
+              "question": "Un compañero escribió en CLAUDE.md «arreglar el bug del login hoy». ¿Qué está mal?",
+              "options": [
+                "Es algo de una sola tarea y no debería quedar fijo",
+                "Nada: ese archivo sirve para cualquier instrucción",
+                "Debería ir en mayúsculas para que el modelo lo note"
+              ],
+              "answer": 0,
+              "explanation": "El archivo de reglas es para lo que sirve en toda tarea; un pendiente de hoy lo ensucia para las siguientes."
+            },
+            {
+              "question": "El agente tiene que consultar un manual de 200 páginas solo en un paso de la tarea. ¿Qué haces?",
+              "options": [
+                "Lo pegas entero al inicio para que lo tenga siempre",
+                "Lo resumes tú en una línea y descartas el resto",
+                "Le indicas dónde está para que lo abra cuando toque"
+              ],
+              "answer": 2,
+              "explanation": "Pasarle la ubicación deja el contexto limpio y el agente lo lee solo en el paso que lo necesita."
+            },
+            {
+              "question": "Retomas una tarea y el agente recuerda de ayer una conclusión equivocada. ¿Qué consecuencia tiene?",
+              "options": [
+                "Ninguna: lo recordado siempre se verifica antes",
+                "Actúa sobre esa idea errónea como si fuera cierta",
+                "El harness detecta el error y lo borra al empezar"
+              ],
+              "answer": 1,
+              "explanation": "Lo recordado es parte del contexto; si está mal, el modelo decide sobre información mala."
+            },
+            {
+              "question": "Con el mismo modelo, ¿qué cambia más el resultado de un agente?",
+              "options": [
+                "Lo que le das a leer antes de que empiece a actuar",
+                "Pedirle que responda más rápido y en frases cortas",
+                "Repetir el mismo pedido varias veces en el mensaje"
+              ],
+              "answer": 0,
+              "explanation": "El motor es igual; lo que varía la calidad es la información que recibe para decidir."
             }
           ]
         },
@@ -1249,6 +1329,86 @@
               ],
               "answer": 1,
               "explanation": "Sin loop solo hay una respuesta. Con loop, el modelo puede encadenar acciones y reaccionar a lo que pasa."
+            },
+            {
+              "question": "El agente busca un archivo, no lo encuentra y prueba en otra carpeta. ¿Qué le permitió cambiar de plan?",
+              "options": [
+                "Vio el resultado de la búsqueda fallida y decidió de nuevo",
+                "El harness le sugirió la carpeta correcta antes de buscar",
+                "El modelo ya sabía de antemano dónde estaba el archivo"
+              ],
+              "answer": 0,
+              "explanation": "Cada resultado vuelve al modelo, y con eso decide la siguiente acción."
+            },
+            {
+              "question": "Pones un tope de 50 vueltas y el agente lo alcanza a mitad de la tarea. ¿Qué pasa?",
+              "options": [
+                "Sigue hasta acabar, porque el tope es solo un aviso",
+                "El harness lo corta aunque la tarea no esté terminada",
+                "El modelo reinicia la tarea desde cero con 50 más"
+              ],
+              "answer": 1,
+              "explanation": "El tope es un corte del harness: se aplica aunque el modelo no haya terminado."
+            },
+            {
+              "question": "Una tarea larga se está volviendo carísima en tokens. ¿Qué la detiene sin que estés mirando?",
+              "options": [
+                "Que el modelo note el gasto y pare por cortesía",
+                "El contexto, que se vacía solo cuando sube el gasto",
+                "Un tope de costo que el harness revisa en cada vuelta"
+              ],
+              "answer": 2,
+              "explanation": "El costo es uno de los límites con los que el harness corta el loop antes de tiempo."
+            },
+            {
+              "question": "Le pides a un modelo sin loop que arregle un test. ¿Qué obtienes?",
+              "options": [
+                "Una propuesta única, sin correr nada ni ver qué pasa",
+                "El test arreglado y comprobado en una sola respuesta",
+                "Varias vueltas, pero más lentas que con un agente"
+              ],
+              "answer": 0,
+              "explanation": "Sin loop hay una sola respuesta: no ejecuta, no observa y no corrige."
+            },
+            {
+              "question": "En la vuelta 7 el modelo pide leer un archivo. ¿Qué pasa con ese contenido?",
+              "options": [
+                "El modelo lo abre solo y lo olvida al cerrar la vuelta",
+                "El harness lo abre y el texto entra en la vuelta siguiente",
+                "Nadie lo abre hasta que el loop haya terminado"
+              ],
+              "answer": 1,
+              "explanation": "El harness ejecuta la lectura y el resultado se agrega a lo que el modelo ve en la próxima vuelta."
+            },
+            {
+              "question": "El agente lleva diez vueltas editando y deshaciendo el mismo archivo. ¿Qué está pasando?",
+              "options": [
+                "Está verificando a fondo, que es lo esperado",
+                "Se atascó en un ciclo y no avanza",
+                "El harness le pide repetir hasta acertar"
+              ],
+              "answer": 1,
+              "explanation": "Un loop puede quedar girando en lo mismo sin progresar; por eso existen los límites."
+            },
+            {
+              "question": "¿Cuál es el final normal de un loop sano?",
+              "options": [
+                "Que se agote el límite de tiempo del harness",
+                "Que el contexto se llene y ya no quepa nada",
+                "Que el modelo considere hecha la tarea y pare"
+              ],
+              "answer": 2,
+              "explanation": "Los límites son el freno de emergencia; lo habitual es que el modelo cierre al terminar."
+            },
+            {
+              "question": "¿Por qué un agente con loop puede corregir el rumbo y un chat simple no?",
+              "options": [
+                "Porque ve el efecto de cada acción antes de decidir otra",
+                "Porque usa un modelo entrenado solo para corregir",
+                "Porque el harness le da la respuesta si se equivoca"
+              ],
+              "answer": 0,
+              "explanation": "Observar el resultado de lo que hizo le permite ajustar la siguiente acción."
             }
           ]
         },
@@ -1332,6 +1492,86 @@
               ],
               "answer": 0,
               "explanation": "El error vuelve como contexto. Si explica qué falló y cómo arreglarlo, el modelo se recupera solo."
+            },
+            {
+              "question": "Tienes una tool llamada «procesar» con descripción «hace cosas con datos». ¿Qué esperas?",
+              "options": [
+                "Que la use bien, porque deduce su función del código",
+                "Que el modelo dude o la use donde no corresponde",
+                "Que el harness la rechace por tener un nombre corto"
+              ],
+              "answer": 1,
+              "explanation": "El modelo elige por nombre y descripción; si son vagos, se equivoca al elegir."
+            },
+            {
+              "question": "El modelo pide «leer_archivo(ruta)». ¿Qué pasa justo después?",
+              "options": [
+                "El harness hace la lectura y le devuelve el contenido",
+                "El modelo abre el archivo por su cuenta en el disco",
+                "Tú tienes que copiar el archivo al chat a mano"
+              ],
+              "answer": 0,
+              "explanation": "El modelo solo escribe el pedido; el harness lo ejecuta y le entrega el resultado."
+            },
+            {
+              "question": "Quieres que el agente cree tickets en Jira, pero solo tiene tools de archivos. ¿Qué haces?",
+              "options": [
+                "Le explicas en el prompt cómo funciona la API de Jira",
+                "Confías en que lo resuelva con las tools de archivos",
+                "Le das una tool que cree tickets en Jira"
+              ],
+              "answer": 2,
+              "explanation": "El agente solo puede actuar con las tools que tiene; sin una para Jira, no puede crear tickets."
+            },
+            {
+              "question": "Tienes «buscar_usuario», «buscar_usuarios», «encontrar_usuario» y «get_user». ¿Qué mejora más?",
+              "options": [
+                "Unirlas en una sola con una descripción precisa",
+                "Agregar una quinta que sirva para los casos dudosos",
+                "Pedirle al modelo que las pruebe todas en orden"
+              ],
+              "answer": 0,
+              "explanation": "Pocas tools claramente distintas facilitan que el modelo elija bien."
+            },
+            {
+              "question": "Una tool responde «falló: la fecha debe ser AAAA-MM-DD, recibí 12/03». ¿Qué gana el agente?",
+              "options": [
+                "Nada: el agente ignora el texto de los errores",
+                "Sabe qué arreglar y reintenta con el formato pedido",
+                "El harness corrige la fecha solo antes del reintento"
+              ],
+              "answer": 1,
+              "explanation": "Un error que explica la causa le dice al modelo exactamente qué cambiar en la siguiente vuelta."
+            },
+            {
+              "question": "Una tool de logs devuelve el archivo completo de 2 GB. ¿Qué conviene cambiar?",
+              "options": [
+                "Pedirle al modelo que lea más rápido los resultados",
+                "Subir el límite de contexto para que todo quepa",
+                "Devolver solo las últimas líneas y paginar el resto"
+              ],
+              "answer": 2,
+              "explanation": "Lo que devuelve la tool entra al contexto; respuestas cortas y por páginas lo mantienen útil."
+            },
+            {
+              "question": "¿Cómo puede el modelo usar una tool si él mismo no ejecuta código?",
+              "options": [
+                "Escribe qué quiere usar y otro lo ejecuta",
+                "Las tools corren dentro de los pesos del modelo",
+                "Tú apruebas y ejecutas a mano cada llamada"
+              ],
+              "answer": 0,
+              "explanation": "El modelo redacta la llamada con sus argumentos; quien la corre es el harness."
+            },
+            {
+              "question": "Antes de llamar una tool, ¿en qué se basa el modelo para escogerla?",
+              "options": [
+                "En el tiempo que tarda cada tool en responder",
+                "En el nombre y la explicación que trae cada una",
+                "En el orden en que el harness las fue cargando"
+              ],
+              "answer": 1,
+              "explanation": "Lo único que el modelo ve de cada tool es su nombre y su descripción."
             }
           ]
         },
@@ -1415,6 +1655,86 @@
               ],
               "answer": 1,
               "explanation": "Ambos son del harness, pero con roles distintos: la barrera decide qué pasa; el hook actúa siempre en su momento."
+            },
+            {
+              "question": "El agente quiere publicar un mensaje en el canal de Slack del equipo. ¿Qué debería pasar?",
+              "options": [
+                "Pasar directo, porque solo es texto",
+                "Frenar y pedirte aprobación primero",
+                "Pasar si el mensaje es corto"
+              ],
+              "answer": 1,
+              "explanation": "Publicar sale hacia otras personas y no se puede retirar del todo, así que debe frenar."
+            },
+            {
+              "question": "Estás decidiendo qué dejar pasar sin preguntar. ¿Cuál de estas acciones es la más segura para eso?",
+              "options": [
+                "Listar los archivos de la carpeta del proyecto",
+                "Hacer force push a la rama principal",
+                "Mandar la factura por correo al cliente"
+              ],
+              "answer": 0,
+              "explanation": "Listar archivos solo lee y no cambia nada, así que puede pasar directo."
+            },
+            {
+              "question": "Escribes una regla que deja pasar siempre «npm test». ¿Qué cambia?",
+              "options": [
+                "Nada: cada ejecución te seguirá preguntando igual",
+                "Esa orden pasa sola desde ahora porque tú lo decidiste",
+                "El agente ya puede correr cualquier comando de npm"
+              ],
+              "answer": 1,
+              "explanation": "Una regla explícita tuya amplía lo que pasa sin preguntar, solo para lo que la regla cubre."
+            },
+            {
+              "question": "Tu equipo aprueba cien avisos al día sin leerlos. ¿Qué ajuste tiene más sentido?",
+              "options": [
+                "Dejar pasar lo que solo lee y frenar lo riesgoso",
+                "Quitar la barrera, total ya nadie lee lo que aprueba",
+                "Agregar más avisos para que presten más atención"
+              ],
+              "answer": 0,
+              "explanation": "Si todo frena, las aprobaciones pierden valor; el ajuste es frenar según el riesgo."
+            },
+            {
+              "question": "¿Por qué enviar un correo debería frenar aunque no borre nada?",
+              "options": [
+                "Porque los correos suelen ser largos y lentos",
+                "Porque el modelo no sabe redactar bien correos",
+                "Porque llega a otras personas y no tiene vuelta"
+              ],
+              "answer": 2,
+              "explanation": "Lo que sale hacia otros es irreversible, y eso es lo que define que frene."
+            },
+            {
+              "question": "El modelo está seguro de que borrar esa carpeta es correcto. ¿Debería saltarse la aprobación?",
+              "options": [
+                "Sí: si el modelo está seguro, preguntar sobra",
+                "No: la barrera existe justo porque puede errar",
+                "Sí, si la carpeta tiene pocos archivos dentro"
+              ],
+              "answer": 1,
+              "explanation": "El modelo puede equivocarse o haber sido engañado; la barrera no depende de su seguridad."
+            },
+            {
+              "question": "Quieres que después de cada edición corra el formateador. ¿Lo resuelves con permisos?",
+              "options": [
+                "No: eso es código que corre en un momento fijo",
+                "Sí: le das permiso al formateador para editar",
+                "Sí: el permiso dispara el formateador al aprobar"
+              ],
+              "answer": 0,
+              "explanation": "Los permisos solo deciden si algo pasa o pregunta; correr algo en un momento fijo es un hook."
+            },
+            {
+              "question": "¿Qué acción debería frenar aunque parezca pequeña?",
+              "options": [
+                "Abrir un archivo de configuración para leerlo",
+                "Buscar dónde se usa una función en el repo",
+                "Borrar un archivo que no está en git"
+              ],
+              "answer": 2,
+              "explanation": "Borrar algo sin respaldo no se puede deshacer, por pequeño que sea."
             }
           ]
         },
@@ -1498,6 +1818,86 @@
               ],
               "answer": 1,
               "explanation": "Los hooks son deterministas: ideales para reglas fijas. El juicio y el estilo se guían desde el contexto."
+            },
+            {
+              "question": "Quieres correr los tests completos cada vez que el agente diga que terminó. ¿En qué momento va el hook?",
+              "options": [
+                "Antes de cada tool que use el agente",
+                "Al final, cuando el agente cierra la tarea",
+                "Después de cada lectura de archivo"
+              ],
+              "answer": 1,
+              "explanation": "Hay un momento fijo al terminar; ahí el chequeo corre una vez y siempre."
+            },
+            {
+              "question": "Escribiste en CLAUDE.md «nunca edites .env» y el agente lo editó igual. ¿Qué lo habría impedido siempre?",
+              "options": [
+                "Un hook previo a editar que rechace ese archivo",
+                "Escribir la regla en mayúsculas y con signos",
+                "Repetir la regla también en la memoria del agente"
+              ],
+              "answer": 0,
+              "explanation": "Un texto es una sugerencia; un hook antes de la tool se ejecuta cada vez y puede frenarla."
+            },
+            {
+              "question": "Tu hook ve un «rm -rf /», imprime una advertencia y deja seguir. ¿Qué protege?",
+              "options": [
+                "Todo: la advertencia hace que el modelo se detenga",
+                "Lo protege el harness, que lee las advertencias",
+                "Nada: el comando se ejecuta igual"
+              ],
+              "answer": 2,
+              "explanation": "Si el hook no bloquea, la acción ocurre; avisar no impide el daño."
+            },
+            {
+              "question": "Un hook bloquea «git push --force» y le explica al modelo que use una rama nueva. ¿Qué hace el agente?",
+              "options": [
+                "Busca otra forma, como empujar a una rama aparte",
+                "Se detiene para siempre sin poder seguir la tarea",
+                "Repite el mismo push hasta que el hook se canse"
+              ],
+              "answer": 0,
+              "explanation": "Al recibir el motivo del bloqueo, el modelo puede buscar un camino permitido."
+            },
+            {
+              "question": "Pones «corre el linter al editar» en la memoria. A veces lo corre y a veces no. ¿Por qué?",
+              "options": [
+                "Porque el linter falla en archivos grandes al azar",
+                "Porque ahí es un consejo, no algo que se ejecute siempre",
+                "Porque la memoria solo funciona en la primera sesión"
+              ],
+              "answer": 1,
+              "explanation": "Lo que está en la memoria depende de que el modelo lo recuerde; un hook no depende de eso."
+            },
+            {
+              "question": "Necesitas revisar que ningún archivo editado contenga una llave de API. ¿Cuál es la mejor opción?",
+              "options": [
+                "Pedirle al agente que lo recuerde en cada edición",
+                "Un hook después de editar que busque llaves",
+                "Revisarlo tú a mano al final de la semana"
+              ],
+              "answer": 1,
+              "explanation": "Es una regla que no puede fallar y aplica tras cada edición: justo lo que cubre un hook."
+            },
+            {
+              "question": "Un hook lanza un análisis de seguridad de 5 minutos antes de cada lectura de archivo. ¿Qué cambias?",
+              "options": [
+                "Nada: más análisis siempre es mejor",
+                "Lo paso a la memoria para que corra solo si hace falta",
+                "Lo hago más liviano o lo dejo para el cierre de la tarea"
+              ],
+              "answer": 2,
+              "explanation": "Un hook se paga en cada vuelta; si es lento, hay que aligerarlo o correrlo menos veces."
+            },
+            {
+              "question": "Configuras un hook «antes de tool» para el comando de borrado. ¿Cuándo actúa?",
+              "options": [
+                "Justo antes de que el harness ejecute ese comando",
+                "Después de borrar, para avisarte qué se perdió",
+                "Solo cuando el modelo decide invocarlo"
+              ],
+              "answer": 0,
+              "explanation": "Ese tipo de hook corre en el momento previo a la tool, así que puede frenarla a tiempo."
             }
           ]
         },
@@ -1571,6 +1971,86 @@
               ],
               "answer": 0,
               "explanation": "El sandbox deja trabajar con autonomía dentro de un cerco; así los permisos solo frenan lo que de verdad sale del cerco."
+            },
+            {
+              "question": "El agente corre un script que llena de basura el área de trabajo. ¿Qué pasa con el resto de tu máquina?",
+              "options": [
+                "Se llena igual, el sandbox solo limita la red",
+                "Queda a salvo: el problema no sale del cerco",
+                "Se reinicia para limpiar los archivos basura"
+              ],
+              "answer": 1,
+              "explanation": "El sandbox contiene lo que pasa adentro; lo de afuera no se toca."
+            },
+            {
+              "question": "Dos agentes iguales ejecutan el mismo script dañino; solo uno está en un sandbox. ¿Cuál causa menos daño?",
+              "options": [
+                "El que no tiene sandbox, porque nadie lo frena",
+                "Los dos igual, porque el script es el mismo",
+                "El del sandbox, porque el daño no sale del cerco"
+              ],
+              "answer": 2,
+              "explanation": "El cerco limita qué puede romper el script, aunque sea idéntico."
+            },
+            {
+              "question": "El agente quiere leer un archivo de otro proyecto que está fuera del sandbox. ¿Qué pasa?",
+              "options": [
+                "Lo lee igual, porque leer nunca está limitado",
+                "Lo lee solo si el archivo es pequeño",
+                "No llega: el cerco define qué archivos puede ver"
+              ],
+              "answer": 2,
+              "explanation": "El sandbox limita también qué archivos ve, no solo qué puede romper."
+            },
+            {
+              "question": "Una tarea solo necesita editar código y correr tests locales. ¿Qué red le das?",
+              "options": [
+                "Ninguna hacia afuera, o solo lo indispensable",
+                "Acceso completo, por si la necesita más adelante",
+                "La red de toda la empresa para que busque ejemplos"
+              ],
+              "answer": 0,
+              "explanation": "Si no la necesita, cortar la red quita la vía para que algo saque tus datos."
+            },
+            {
+              "question": "Un compañero dice: «con un buen modelo no hace falta sandbox». ¿Qué le respondes?",
+              "options": [
+                "Tiene razón: un buen modelo no ejecuta nada dañino",
+                "Solo hace falta con modelos baratos o de prueba",
+                "Cualquier modelo puede ser engañado; el cerco limita el daño"
+              ],
+              "answer": 2,
+              "explanation": "Un texto malicioso puede torcer a cualquier modelo; el sandbox no depende de que acierte."
+            },
+            {
+              "question": "El agente prueba un comando que formatea discos. Dentro del sandbox, ¿qué puede romper?",
+              "options": [
+                "Solo lo que hay dentro del cerco",
+                "Todos los discos de tu máquina",
+                "Nada, el sandbox bloquea todo comando"
+              ],
+              "answer": 0,
+              "explanation": "El sandbox no impide que actúe, pero deja el daño encerrado en su espacio."
+            },
+            {
+              "question": "Un agente sin sandbox y con permisos estrictos te pregunta 40 veces por hora. ¿Qué ayuda más?",
+              "options": [
+                "Aprobar todo sin leer para avanzar",
+                "Darle un sandbox y soltar lo seguro dentro de él",
+                "Cambiar a un modelo más grande que pregunte menos"
+              ],
+              "answer": 1,
+              "explanation": "Con el daño contenido por el cerco, puede trabajar adentro sin pedirte permiso a cada paso."
+            },
+            {
+              "question": "Corres al agente directo en tu máquina, sin ningún cerco, y algo sale mal. ¿Hasta dónde llega el daño?",
+              "options": [
+                "A todo lo que tu máquina le deje tocar",
+                "Solo a la carpeta del proyecto, siempre",
+                "A nada: un agente no puede dañar archivos"
+              ],
+              "answer": 0,
+              "explanation": "Sin sandbox no hay límite propio: el alcance es el de la máquina donde corre."
             }
           ]
         },
@@ -1654,6 +2134,86 @@
               ],
               "answer": 1,
               "explanation": "El modelo puede creer que acabó. La verificación pone la prueba fuera de su opinión."
+            },
+            {
+              "question": "El agente dice «endpoint creado» pero nunca lo llamó. ¿Qué te falta?",
+              "options": [
+                "Una llamada real que muestre que responde bien",
+                "Que el agente lo repita con más seguridad",
+                "Nada, si el código compila"
+              ],
+              "answer": 0,
+              "explanation": "Decir «listo» no es evidencia; probarlo de verdad sí lo es."
+            },
+            {
+              "question": "Quitas el arreglo del bug y el test nuevo sigue en verde. ¿Qué significa?",
+              "options": [
+                "Que el arreglo es tan bueno que no hace falta",
+                "Que ese test no está probando el arreglo",
+                "Que el linter escribió mal ese test"
+              ],
+              "answer": 1,
+              "explanation": "Un test útil se pone rojo sin el arreglo; si no cambia, no prueba el cambio."
+            },
+            {
+              "question": "Una tarea de limpieza reporta «borré 300 archivos temporales». ¿Cómo lo confirmas?",
+              "options": [
+                "Leyendo el resumen final que escribió el agente",
+                "Mirando que la terminal no mostró errores",
+                "Revisando la carpeta y contando lo que queda"
+              ],
+              "answer": 2,
+              "explanation": "La evidencia es el estado final comparado con el objetivo, no el reporte."
+            },
+            {
+              "question": "Todo terminó sin errores y el reporte dice «éxito», pero la factura nunca le llegó al cliente. ¿Qué es esto?",
+              "options": [
+                "Un fallo de red pasajero que se arregla solo",
+                "Éxito silencioso: se ve bien, pero no funcionó",
+                "Una verificación correcta, porque no hubo errores"
+              ],
+              "answer": 1,
+              "explanation": "Que nada falle a la vista no significa que el objetivo se cumplió."
+            },
+            {
+              "question": "Le pides al agente agregar un campo al formulario. ¿Cuál es la mejor evidencia?",
+              "options": [
+                "Abrir el formulario y ver que el campo guarda el dato",
+                "Que el agente diga que revisó todo con mucho cuidado",
+                "Que el diff sea pequeño y fácil de leer"
+              ],
+              "answer": 0,
+              "explanation": "Comprobar el comportamiento real toca directamente el cambio pedido."
+            },
+            {
+              "question": "El objetivo era «cero tickets abiertos en la cola». ¿Qué revisa el chequeo final?",
+              "options": [
+                "Que el agente haya cerrado algunos tickets",
+                "Cuántos tickets quedan abiertos de verdad",
+                "Que la última acción no haya dado error"
+              ],
+              "answer": 1,
+              "explanation": "El chequeo compara el estado final con el objetivo exacto."
+            },
+            {
+              "question": "El modelo dice «terminé» pero el chequeo final del harness falla. ¿La tarea está hecha?",
+              "options": [
+                "Sí: el modelo conoce mejor su propio trabajo",
+                "Sí, si el modelo explica por qué falló el chequeo",
+                "No: manda el chequeo, no lo que diga el modelo"
+              ],
+              "answer": 2,
+              "explanation": "La tarea se cierra con evidencia; la palabra del modelo no basta."
+            },
+            {
+              "question": "¿Qué test prueba de verdad que arreglaste una división por cero?",
+              "options": [
+                "Uno que divida entre cero: rojo antes del arreglo y verde después",
+                "Uno que divida entre dos y pase igual con o sin el arreglo",
+                "Uno que solo compruebe que la función existe y se importa"
+              ],
+              "answer": 0,
+              "explanation": "Ese test ejercita el caso del bug y cambia de resultado con el arreglo."
             }
           ]
         }

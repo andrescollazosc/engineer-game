@@ -61,3 +61,16 @@
 .bubble .dots{font-size:13px;color:#8a7a5c;margin-left:4px}
 @media(max-width:600px){.hwguide svg{width:44px;height:50px}.bubble p{font-size:16px}.hwtop h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.explorable.enter,.pc.next .halo,.pc.act .arm,.pc.act .needle,.pc.act .swing,.pc.act .papers,.pc.act .lid,.loopspin.on,.pc.act .fence,.engine.busy .core,.bubble p.say,.pc.act .bars,.pc.act .glight,.pc.act .tick{animation:none}}
+
+.scene .badge text{font:800 14px Nunito,sans-serif;text-anchor:middle}
+.scene .badge.green rect{fill:#c0dd97}.scene .badge.green text{fill:#27500a}
+.scene .badge.yellow rect{fill:#fac775}.scene .badge.yellow text{fill:#633806}
+.scene .badge.orange rect{fill:#f5c4b3}.scene .badge.orange text{fill:#712b13}
+.scene .badge.red rect{fill:#f7c1c1}.scene .badge.red text{fill:#791f1f}
+.bubble .result .score{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bubble .result .score b{font-size:30px;line-height:1.1}
+.bubble .band{font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px}
+.bubble .band.green{background:#c0dd97;color:#27500a}.bubble .band.yellow{background:#fac775;color:#633806}
+.bubble .band.orange{background:#f5c4b3;color:#712b13}.bubble .band.red{background:#f7c1c1;color:#791f1f}
+.bubble .hits{display:flex;gap:6px;margin:8px 0 2px}
+.bubble .hits i{width:14px;height:14px;border-radius:50%;background:#e9d9bd}.bubble .hits i.on{background:#5fa83a}

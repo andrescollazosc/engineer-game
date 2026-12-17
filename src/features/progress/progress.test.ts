@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { WORLDS } from '../../content';
 import { streak, touchDay } from './days';
 import { gameReducer, type GameState } from './gameReducer';
-import { lessonGain, worldScore } from './rules';
+import { lessonGain, pieceBand, pieceMissing, piecePasses, worldScore } from './rules';
 import { adoptProgress, blankProgress } from './storage';
 import { exportFile, readImport } from './transfer';
 
@@ -23,11 +23,32 @@ describe('reglas de progreso', () => {
     expect(s.progress.xp).toBe(50);
   });
 
-  it('una pieza ya encontrada no vuelve a dar XP', () => {
-    let s = gameReducer(state(), { type: 'pieceFound', xid: 'harness', piece: 'contexto', correct: 3, today: '2026-12-15' });
-    s = gameReducer(s, { type: 'pieceFound', xid: 'harness', piece: 'contexto', correct: 3, today: '2026-12-15' });
+  it('una pieza se enciende solo con el 75 %, y guarda el mejor puntaje aunque no pase', () => {
+    const score = (correct: number) => ({ type: 'pieceScored' as const, xid: 'harness', piece: 'contexto', correct, total: 8, today: '2026-12-15' });
+    let s = gameReducer(state(), score(5));
+    expect(s.progress.xw.harness!.found).toEqual([]);
+    expect(s.progress.xw.harness!.best).toEqual({ contexto: 5 });
+    expect(s.progress.xp).toBe(0);
+    s = gameReducer(s, score(6));
     expect(s.progress.xw.harness!.found).toEqual(['contexto']);
     expect(s.progress.xp).toBe(50);
+  });
+
+  it('repetir una pieza aprobada solo paga los aciertos nuevos y nunca baja el mejor puntaje', () => {
+    const score = (correct: number) => ({ type: 'pieceScored' as const, xid: 'harness', piece: 'contexto', correct, total: 8, today: '2026-12-15' });
+    let s = gameReducer(state(), score(6));
+    s = gameReducer(s, score(8));
+    s = gameReducer(s, score(7));
+    expect(s.progress.xw.harness!.found).toEqual(['contexto']);
+    expect(s.progress.xw.harness!.best).toEqual({ contexto: 8 });
+    expect(s.progress.xp).toBe(60);
+  });
+
+  it('las etiquetas siguen los cortes de 20, 75 y 80 %', () => {
+    expect([0, 1, 2, 5, 6, 7, 8].map(c => pieceBand(c, 8))).toEqual(['red', 'red', 'orange', 'orange', 'yellow', 'green', 'green']);
+    expect([0, 1, 2, 3, 4].map(c => pieceBand(c, 4))).toEqual(['red', 'orange', 'orange', 'yellow', 'green']);
+    expect([5, 6].map(c => piecePasses(c, 8))).toEqual([false, true]);
+    expect(pieceMissing(4, 8)).toBe(2);
   });
 
   it('el modo diagnóstico solo paga lo que mejora', () => {

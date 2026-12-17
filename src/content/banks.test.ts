@@ -15,7 +15,8 @@ const BANK = {
   lessons: 6,
   challenges: LESSON_ROUND * 2,
   challengeTypes: 3,
-  pieceQuestions: PIECE_ROUND * 2,
+  /** Una ronda de 8 y al repetir, al menos 6 preguntas que no salieron la vez anterior. */
+  pieceQuestions: PIECE_ROUND + 6,
   faults: 8,
 };
 

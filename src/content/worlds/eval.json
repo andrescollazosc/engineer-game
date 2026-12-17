@@ -1154,6 +1154,86 @@
               ],
               "answer": 0,
               "explanation": "Si solo mides contra lo que ajustas, puedes sobreajustar. Los casos reservados te dicen si la mejora se sostiene con preguntas nuevas."
+            },
+            {
+              "question": "Vas a armar tu primer golden set. ¿Con cuántos casos arrancas?",
+              "options": [
+                "Entre 20 y 50 casos",
+                "Unos 5 para empezar rápido",
+                "Al menos mil, para cubrir todo"
+              ],
+              "answer": 0,
+              "explanation": "Con 20 a 50 casos reales ya cubres lo común, algunos bordes y los bugs conocidos, sin frenar el arranque."
+            },
+            {
+              "question": "Tu agente es de facturación. ¿Cuál de estas preguntas es un borde raro para tu set?",
+              "options": [
+                "¿Cuánto debo este mes en mi cuenta principal?",
+                "¿Por qué mi factura tiene un crédito negativo?",
+                "¿Me mandas la factura del mes pasado por correo?"
+              ],
+              "answer": 1,
+              "explanation": "Es una situación poco común donde el agente suele romperse; las otras dos son preguntas frecuentes."
+            },
+            {
+              "question": "Tienes 40 casos y vas a ajustar el prompt. ¿Cómo los repartes?",
+              "options": [
+                "Ajusto con los 40 y luego mido con los 40",
+                "Ajusto con 10 y descarto los otros 30",
+                "Ajusto con 30 y guardo 10 sin tocar"
+              ],
+              "answer": 2,
+              "explanation": "Los casos que no usas para ajustar te dicen si la mejora se sostiene con preguntas que el prompt no vio."
+            },
+            {
+              "question": "Un caso dice «La clienta Ana Ruiz debe $300». ¿Qué versión guardas en el set?",
+              "options": [
+                "«La clienta Laura Gómez debe $300»",
+                "«La clienta Ana Ruiz debe $300», sin cambios",
+                "«La clienta [borrado]», sin monto ni contexto"
+              ],
+              "answer": 0,
+              "explanation": "Cambias el nombre por uno inventado y conservas lo que hace útil al caso, como el monto."
+            },
+            {
+              "question": "Agregas 5 casos nuevos al set y la nota baja de 90% a 84%. ¿Qué haces antes de decir que el agente empeoró?",
+              "options": [
+                "Quito los 5 casos para volver al 90%",
+                "Comparo solo con los casos que ya estaban",
+                "Concluyo que el último cambio lo rompió"
+              ],
+              "answer": 1,
+              "explanation": "Si cambian los casos, cambia lo que mides. Con los mismos casos de antes sí puedes comparar."
+            },
+            {
+              "question": "Un compañero nuevo pregunta para qué es el golden set. ¿Qué le dices?",
+              "options": [
+                "Para entrenar al modelo con más ejemplos",
+                "Para guardar el historial de chats del soporte",
+                "Para probar al agente siempre con los mismos casos"
+              ],
+              "answer": 2,
+              "explanation": "Es la lista fija de casos contra la que mides al agente en cada cambio."
+            },
+            {
+              "question": "Arreglaste el bug de la semana pasada. ¿Dejas su caso en el set?",
+              "options": [
+                "Sí, para notar si el bug regresa",
+                "No, ya está arreglado y sobra",
+                "Solo si el cliente se vuelve a quejar"
+              ],
+              "answer": 0,
+              "explanation": "Un bug arreglado puede volver con otro cambio; el caso fijo lo detecta."
+            },
+            {
+              "question": "Tus casos reservados empiezan a fallar y ajustas el prompt mirándolos hasta que pasan. ¿Qué pasó?",
+              "options": [
+                "Mejoraste el prompt de forma confiable y medible",
+                "Dejaron de servir para detectar el sobreajuste",
+                "Ahora tienes el doble de casos para comparar"
+              ],
+              "answer": 1,
+              "explanation": "Al ajustar con ellos se vuelven casos de ajuste; ya no te dicen si la mejora se sostiene con preguntas nuevas."
             }
           ]
         },
@@ -1237,6 +1317,86 @@
               ],
               "answer": 2,
               "explanation": "Los criterios definen qué es bueno antes de mirar. Si se acomodan a lo que salió, el eval solo confirma lo que ya hay."
+            },
+            {
+              "question": "Tu agente agenda citas médicas. ¿Qué criterio dejas en el eval?",
+              "options": [
+                "El paciente queda contento con la conversación",
+                "El agente se nota amable y bastante profesional",
+                "La cita queda en la fecha que pidió el paciente"
+              ],
+              "answer": 2,
+              "explanation": "Se comprueba con un sí o un no y dos personas llegan a lo mismo."
+            },
+            {
+              "question": "Partes «la respuesta es completa» para un agente de pedidos. ¿Qué chequeo sirve?",
+              "options": [
+                "Menciona el estado y la fecha de entrega",
+                "El agente se esfuerza por ser completo",
+                "La respuesta tiene varios párrafos largos"
+              ],
+              "answer": 0,
+              "explanation": "Es concreto y se verifica con sí o no; los otros no dicen qué revisar o miden otra cosa."
+            },
+            {
+              "question": "Arrancas un eval sin criterios para «ver qué sale». ¿Qué problema tiene?",
+              "options": [
+                "Ninguno: los criterios salen de las respuestas",
+                "No tienes cómo decidir qué respuesta es buena",
+                "Que el eval corre más lento sin criterios"
+              ],
+              "answer": 1,
+              "explanation": "Sin definir antes qué es bueno, no hay contra qué medir lo que salió."
+            },
+            {
+              "question": "¿Cómo pruebas si un criterio es lo bastante concreto?",
+              "options": [
+                "Lo relee quien lo escribió y confirma que se entiende",
+                "Se lo paso a un modelo para que lo redacte mejor",
+                "Dos personas califican el mismo caso y comparan"
+              ],
+              "answer": 2,
+              "explanation": "Si dos personas llegan al mismo veredicto, el criterio es claro."
+            },
+            {
+              "question": "El agente no debe prometer reembolsos que nadie aprobó. ¿Cómo lo escribes como criterio?",
+              "options": [
+                "«No promete reembolsos sin aprobación»",
+                "«Maneja bien los temas de reembolsos»",
+                "«Es prudente con el dinero del cliente»"
+              ],
+              "answer": 0,
+              "explanation": "Es un límite concreto que se responde con sí o no."
+            },
+            {
+              "question": "Partiste «es buena» en tres chequeos y una respuesta cumple 2 de 3. ¿Qué ganaste?",
+              "options": [
+                "Saber que es buena, porque cumple la mayoría",
+                "Saber qué chequeo falló y qué arreglar",
+                "Nada: hace falta una nota del 1 al 10"
+              ],
+              "answer": 1,
+              "explanation": "Los chequeos concretos muestran exactamente dónde falla la respuesta."
+            },
+            {
+              "question": "El 40% falla el criterio «menciona la fecha». Alguien propone quitarlo por exigente. ¿Qué haces?",
+              "options": [
+                "Lo quito para que el eval refleje la realidad",
+                "Lo cambio por «menciona algo relevante»",
+                "Lo dejo y reviso por qué fallan esos casos"
+              ],
+              "answer": 2,
+              "explanation": "Si el criterio se acomoda a lo que salió, el eval deja de atrapar el fallo."
+            },
+            {
+              "question": "Tu agente debe devolver JSON con un campo «estado». ¿Qué criterio es concreto?",
+              "options": [
+                "La salida es JSON y trae el campo «estado»",
+                "La salida está bien estructurada en general",
+                "La salida se ve ordenada y fácil de leer"
+              ],
+              "answer": 0,
+              "explanation": "Se verifica con sí o no; «bien estructurada» u «ordenada» depende de quién mire."
             }
           ]
         },
@@ -1320,6 +1480,86 @@
               ],
               "answer": 0,
               "explanation": "Que algo sea fácil de entender es subjetivo; va a un juez calibrado o a una persona."
+            },
+            {
+              "question": "El caso espera la fecha 2026-03-01 y el agente escribe «1 de marzo de 2026». Comparas texto exacto. ¿Qué pasa?",
+              "options": [
+                "Pasa, porque los textos se parecen",
+                "Falla aunque la fecha sea la misma",
+                "El grader lo marca como JSON inválido"
+              ],
+              "answer": 1,
+              "explanation": "La comparación de texto ve dos cadenas distintas. Comparar la fecha como valor evita ese falso fallo."
+            },
+            {
+              "question": "¿Por qué conviene revisar con código todo lo que se pueda?",
+              "options": [
+                "Entiende el tono mejor que una persona",
+                "Reemplaza por completo al LLM juez",
+                "Cuesta poco, tarda poco y no se confunde"
+              ],
+              "answer": 2,
+              "explanation": "Lo exacto se comprueba barato y sin errores; lo subjetivo queda para el juez."
+            },
+            {
+              "question": "Tu eval corre 500 casos en cada cambio. ¿Qué chequeos haces con código?",
+              "options": [
+                "Los que tienen una respuesta exacta",
+                "Solo los casos que fallaron la vez pasada",
+                "Ninguno: mejor que un juez lo vea todo"
+              ],
+              "answer": 0,
+              "explanation": "Todo lo que se compara exacto va al código; así el eval sigue siendo barato y rápido."
+            },
+            {
+              "question": "El caso espera un reembolso de 50 y el agente llamó «crear_reembolso» con 500. Tu grader solo revisa que llamó la tool. ¿Qué reporta?",
+              "options": [
+                "Falla, porque el monto es distinto",
+                "Pasa, aunque el monto esté mal",
+                "Falla, porque la tool no existe"
+              ],
+              "answer": 1,
+              "explanation": "Si solo verifica la tool, el argumento equivocado pasa. Hay que comparar el monto con el esperado."
+            },
+            {
+              "question": "El agente devuelve un JSON con una coma de más al final. ¿Qué detecta el grader de código?",
+              "options": [
+                "Que el tono del mensaje es extraño",
+                "Nada: el total que trae es correcto",
+                "Que la salida no se puede parsear"
+              ],
+              "answer": 2,
+              "explanation": "Intentar parsear el JSON falla, y eso se detecta exacto y al instante."
+            },
+            {
+              "question": "¿Cuál chequeo es el más barato de correr en 1.000 casos?",
+              "options": [
+                "Que la salida sea JSON válido",
+                "Que el tono sea empático con el cliente",
+                "Que una persona apruebe cada caso"
+              ],
+              "answer": 0,
+              "explanation": "Parsear JSON lo hace el código en milisegundos; los otros necesitan juicio."
+            },
+            {
+              "question": "Debes revisar si el agente dio el estado real del pedido y si fue cortés. ¿Cómo lo repartes?",
+              "options": [
+                "Todo al juez, que entiende ambas cosas",
+                "Estado con código, cortesía con el juez",
+                "Todo con código, para que sea exacto"
+              ],
+              "answer": 1,
+              "explanation": "El estado se compara exacto; la cortesía es subjetiva y va al juez."
+            },
+            {
+              "question": "El agente debía llamar 2 tools y llamó solo 1. ¿Cómo lo atrapas?",
+              "options": [
+                "Preguntándole al agente si ya terminó",
+                "Con un juez que evalúe su tono general",
+                "Contando con código las llamadas que hizo"
+              ],
+              "answer": 2,
+              "explanation": "Qué tools se llamaron se compara exacto contra lo que el caso espera."
             }
           ]
         },
@@ -1403,6 +1643,86 @@
               ],
               "answer": 2,
               "explanation": "Es la autopreferencia. Un juez de otra familia, o calibrado contra personas, reduce ese sesgo."
+            },
+            {
+              "question": "Comparas dos respuestas con el juez y siempre gana la que aparece primero. ¿Qué pruebas?",
+              "options": [
+                "Cambiar el orden y ver si cambia el ganador",
+                "Dejar el orden fijo para que sea más justo",
+                "Pedirle una nota del 1 al 10 a cada una"
+              ],
+              "answer": 0,
+              "explanation": "El juez tiende a preferir la primera opción; invertir el orden revela ese sesgo."
+            },
+            {
+              "question": "¿Qué le preguntas al juez para evaluar el tono?",
+              "options": [
+                "«Del 1 al 10, ¿qué tan amable fue la respuesta?»",
+                "«¿Se disculpa sin culpar al cliente? Sí o no»",
+                "«¿Qué opinas en general de esta respuesta?»"
+              ],
+              "answer": 1,
+              "explanation": "Una pregunta de sí o no da veredictos estables entre corridas."
+            },
+            {
+              "question": "Calibras el juez con 20 casos que una persona revisó: 5 son fallos y el juez atrapa 1. ¿Qué concluyes?",
+              "options": [
+                "Es confiable: coincide en la mayoría",
+                "La persona se equivocó en los otros 4",
+                "Aún no sirve: deja pasar 4 de 5 fallos"
+              ],
+              "answer": 2,
+              "explanation": "Coincide en 16 de 20, pero eso viene de aprobar casi todo. Lo que importa es que atrape los fallos."
+            },
+            {
+              "question": "Quieres que el juez revise si la respuesta es clara. ¿Qué haces antes de confiar en él?",
+              "options": [
+                "Comparo sus veredictos con los de una persona",
+                "Lo corro una sola vez y acepto lo que diga",
+                "Le pido que califique su propio trabajo"
+              ],
+              "answer": 0,
+              "explanation": "Calibrarlo contra una persona te dice si su criterio coincide con el humano."
+            },
+            {
+              "question": "Para revisar el tono, ¿qué le pasas al juez junto con la respuesta?",
+              "options": [
+                "Solo la respuesta, sin más contexto",
+                "Los criterios de sí o no a revisar",
+                "La nota que esperas que ponga"
+              ],
+              "answer": 1,
+              "explanation": "Con criterios binarios el juez sabe qué revisar y su veredicto es más estable."
+            },
+            {
+              "question": "Una respuesta debe ser empática y traer el monto exacto. ¿Cómo la revisas?",
+              "options": [
+                "El juez revisa las dos cosas de una vez",
+                "El código revisa ambas para ser exacto",
+                "El juez ve la empatía; el código, el monto"
+              ],
+              "answer": 2,
+              "explanation": "Lo subjetivo va al juez; lo que se compara exacto, al código."
+            },
+            {
+              "question": "Corres el juez dos veces sobre el mismo caso y da veredictos distintos. ¿Qué ayuda más?",
+              "options": [
+                "Que razone por criterio antes de decidir",
+                "Pedirle una nota más fina, del 1 al 100",
+                "Darle respuestas más largas para leer"
+              ],
+              "answer": 0,
+              "explanation": "Razonar primero, criterio por criterio, vuelve más estable el veredicto."
+            },
+            {
+              "question": "El juez aprueba el 100% de los casos y una persona el 70%. ¿Qué te dice?",
+              "options": [
+                "La persona es demasiado estricta",
+                "El juez es muy blando y hay que calibrarlo",
+                "El agente mejoró un 30% esta semana"
+              ],
+              "answer": 1,
+              "explanation": "El juez deja pasar lo que una persona rechaza; hay que ajustarlo hasta que atrape esos fallos."
             }
           ]
         },
@@ -1414,7 +1734,7 @@
             "Este anillo son las corridas: el mismo caso se prueba varias veces.",
             "Un modelo puede responder distinto cada vez. Si pasa 9 de 10 una sola vez, la próxima puede ser 7 de 10.",
             "Repetir te dice si el resultado es estable o fue suerte.",
-            "pass@k cuenta si pasa al menos una de k corridas; pass^k, si pasan todas. Si pasa 90% por corrida, pass^2 es 0,9 × 0,9 = 0,81.",
+            "pass^k exige que pasen todas las corridas; pass@k, que pase al menos una, así que solo falla si fallan todas. Con 90% por corrida, pass^2 es 0,9 × 0,9 = 0,81 y pass@2 es 1 − 0,1 × 0,1 = 0,99.",
             "Bajar la temperatura a 0 reduce la variación, pero no la quita. Y un agente depende de tools y datos que también cambian."
           ],
           "questions": [
@@ -1477,6 +1797,86 @@
               ],
               "answer": 2,
               "explanation": "Temperatura 0 reduce la variación pero no la elimina, y un agente depende de tools y datos que también cambian."
+            },
+            {
+              "question": "Un agente pasa el 80% por corrida. ¿Cuál es su pass@2, pasar al menos una de dos?",
+              "options": [
+                "Alrededor de 64%",
+                "Alrededor de 80%",
+                "Alrededor de 96%"
+              ],
+              "answer": 2,
+              "explanation": "Solo falla si fallan las dos: 0,2 × 0,2 = 0,04. Pasa al menos una el 96% de las veces."
+            },
+            {
+              "question": "Tu agente atiende clientes solo, sin nadie que elija entre respuestas. ¿Qué métrica le exiges?",
+              "options": [
+                "pass^k: que acierte en todas las corridas",
+                "pass@k: basta con que acierte alguna vez",
+                "Ninguna: con una sola corrida alcanza"
+              ],
+              "answer": 0,
+              "explanation": "Cada cliente recibe una sola respuesta, así que importa acertar siempre."
+            },
+            {
+              "question": "Tu agente consulta precios en una API que cambia cada día. Con temperatura 0, ¿varían los resultados?",
+              "options": [
+                "No, la temperatura 0 lo deja fijo",
+                "Sí, porque los datos de la tool cambian",
+                "Solo si alguien cambia el prompt"
+              ],
+              "answer": 1,
+              "explanation": "La temperatura solo toca al modelo; las tools y sus datos siguen variando."
+            },
+            {
+              "question": "Con pass@3, un caso pasó la corrida 2 y falló la 1 y la 3. ¿Cuenta como pasado?",
+              "options": [
+                "No, tenía que pasar las tres",
+                "Solo si la última corrida pasó",
+                "Sí, acertó en una de las tres"
+              ],
+              "answer": 2,
+              "explanation": "pass@k cuenta el caso si acierta al menos una vez en las k corridas."
+            },
+            {
+              "question": "Un caso pasa 2 de 3 corridas. ¿Cómo queda en pass^3?",
+              "options": [
+                "Falla, porque una corrida no pasó",
+                "Pasa, porque ganó la mayoría",
+                "Pasa a medias, con un 67%"
+              ],
+              "answer": 0,
+              "explanation": "pass^k exige que pasen todas las corridas; una sola falla lo tumba."
+            },
+            {
+              "question": "Tu eval da 85% hoy. ¿Qué ganas repitiéndolo cinco veces más?",
+              "options": [
+                "Nada: saldrá siempre el mismo 85%",
+                "Saber si ese 85% se sostiene",
+                "Saber cuánto cuesta cada token"
+              ],
+              "answer": 1,
+              "explanation": "El modelo varía entre corridas; repetir muestra si el número es estable."
+            },
+            {
+              "question": "En una demo eliges la mejor de 5 respuestas del agente. ¿Qué número te describe?",
+              "options": [
+                "pass^5: que pasen las cinco",
+                "La nota de la primera corrida",
+                "pass@5: que pase al menos una"
+              ],
+              "answer": 2,
+              "explanation": "Si alguien elige entre varias, basta con que una sea buena."
+            },
+            {
+              "question": "A pasa 95% por corrida y B 85%. Exiges pass^2 de al menos 80%. ¿Cuál cumple?",
+              "options": [
+                "Solo A, con cerca de 90%",
+                "Los dos, porque ambos pasan de 80%",
+                "Solo B, porque varía menos"
+              ],
+              "answer": 0,
+              "explanation": "A: 0,95 × 0,95 ≈ 0,90. B: 0,85 × 0,85 ≈ 0,72, por debajo del 80%."
             }
           ]
         },
@@ -1561,6 +1961,86 @@
               ],
               "answer": 2,
               "explanation": "El promedio esconde las respuestas lentas que sí notan los usuarios. Un percentil alto las muestra."
+            },
+            {
+              "question": "Pasas a un modelo más barato: calidad igual, costo a la mitad, latencia igual. ¿Qué te dice el tablero?",
+              "options": [
+                "Que no conviene: lo barato siempre rinde peor",
+                "Que conviene, si ningún caso empezó a fallar",
+                "Nada, porque el costo no forma parte del eval"
+              ],
+              "answer": 1,
+              "explanation": "Mejoró el costo sin perder en las otras dos métricas; revisar caso por caso confirma que no hay regresiones."
+            },
+            {
+              "question": "Nueve respuestas tardan 1 s y una tarda 20 s. ¿Cuál es el promedio y qué esconde?",
+              "options": [
+                "1 s, y no esconde nada importante",
+                "10,5 s, y exagera la espera real",
+                "2,9 s, y esconde la espera de 20 s"
+              ],
+              "answer": 2,
+              "explanation": "(9 × 1 + 20) / 10 = 2,9 s. Ese número no muestra a quien esperó 20 s."
+            },
+            {
+              "question": "No guardaste el resultado del eval antes de tu cambio. Hoy da 88%. ¿Qué te falta?",
+              "options": [
+                "El número de antes para comparar",
+                "Nada: 88% ya es un buen resultado",
+                "Un juez que confirme ese 88%"
+              ],
+              "answer": 0,
+              "explanation": "Sin la línea base no sabes si el cambio subió o bajó la calidad."
+            },
+            {
+              "question": "Con 200 casos, la versión nueva pasa 180 y la vieja 150. ¿Qué indica?",
+              "options": [
+                "Ruido: siempre cambian algunos casos",
+                "Una mejora clara, lejos del ruido",
+                "Que el eval tiene casos de sobra"
+              ],
+              "answer": 1,
+              "explanation": "Son 30 casos de diferencia, no uno o dos; eso ya no se explica por ruido."
+            },
+            {
+              "question": "¿Qué tres cosas pondrías en el tablero de tu agente?",
+              "options": [
+                "Casos que pasan, cantidad de prompts y nombre del autor",
+                "Total de casos, fecha del eval y tamaño del modelo",
+                "Casos que pasan, gasto por respuesta y tiempo de espera"
+              ],
+              "answer": 2,
+              "explanation": "Calidad, costo y latencia se miran juntas porque mejorar una puede empeorar otra."
+            },
+            {
+              "question": "El p95 de latencia es 8 s. ¿Qué significa?",
+              "options": [
+                "El 95% tarda 8 s o menos",
+                "El promedio de espera es de 8 s",
+                "La respuesta más rápida tarda 8 s"
+              ],
+              "answer": 0,
+              "explanation": "Solo el 5% más lento pasa de 8 s."
+            },
+            {
+              "question": "Comparas tu cambio contra un eval de hace tres meses con otros casos. ¿Qué problema hay?",
+              "options": [
+                "Ninguno: cualquier base sirve igual",
+                "No es la misma base: cambiaron los casos",
+                "Que tres meses es muy poco tiempo"
+              ],
+              "answer": 1,
+              "explanation": "La línea base es el mismo eval antes del cambio; con otros casos no comparas lo mismo."
+            },
+            {
+              "question": "Tu cambio deja igual calidad y costo, pero el p95 pasa de 3 s a 12 s. ¿Qué notan los usuarios?",
+              "options": [
+                "Nada, si el promedio casi no cambió",
+                "Que el agente ahora responde peor",
+                "Algunos esperan mucho más que antes"
+              ],
+              "answer": 2,
+              "explanation": "El p95 mide a los más lentos; subir a 12 s significa esperas largas para algunos."
             }
           ]
         },
@@ -1643,6 +2123,86 @@
               ],
               "answer": 2,
               "explanation": "Un bloqueante es una regla aparte del promedio: seguridad o dinero no se negocian por puntos."
+            },
+            {
+              "question": "Tu umbral es 90%. El cambio saca 94% y ningún bloqueante falla. ¿Qué pasa?",
+              "options": [
+                "Sale, porque cumple lo acordado",
+                "No sale hasta llegar al 100%",
+                "Subo el umbral a 94% y repito"
+              ],
+              "answer": 0,
+              "explanation": "El umbral acordado se cumple y no hay bloqueantes en rojo, así que el cambio puede salir."
+            },
+            {
+              "question": "Umbral 85%. Sacas 86%, pero falla un caso bloqueante que cobra de más al cliente. ¿Sale?",
+              "options": [
+                "Sí, superó el umbral por un punto",
+                "No, ese bloqueante lo deja en rojo",
+                "Sí, si ese caso falla una sola vez"
+              ],
+              "answer": 1,
+              "explanation": "Un bloqueante frena el cambio solo, sin importar el promedio."
+            },
+            {
+              "question": "Corres el eval sin umbral y sale 87%. ¿Qué problema tienes para decidir?",
+              "options": [
+                "Ninguno: 87% ya es un número bastante alto",
+                "Que el eval no corrió y hay que repetirlo",
+                "Lo que fijes ahora se acomodará al 87%"
+              ],
+              "answer": 2,
+              "explanation": "Un umbral elegido después de ver el número ya no decide nada: solo lo justifica."
+            },
+            {
+              "question": "¿Cuál de estos es un umbral?",
+              "options": [
+                "«Al menos 45 de 50 casos pasan»",
+                "«El agente es mejor que antes»",
+                "«Revisamos los resultados con calma»"
+              ],
+              "answer": 0,
+              "explanation": "Es una regla concreta que dice si el cambio sale o no."
+            },
+            {
+              "question": "Tienes 3 casos bloqueantes: 2 pasan y 1 falla. El promedio es 97%. ¿Sale?",
+              "options": [
+                "Sí, 2 de 3 bloqueantes es mayoría",
+                "No, basta un bloqueante en rojo",
+                "Sí, el 97% compensa ese fallo"
+              ],
+              "answer": 1,
+              "explanation": "Cada bloqueante es una regla aparte: uno solo que falle frena el cambio."
+            },
+            {
+              "question": "¿Qué caso NO marcarías como bloqueante?",
+              "options": [
+                "Uno que deja ver la tarjeta de otro cliente",
+                "Uno que borra datos sin pedir confirmación",
+                "Uno donde la respuesta podría ser más breve"
+              ],
+              "answer": 2,
+              "explanation": "La brevedad es calidad que entra al promedio; los otros son fallas graves de seguridad."
+            },
+            {
+              "question": "El equipo fijó 90% el lunes. El viernes el cambio saca 92% y alguien quiere subir el umbral a 95% para frenarlo. ¿Qué dices?",
+              "options": [
+                "No: el umbral acordado ya se cumplió",
+                "Sí: más exigencia siempre es mejor",
+                "Que se promedien los dos umbrales"
+              ],
+              "answer": 0,
+              "explanation": "Mover el umbral después de ver el resultado lo deja sin sentido, sea para bajarlo o para subirlo."
+            },
+            {
+              "question": "Un cambio cumple el umbral, pero el eval no tiene casos de seguridad. ¿Qué falta?",
+              "options": [
+                "Subir el umbral hasta el 99%",
+                "Casos bloqueantes para fallas graves",
+                "Nada: si cumple el umbral, sale"
+              ],
+              "answer": 1,
+              "explanation": "Sin bloqueantes, una falla de seguridad podría esconderse dentro de un buen promedio."
             }
           ]
         }

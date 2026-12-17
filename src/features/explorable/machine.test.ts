@@ -8,6 +8,19 @@ const reduce = createMachine(harness);
 const run = (s: MachineState, ...events: Parameters<typeof reduce>[1][]) => events.reduce(reduce, s);
 const fresh = { found: [] as string[], intro: false };
 const asked = (s: MachineState) => s.guide as Extract<MachineState['guide'], { t: 'ask' }>;
+const bank = Array.from({ length: 14 }, (_, i) => ({ question: `P${i}`, options: ['a', 'b', 'c'], answer: i % 3, explanation: 'e' }));
+const big = { ...harness, pieces: { ...harness.pieces, contexto: { ...harness.pieces.contexto!, questions: bank } } };
+const reduceBig = createMachine(big);
+const openPiece = (r: typeof reduce, piece: string) =>
+  [{ type: 'click' as const, piece, seen: fresh }, ...big.pieces.contexto.lines.map(() => ({ type: 'sayNext' as const }))].reduce(r, initialState);
+/** Responde la ronda entera acertando las primeras `hits` preguntas. */
+const play = (s: MachineState, hits: number) => {
+  for (let k = 0; k < PIECE_ROUND; k++) {
+    const q = asked(s).questions[k]!;
+    s = run(s, { type: 'answer', option: k < hits ? q.answer : (q.answer + 1) % q.options.length }, { type: 'answerContinue' });
+  }
+  return s;
+};
 
 describe('máquina del mundo explorable', () => {
   it('la primera vez presenta el mundo y después señala la primera pieza', () => {
@@ -22,23 +35,40 @@ describe('máquina del mundo explorable', () => {
     expect(s.guide).toMatchObject({ t: 'say', lines: ['Eso todavía está apagado. Empieza por lo que brilla.'] });
   });
 
-  it('descubrir una pieza hace tres preguntas del banco y cuenta los aciertos', () => {
-    const p = harness.pieces.contexto!;
-    let s = reduce(initialState, { type: 'click', piece: 'contexto', seen: fresh });
-    s = run(s, ...p.lines.map(() => ({ type: 'sayNext' as const })));
+  it('descubrir una pieza hace una ronda del banco y muestra el resultado', () => {
+    let s = openPiece(reduceBig, 'contexto');
     expect(s.guide).toMatchObject({ t: 'ask', piece: 'contexto', k: 0 });
-    const round = asked(s).questions;
-    expect(round).toHaveLength(PIECE_ROUND);
-    s = run(s,
-      { type: 'answer', option: round[0]!.answer }, { type: 'answerContinue', foundAfter: 1 },
-      { type: 'answer', option: (round[1]!.answer + 1) % round[1]!.options.length }, { type: 'answerContinue', foundAfter: 1 },
-      { type: 'answer', option: round[2]!.answer }, { type: 'answerContinue', foundAfter: 1 });
-    expect(s.guide).toMatchObject({ t: 'say', lines: ['Acertaste 2 de 3.'] });
+    expect(asked(s).questions).toHaveLength(PIECE_ROUND);
+    s = play(s, 6);
+    expect(s.guide).toEqual({ t: 'result', piece: 'contexto', correct: 6, total: PIECE_ROUND, passed: true });
+    expect(reduceBig(s, { type: 'resultNext', foundAfter: 1 }).guide).toEqual({ t: 'point' });
+  });
+
+  it('con menos del 75 % no aprueba, y repasar vuelve a enseñar antes de una ronda nueva', () => {
+    let s = play(openPiece(reduceBig, 'contexto'), 5);
+    expect(s.guide).toMatchObject({ t: 'result', correct: 5, passed: false });
+    s = reduceBig(s, { type: 'retry', piece: 'contexto', review: true });
+    expect(s.guide).toMatchObject({ t: 'say', lines: big.pieces.contexto.lines, then: { t: 'ask', piece: 'contexto' } });
+    s = run(s, ...big.pieces.contexto.lines.map(() => ({ type: 'sayNext' as const })));
+    expect(s.guide).toMatchObject({ t: 'ask', piece: 'contexto', k: 0, correct: 0 });
+  });
+
+  it('mejorar el puntaje pregunta de inmediato, sin repetir la enseñanza', () => {
+    const s = reduceBig(play(openPiece(reduceBig, 'contexto'), 6), { type: 'retry', piece: 'contexto', review: false });
+    expect(s.guide).toMatchObject({ t: 'ask', piece: 'contexto', k: 0, correct: 0 });
+  });
+
+  it('aprobar la última pieza lleva al cierre del mundo', () => {
+    const s = reduceBig(play(openPiece(reduceBig, 'contexto'), 8), { type: 'resultNext', foundAfter: harness.order.length });
+    expect(s.guide).toMatchObject({ t: 'say', lines: harness.finale });
+  });
+
+  it('una pieza ya encendida se puede repasar y ofrece mejorar el puntaje', () => {
+    const s = reduce(initialState, { type: 'click', piece: 'contexto', seen: { found: ['contexto'], intro: true } });
+    expect(s.guide).toMatchObject({ t: 'say', then: { t: 'point' }, retry: 'contexto' });
   });
 
   it('con un banco grande, cada ronda sortea preguntas distintas sin repetir', () => {
-    const bank = Array.from({ length: 8 }, (_, i) => ({ question: `P${i}`, options: ['a', 'b'], answer: 0, explanation: 'e' }));
-    const big = { ...harness, pieces: { ...harness.pieces, contexto: { ...harness.pieces.contexto!, questions: bank } } };
     const roundWith = (random: () => number) => {
       const r = createMachine(big, random);
       const lines = big.pieces.contexto.lines.map(() => ({ type: 'sayNext' as const }));
